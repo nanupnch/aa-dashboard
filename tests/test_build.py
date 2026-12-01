@@ -178,6 +178,15 @@ class Changes(unittest.TestCase):
         self.assertIn("index_version", [e["type"] for e in ev])
         self.assertFalse(any(e.get("measure") == "intelligence" for e in ev))
 
+    def test_window_keeps_only_the_last_week(self):
+        last = self.snaps[-1][0]  # the fixtures' only change day
+        day = lambda n: (build.dt.date.fromisoformat(last) + build.dt.timedelta(days=n)).isoformat()
+        all_events = build.build_changes(self.snaps, self.slate, SETTINGS)
+        self.assertEqual(SETTINGS["changes_window_days"], 7)
+        self.assertEqual(build.build_changes(self.snaps, self.slate, SETTINGS, today=last), all_events)
+        self.assertEqual(build.build_changes(self.snaps, self.slate, SETTINGS, today=day(6)), all_events)
+        self.assertEqual(build.build_changes(self.snaps, self.slate, SETTINGS, today=day(7)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

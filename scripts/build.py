@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import math
 import statistics
 import sys
@@ -320,8 +321,11 @@ def find_candidates(records: list, slate: dict, settings: dict) -> list:
     return sorted(out.values(), key=lambda e: e["release_date"], reverse=True)
 
 
-def build_changes(snapshots: list, slate: dict, settings: dict) -> list:
+def build_changes(snapshots: list, slate: dict, settings: dict, today: str | None = None) -> list:
+    """Change events, newest first. With `today`, only the last `changes_window_days` days (today included)."""
     tol = settings["tolerance"]
+    window = settings.get("changes_window_days")
+    cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=window)).isoformat() if today and window else None
     bases = [m["aa_name"] for m in slate["models"]]
     pinned = {s for m in slate["models"] for s in m.get("slugs", [])}
 
@@ -330,6 +334,8 @@ def build_changes(snapshots: list, slate: dict, settings: dict) -> list:
 
     events = []
     for (_, prev), (date, cur) in zip(snapshots, snapshots[1:]):
+        if cutoff and date <= cutoff:
+            continue
         pv, cv = prev.get("intelligence_index_version"), cur.get("intelligence_index_version")
         version_changed = pv != cv
         if version_changed:
@@ -399,12 +405,14 @@ def main(argv=None) -> int:
         snapshots = load_snapshots(data_dir / "snapshots")
         latest = build_latest(snapshots, last_checked, slate, axes, settings, demo=args.demo)
         validate(latest)
-        changes = build_changes(snapshots, slate, settings)
+        # "Today" is the Pacific date of the last check, so the window moves even when the data doesn't.
+        today = (last_checked or {}).get("date") or snapshots[-1][0]
+        changes = build_changes(snapshots, slate, settings, today)
     except BuildError as e:
         print(f"::error::{e}")
         return 1
     aa.write_json(args.out / "latest.json", latest)
-    aa.write_json(args.out / "changes.json", {"events": changes})
+    aa.write_json(args.out / "changes.json", {"window_days": settings.get("changes_window_days"), "events": changes})
     h = latest["health"]
     print(f"Built {len(latest['models'])} models, {sum(len(m['variants']) for m in latest['models'])} variants, "
           f"{len(changes)} change events; health: "

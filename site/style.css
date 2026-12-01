@@ -268,7 +268,6 @@ section { margin: 28px 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .toggle { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
 .toggle[aria-pressed="true"]::before { content: "✓ "; }
-.link-btn { font: inherit; font-size: 13px; color: var(--focus); background: none; border: 0; padding: 4px 0; cursor: pointer; }
 
 /* Lineup */
 .lineup { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
