@@ -165,6 +165,7 @@ Ranges are keyed by index **major** version. They are set once from step-0 data,
   "tolerance": { "intelligence_abs": 2, "cost_rel": 0.10, "time_rel": 0.20 },
   "tracked_creators": ["OpenAI", "Anthropic", "Google"],
   "candidate_window_days": 120,
+  "changes_window_days": 7,
   "stale_hours": { "amber": 9, "red": 24 },
   "min_hours_between_checks": 2,
   "timezone": "America/Los_Angeles"
@@ -235,7 +236,7 @@ A measure missing on either side counts as "no worse" for neither variant, so th
 | `index_version` | Version string changes; also starts a new history segment |
 | `measure_changed` | A displayed value moves beyond its tolerance |
 
-`changes.json` keeps every event: date, model, effort, measure, old and new values.
+`changes.json` keeps only the events from the last `changes_window_days` (7) days, counted back from the Pacific date of the last check (`last_checked.date`), so the window keeps moving on days the data doesn't change. Each event has date, model, effort, measure, old and new values. Older events are dropped at build time; the snapshots stay, so a longer window is a one-line settings change.
 
 ### 6.3 `latest.json` schema (what the page reads)
 
@@ -287,7 +288,7 @@ A measure missing on either side counts as "no worse" for neither variant, so th
 ├ ChatGPT Plus ────────┼──────────────┼──────────────┼─────────────────────┤
 │ …                                                                         │
 └──────────────────────────────────────────────────────────────────────────┘
-  Changes (last 30 days) · Trade-off chart · Data health · Footer
+  Changes (last 7 days) · Trade-off chart · Data health · Footer
 ```
 
 - **Row:** model name and tier role. In each lane there is one small dot per effort, joined low → max by a thin line. The selected effort is a large dot with its value printed. **A hollow dot means dominated.** A grey dot means unconfirmed.
@@ -314,7 +315,7 @@ A variant that wins several picks gets one row with all its labels. The section 
 
 ### 7.2 Below the Lineup
 
-1. **Changes:** the `changes.json` events from the last 30 days, newest first, with "show all".
+1. **Changes:** the `changes.json` events (last 7 days), newest first. Hidden when nothing changed that week. (Until Nov 30 it showed 30 days with a "show all" button.)
 2. **Trade-off chart:** intelligence (up) against cost or time (right, log scale; one tap switches). One dot per variant; each model's dots joined in effort order. Dominated variants are hollow, as in the Lineup. (A per-plan frontier step line was tried in the first build and dropped: with three plans the overlapping staircases hid the dots.) A shaded **golden quadrant** marks variants smarter than the median variant *and* better than the median on the x measure; dashed median lines bound it. Markers use the model's tier shape in its plan colour, with no text labels (hover for the name). A soft grey **Pareto line** joins the variants (across all plans) that no other variant beats on both shown axes.
 3. **Data health:**
    - data date and age, last check, index version and tier

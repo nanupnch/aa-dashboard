@@ -12,7 +12,7 @@ const LANES = [
 const MEASURE = { intelligence: 'Intelligence', cost: 'Cost/task', time: 'Wait' };
 const X0 = 0.06, X1 = 0.94; // lane padding so edge dots stay inside
 
-const state = { theme: 'system', picksPlan: 'overall', data: null, events: [], effort: null, sortBy: null, tradeX: 'cost', allChanges: false, showBeaten: false, focus: null, minScore: null, maxTime: null };
+const state = { theme: 'system', picksPlan: 'overall', data: null, events: [], effort: null, sortBy: null, tradeX: 'cost', changesDays: null, showBeaten: false, focus: null, minScore: null, maxTime: null };
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -458,13 +458,11 @@ function eventHtml(e) {
     default: return esc(e.type);
   }
 }
+// changes.json already holds only the last `window_days` days (build.py trims it).
 function renderChanges() {
-  const cutoff = new Date(state.data.data_date + 'T12:00:00');
-  cutoff.setDate(cutoff.getDate() - 30);
-  const iso = cutoff.toISOString().slice(0, 10);
-  const recent = state.events.filter((e) => e.date >= iso);
-  const list = state.allChanges ? state.events : recent;
+  const list = state.events;
   $('#changes-sec').hidden = !list.length;
+  $('#changes-window').textContent = state.changesDays ? `last ${state.changesDays} days` : '';
   const days = new Map();
   for (const e of list) { if (!days.has(e.date)) days.set(e.date, []); days.get(e.date).push(e); }
   // Newest day stays open; older days collapse to a one-line summary.
@@ -474,7 +472,6 @@ function renderChanges() {
     if (i === 0) return `<div class="day">${t}${ul}</div>`;
     return `<details class="day"><summary>${t}<span class="muted">${evs.length} change${evs.length === 1 ? '' : 's'}</span></summary>${ul}</details>`;
   }).join('');
-  $('#more-changes').hidden = state.allChanges || state.events.length === recent.length;
 }
 
 /* ---------- health ---------- */
@@ -739,7 +736,6 @@ function wire() {
     renderPicks();
   });
   $('#picks').addEventListener('click', (e) => { const p = e.target.closest('.pick'); if (p) openDetail(p.dataset.key); });
-  $('#more-changes').addEventListener('click', () => { state.allChanges = true; renderChanges(); });
   const dlg = $('#detail');
   $('.close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
@@ -762,6 +758,7 @@ async function main() {
     ]);
     state.data = latest;
     state.events = changes.events || [];
+    state.changesDays = changes.window_days || null;
     const present = new Set(latest.models.flatMap((m) => m.variants.map((v) => v.effort)));
     state.effort = present.has('max') ? 'max' : latest.settings.effort_order.filter((e) => present.has(e)).pop();
     clearThresholds();
