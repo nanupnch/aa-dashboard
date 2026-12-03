@@ -82,12 +82,12 @@ class FetchRun(unittest.TestCase):
         return quiet(fetch.run, force, self.data, self.cfg, "key", now=now, fetcher=self.fetcher)
 
     def test_snapshot_only_on_change_and_interval_guard(self):
-        self.assertEqual(self.run_at("2026-11-11T21:43:00"), 0)
+        self.assertEqual(self.run_at("2026-11-11T18:43:00"), 0)
         self.assertEqual(len(list((self.data / "snapshots").glob("*.json"))), 1)
         # Under 2 hours later (e.g. a code push): skipped, no API call.
-        self.assertEqual(self.run_at("2026-11-11T23:30:00"), 0)
+        self.assertEqual(self.run_at("2026-11-11T20:30:00"), 0)
         self.assertEqual(self.calls, 1)
-        # Next 3-hourly run, same data: checked, but no new snapshot.
+        # Six hours later the scheduled run checks again, with the same data.
         self.assertEqual(self.run_at("2026-11-12T00:43:00"), 0)
         self.assertEqual(self.calls, 2)
         self.assertEqual(len(list((self.data / "snapshots").glob("*.json"))), 1)

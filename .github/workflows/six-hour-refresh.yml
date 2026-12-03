@@ -1,10 +1,9 @@
-name: daily-refresh
+name: six-hour-refresh
 
 on:
   schedule:
-    # Every 3 hours (00:43, 03:43, ... UTC). fetch.py skips if the last check was under 2 hours ago,
-    # so a code push right after a scheduled run doesn't spend API calls. ~8 runs/day, well under 100 calls.
-    - cron: '43 */3 * * *'
+    # Every six hours at 00:43, 06:43, 12:43 and 18:43 UTC.
+    - cron: '43 */6 * * *'
   push:
     branches: [main]   # deploy code changes; the bot's own data commits don't re-trigger
   workflow_dispatch:
@@ -20,7 +19,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: daily-refresh
+  group: six-hour-refresh
   cancel-in-progress: false
 
 jobs:
