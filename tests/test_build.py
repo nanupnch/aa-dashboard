@@ -69,6 +69,28 @@ class QuickPicks(unittest.TestCase):
         m = {"key": "m", "variants": [mv("a", "low", 10, 0.1), mv("b", "high", 20, 1.0)]}
         self.assertIsNone(build._knee([(m, v) for v in m["variants"]], "cost", TOL))
 
+    def test_flat_or_noisy_knee_abstains(self):
+        for middle in (18, 20, 21.9):
+            points = [({}, v(10, 1, 1)), ({}, v(middle, 10, 2)), ({}, v(30, 100, 3))]
+            self.assertIsNone(build._knee(points, "cost", TOL))
+
+    def test_picks_use_current_unfolded_scores(self):
+        cheap = mv("cheap", "low", 38, 1)
+        near = mv("near", "medium", 40, 2)
+        peak = mv("peak", "high", 42, 3)
+        stale = dict(mv("old", "max", 60, 0.1), status="stale")
+        unpinned = dict(mv("unknown", "xhigh", 60, 0.1), status="unconfirmed")
+        build.merge_close([near, peak], TOL)
+        self.assertEqual(peak["merged_into"], "near")
+        models = [{"key": "one", "variants": [near, peak, stale, unpinned]},
+                  {"key": "two", "variants": [cheap]}]
+        picks = build.quick_picks(models, TOL, 41)
+        winners = {p["id"]: e["slug"] for e in picks for p in e["picks"]}
+        self.assertEqual(winners["smartest"], "near")
+        self.assertEqual(winners["budget"], "peak")
+        unavailable = build.quick_picks(models, TOL, 43)
+        self.assertFalse(any(p["id"] == "budget" for e in unavailable for p in e["picks"]))
+
 
 class Changed(unittest.TestCase):
     def test_tolerances(self):
