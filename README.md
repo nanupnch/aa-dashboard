@@ -1,6 +1,6 @@
 # AI Model Lineup
 
-A one-page dashboard comparing the models in ChatGPT Plus, Claude Pro and Google AI Pro on three measures: intelligence, cost per task, and wait before answer. It covers every effort level, uses [Artificial Analysis](https://artificialanalysis.ai/) data, and refreshes every 3 hours. Hosting and scheduling are free (GitHub Pages and GitHub Actions).
+A one-page dashboard comparing the models in ChatGPT Plus, Claude Pro and Google AI Pro on three measures: intelligence, cost per task, and wait before answer. It covers every effort level, uses [Artificial Analysis](https://artificialanalysis.ai/) data, and refreshes every 6 hours. Hosting and scheduling are free (GitHub Pages and GitHub Actions).
 
 Design: [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -29,18 +29,18 @@ Design: [docs/DESIGN.md](docs/DESIGN.md).
 5. **Create a public GitHub repository** and push this folder to it. Then:
    - Under **Settings → Secrets and variables → Actions**, add `AA_API_KEY`.
    - Under **Settings → Pages**, set **Source** to "GitHub Actions".
-6. **First run.** Under **Actions → daily-refresh → Run workflow**, tick **force** and run it. The site address appears in the run summary.
+6. **First run.** Under **Actions → six-hour-refresh → Run workflow**, tick **force** and run it. The site address appears in the run summary.
 
 ## Day to day
 
-- The job runs every 3 hours, at 43 minutes past 00:00, 03:00, 06:00 … 21:00 UTC. A run that comes less than 2 hours after the last check (a code push, say) skips the fetch, so it spends no API calls. About 8 checks a day use roughly 8–24 of the 100 daily calls.
+- The job runs every 6 hours at 00:43, 06:43, 12:43 and 18:43 UTC. A run that comes less than 2 hours after the last check (a code push, say) skips the fetch, so it spends no API calls. Four scheduled checks a day use roughly 4–12 of the 100 daily calls.
 - A snapshot is committed only when a displayed value changes. Snapshots are one file per Pacific day, so a second change on the same day overwrites that day's file. `data/last_checked.json` is committed on every run, which keeps the scheduled workflow from being disabled after 60 days without activity.
 - The **Data health** panel lists anything that needs you, each with the exact line to paste:
   - new effort variants
   - pinned variants that went missing
   - new models from OpenAI, Anthropic or Google
   - values outside the axis range
-- The badge turns amber when the last check is more than 9 hours old (two missed runs), and red after 24 hours.
+- The badge turns amber when the last check is more than 9 hours old, and red after 24 hours.
 
 ## Development
 

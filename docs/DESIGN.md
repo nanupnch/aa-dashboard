@@ -6,7 +6,7 @@ Nov 12, 2026 · supersedes the v1 design doc
 
 **The decision this serves:** "For this task, which model and effort should I use without wasting my subscription allowance?"
 
-Everything on the page exists to answer that question, for the 9 models unlocked by ChatGPT Plus, Claude Pro and Google AI Pro. Data comes from the Artificial Analysis (AA) free API. The page is a static site on GitHub Pages, refreshed by a GitHub Actions job every 3 hours (daily until Nov 18). It costs nothing.
+Everything on the page exists to answer that question, for the 9 models unlocked by ChatGPT Plus, Claude Pro and Google AI Pro. Data comes from the Artificial Analysis (AA) free API. The page is a static site on GitHub Pages, refreshed by a GitHub Actions job every 6 hours. It costs nothing.
 
 ### Design principles
 
@@ -23,7 +23,7 @@ Everything on the page exists to answer that question, for the 9 models unlocked
 | Free now, Pro later | Free key only | Removes two open questions and a code path |
 | Rows sorted globally | One flat list in tier order (Largest → Small); each model is marked by plan colour × tier shape (◆ ● ■ ▲); sorting ranks across all models | No group headers to read. Colour and shape together identify every model in both the lineup and the chart, without text labels. Dominance (hollow dots) stays within one plan, because allowances are metered per provider. |
 | Pareto marking in the trade-off chart only | Dominated variants are hollow dots in the Lineup | Shows "never worth picking" without reading across lanes |
-| Snapshot every check | Check every 3 hours; snapshot only when a displayed value changes | Daily snapshots would be near-duplicates. Speed is already a 5-day average. |
+| Snapshot every check | Check every 6 hours and snapshot only when a displayed value changes | Daily snapshots would be near-duplicates. Speed is already a 5-day average. |
 | History line chart | Change log (line chart deferred) | Index scores for a fixed variant are flat, so lines would carry no information. The question you actually check for is "what's new?" |
 | Axes fitted to each day's data | Fixed axis ranges per index major version | Dots must not move unless the data moved. |
 | Exact ranking | Ties within a noise tolerance | A gap of 1–2 index points is within sampling error. |
@@ -98,7 +98,7 @@ The key exists only as a repository secret, and the browser loads only pre-built
 
 ```
 aa-dashboard/
-  .github/workflows/daily.yml
+  .github/workflows/six-hour-refresh.yml
   config/
     slate.json          9 models, pinned slugs, notes
     axes.json           fixed axis ranges per index major version
@@ -356,19 +356,19 @@ The badge follows `last_checked`, not `data_date`. Unchanged data still counts a
 5. Index versions are not comparable. A score change at a version change is the test changing, not the model.
 6. Benchmarks are not your work. Use `my_notes`.
 
-## 8. Workflow (`.github/workflows/daily.yml`)
+## 8. Workflow (`.github/workflows/six-hour-refresh.yml`)
 
 ```yaml
-name: daily-refresh
+name: six-hour-refresh
 on:
   schedule:
-    # Every 3 hours; fetch.py skips if the last check was under 2 hours ago.
-    - cron: '43 */3 * * *'
+    # Every 6 hours. fetch.py skips if the last check was under 2 hours ago.
+    - cron: '43 */6 * * *'
   workflow_dispatch:
     inputs:
       force: { type: boolean, default: false, description: 'Re-fetch even if checked in the last 2 hours' }
 permissions: { contents: write, pages: write, id-token: write }
-concurrency: { group: daily-refresh, cancel-in-progress: false }
+concurrency: { group: six-hour-refresh, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -398,7 +398,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-**As built** (see `.github/workflows/daily.yml`, which supersedes the sketch above): when the last check is recent, the guard skips only the fetch and the data commit. Tests, build and deploy always run, so manual runs and code pushes always reach the site. A `push` to `main` also triggers it; the bot's own data commits use `GITHUB_TOKEN`, so they don't re-trigger it. Action versions: checkout v7, setup-python v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5. The first deploy showed why: the snapshot committed on day one marked the day as checked, so the original guard skipped the deploy entirely.
+**As built** (see `.github/workflows/six-hour-refresh.yml`, which supersedes the sketch above): when the last check is recent, the guard skips only the fetch and the data commit. Tests, build and deploy always run, so manual runs and code pushes always reach the site. A `push` to `main` also triggers it; the bot's own data commits use `GITHUB_TOKEN`, so they don't re-trigger it. Action versions: checkout v7, setup-python v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5. The first deploy showed why: the snapshot committed on day one marked the day as checked, so the original guard skipped the deploy entirely.
 
 **Superseded Nov 18 by a 3-hourly cron and a 2-hour guard.** Original rationale — **why three UTC crons and no `timezone:` key.** The three times cover both Pacific offsets, so the schedule doesn't depend on GitHub honouring a time-zone setting. Daylight-saving changes need no edits. In any season, the first run lands before 3 pm Pacific and at least one more follows as a safety net. The "already checked today (Pacific)" guard makes the later runs free.
 
@@ -416,7 +416,7 @@ jobs:
 | Partial pagination | Discards the run | Nothing changes |
 | Unknown index major version | Build fails with "add axes for v6" | Email; the page keeps the previous deploy |
 | Unit test failure | No deploy | Email; the page keeps the previous deploy |
-| Run delayed or dropped | Next cron an hour later | Badge stays green unless every run that day misses |
+| Run delayed or dropped | Next scheduled run six hours after the missed slot | Badge turns amber after nine hours without a check |
 
 **Security.**
 
@@ -445,7 +445,7 @@ The page gets a manual check at 375 px and 1280 px, in light and dark mode, and 
 | 2. Slate | `discover.py`; pin slugs; set `axes.json` from the spike data | `slate.json` has slugs for all 10 models |
 | 3. Pipeline | `aa.py`, `fetch.py`, `build.py` and the tests | Tests pass; `latest.json` looks right locally |
 | 4. Page | Lineup, effort selector, sorting, freshness badge, health panel, footer | Usable on a phone with local data |
-| 5. Live | `daily.yml`; run it manually once | Site is live; next day's scheduled run succeeds |
+| 5. Live | `six-hour-refresh.yml`; run it manually once | Site is live; next day's scheduled run succeeds |
 | 6. Extend | Detail panel, change log, trade-off chart | All §7 views working |
 | Later | History line chart, only if the change log shows it would earn its place | — |
 
