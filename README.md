@@ -33,6 +33,8 @@ Design: [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Day to day
 
+Budget defaults to the cheapest current effort scoring at least **40** on Intelligence Index v5. This is a dashboard default, configurable per major version in `config/settings.json` under `budget_score_by_index_major`. Set **Score ≥** to choose your own floor or **Wait ≤** to limit the wait. Both controls also filter the lineup.
+
 - The job runs every 6 hours at 00:43, 06:43, 12:43 and 18:43 UTC. A run that comes less than 2 hours after the last check (a code push, say) skips the fetch, so it spends no API calls. Four scheduled checks a day use roughly 4–12 of the 100 daily calls.
 - A snapshot is committed only when a displayed value changes. Snapshots are one file per Pacific day, so a second change on the same day overwrites that day's file. `data/last_checked.json` is committed on every run, which keeps the scheduled workflow from being disabled after 60 days without activity.
 - The **Data health** panel lists anything that needs you, each with the exact line to paste:

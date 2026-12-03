@@ -8,6 +8,7 @@
     "maximum": "max"
   },
   "tolerance": { "intelligence_abs": 2, "cost_rel": 0.10, "time_rel": 0.20 },
+  "budget_score_by_index_major": { "5": 40 },
   "tracked_creators": ["OpenAI", "Anthropic", "Google"],
   "candidate_window_days": 120,
   "changes_window_days": 7,

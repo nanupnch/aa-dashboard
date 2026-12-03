@@ -513,21 +513,31 @@ svg .thresh-line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3;
   --google: var(--google-light);
 }
 .picks { display: grid; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.pick-head, .pick {
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(58px, 11%));
+  align-items: center; column-gap: 16px; padding: 7px 14px;
+}
+.pick-head { color: var(--ink-2); font-size: 11px; text-align: right; }
+.pick-head span:first-child { text-align: left; }
 .pick {
   font: inherit; color: var(--ink); text-align: left; cursor: pointer; background: none; border: 0;
-  display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(150px, 1.2fr) 44px 64px 64px;
-  align-items: center; gap: 10px; padding: 7px 12px 7px 14px; box-shadow: inset 3px 0 0 var(--c);
+  box-shadow: inset 3px 0 0 var(--c); min-height: 42px;
 }
 .pick + .pick { border-top: 1px solid var(--grid); }
 .pick:hover { background: var(--hover); }
+.pick-identity { display: grid; grid-template-columns: minmax(108px, 28%) 1fr; align-items: center; gap: 8px; }
 .pick-labels { display: flex; flex-wrap: wrap; gap: 3px; }
 .pick-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; background: var(--hover); border-radius: 4px; padding: 1px 5px; }
 .pick-model { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--ink-2); min-width: 0; }
 .pick-model .pm-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pv { font-size: 15px; font-weight: 700; text-align: right; white-space: nowrap; }
+.pv i { display: block; height: 3px; margin-top: 2px; border-radius: 2px; background: linear-gradient(to right, var(--c) var(--amount), var(--grid) var(--amount)); }
+.pick-detail { white-space: pre-line; }
+.pick-note { font-size: 12px; line-height: 1.45; color: var(--ink-2); margin: 4px 0 8px; }
+.pick-note:empty { display: none; }
 @media (max-width: 719px) {
-  .pick { grid-template-columns: minmax(0, 1fr) auto auto auto; column-gap: 12px; row-gap: 4px; padding: 8px 12px 8px 14px; }
-  .pick-labels { grid-column: 1 / -1; }
+  .pick, .pick-head { grid-template-columns: minmax(0, 1fr) 38px 64px 46px; column-gap: 8px; padding: 6px 10px; }
+  .pick-identity { grid-template-columns: 1fr; gap: 3px; }
   .pick-model { flex-wrap: wrap; }
   .pick-model .pm-name { white-space: normal; overflow: visible; }
   .pv { font-size: 14px; }

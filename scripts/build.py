@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import math
-import statistics
 import sys
 from pathlib import Path
 
@@ -72,55 +71,76 @@ def merge_close(variants: list, tol: dict) -> None:
 def _knee(pool: list, key: str, tol: dict):
     """Knee of the intelligence-vs-`key` Pareto frontier (Kneedle-style: biggest gap above the line between
     the frontier's ends, on normalised intelligence and log `key`). Points within the score tolerance of the
-    best knee count as tied; the one lowest on `key` wins."""
+    best knee count as tied. Return the cheapest/fastest meaningful knee and its next upgrade,
+    or None when the bend does not exceed the score tolerance."""
     pts = [p for p in pool if p[1]["intelligence"] is not None and p[1][key] is not None and p[1][key] > 0]
     front = [p for p in pts if not any(
         q is not p and q[1]["intelligence"] >= p[1]["intelligence"] and q[1][key] <= p[1][key]
         and (q[1]["intelligence"] > p[1]["intelligence"] or q[1][key] < p[1][key]) for q in pts)]
-    front.sort(key=lambda p: p[1][key])
+    # Identical coordinates represent one frontier point. Prefer the better third measure.
+    other = "time" if key == "cost" else "cost"
+    front.sort(key=lambda p: (p[1][key], p[1][other] if p[1][other] is not None else math.inf))
+    front = [p for i, p in enumerate(front) if not i or p[1][key] != front[i - 1][1][key]]
     if len(front) < 3:
         return None
     lo_i, hi_i = front[0][1]["intelligence"], front[-1][1]["intelligence"]
     lo_x, hi_x = math.log(front[0][1][key]), math.log(front[-1][1][key])
     if hi_i <= lo_i or hi_x <= lo_x:
         return None
-    score = lambda p: ((p[1]["intelligence"] - lo_i) / (hi_i - lo_i)
-                       - (math.log(p[1][key]) - lo_x) / (hi_x - lo_x))
+    def gap(p):
+        position = (math.log(p[1][key]) - lo_x) / (hi_x - lo_x)
+        return p[1]["intelligence"] - (lo_i + position * (hi_i - lo_i))
+
     inner = front[1:-1]
-    best = max(score(p) for p in inner)
-    eps = tol["intelligence_abs"] / (hi_i - lo_i)
-    return min((p for p in inner if best - score(p) <= eps), key=lambda p: p[1][key])
+    best = max(gap(p) for p in inner)
+    noise = tol["intelligence_abs"]
+    meaningful = [p for p in inner if gap(p) > noise and best - gap(p) <= noise]
+    if not meaningful:
+        return None
+    winner = meaningful[0]
+    return winner, front[front.index(winner) + 1]
 
 
-def quick_picks(models: list, tol: dict) -> list:
+def quick_picks(models: list, tol: dict, budget_floor: float) -> list:
     """Variants that clearly win a common trade-off, merged into one entry per variant."""
-    pool = [(m, v) for m in models for v in m["variants"] if v["status"] != "unconfirmed" and not v["merged_into"]]
+    pool = [(m, v) for m in models for v in m["variants"] if v["status"] == "ok"]
     full = [p for p in pool if all(p[1][k] is not None for k in aa.MEASURES)]
     beats = {p[1]["slug"]: sum(dominates(p[1], q[1], tol) for q in full if q is not p) for p in full}
     found = []
 
-    scored = [p for p in pool if p[1]["intelligence"] is not None and p[1]["cost"] is not None]
+    scored = [p for p in pool if p[1]["intelligence"] is not None]
+    def cheapest(p):
+        return (p[1]["cost"] if p[1]["cost"] is not None else math.inf, -p[1]["intelligence"],
+                p[1]["time"] if p[1]["time"] is not None else math.inf)
+
     if scored:
         top = max(p[1]["intelligence"] for p in scored)
-        found.append(("smartest", "Smartest", "Highest score; the cheapest within noise of the top",
-                      min((p for p in scored if top - p[1]["intelligence"] <= tol["intelligence_abs"]),
-                          key=lambda p: p[1]["cost"])))
-    k = _knee(pool, "cost", tol)
-    if k:
-        found.append(("value", "Best value", "Where paying more stops buying much more score (cost knee)", k))
-    k = _knee(pool, "time", tol)
-    if k:
-        found.append(("fast", "Fast & smart", "Where waiting longer stops buying much more score (wait knee)", k))
-    if scored:
-        med = statistics.median(p[1]["intelligence"] for p in scored)
-        found.append(("budget", "Budget", f"Cheapest that scores above the median ({med:.0f})",
-                      min((p for p in scored if p[1]["intelligence"] >= med), key=lambda p: p[1]["cost"])))
+        band = tol["intelligence_abs"]
+        winner = min((p for p in scored if top - p[1]["intelligence"] <= band), key=cheapest)
+        why = f"Within {band:g} points of the top score of {top:g}."
+        if winner[1]["cost"] is not None:
+            why += " Lowest measured cost in that range."
+        found.append(("smartest", "Smartest", why, winner, None))
+    value = _knee(pool, "cost", tol)
+    if value:
+        found.append(("value", "Value", "Score gains taper off as cost rises.", *value))
+    fast = _knee(pool, "time", tol)
+    if fast:
+        winner, next_up = fast
+        comparison = value[0] if value and value[0] != winner else next_up
+        found.append(("fast", "Fast+smart", "Score gains taper off as wait increases.", winner, comparison))
+    budget = [p for p in scored if p[1]["intelligence"] >= budget_floor and p[1]["cost"] is not None]
+    if budget:
+        found.append(("budget", "Budget", f"Cheapest at score ≥ {budget_floor:g}.", min(budget, key=cheapest), None))
 
     out: dict = {}
-    for pid, label, why, (m, v) in found:
+    for pid, label, why, (m, v), comparison in found:
         e = out.setdefault(v["slug"], {"slug": v["slug"], "model": m["key"], "effort": v["effort"],
                                        "picks": [], "beats": beats.get(v["slug"], 0)})
-        e["picks"].append({"id": pid, "label": label, "why": why})
+        pick = {"id": pid, "label": label, "why": why}
+        if comparison:
+            pick["compare_slug"] = comparison[1]["slug"]
+        e["picks"].append(pick)
     return list(out.values())
 
 
@@ -199,6 +219,9 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
         raise BuildError(f"config/axes.json has no entry for index major version {major!r} "
                          f"(version {version!r}); add one before building")
     ax = axes[major]
+    if major not in settings["budget_score_by_index_major"]:
+        raise BuildError(f"configure a Budget score floor for index major version {major}")
+    budget_floor = settings["budget_score_by_index_major"][major]
     tol = settings["tolerance"]
     recs = {r.get("slug"): r for r in latest.get("records", [])}
     health = {"not_tracked": [], "unconfirmed": [], "missing": [], "duplicates": [],
@@ -232,7 +255,7 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
 
         # One variant per effort: pinned before unconfirmed, no note before note, pin order.
         by_effort: dict = {}
-        for v in sorted(variants, key=lambda v: (v["status"] == "unconfirmed", v["note"] is not None,
+        for v in sorted(variants, key=lambda v: (v["status"] != "ok", v["status"] == "unconfirmed", v["note"] is not None,
                                                  v["_pin"] if v["_pin"] is not None else 999)):
             if v["effort"] in by_effort:
                 health["duplicates"].append({"model": m["display_name"], "kept": by_effort[v["effort"]]["slug"],
@@ -287,9 +310,10 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
         "settings": {k: settings[k] for k in ("effort_order", "tolerance", "stale_hours", "timezone")},
         "models": models,
         "health": health,
-        "quick_picks": quick_picks(models, tol),
+        "budget_score_floor": budget_floor,
+        "quick_picks": quick_picks(models, tol, budget_floor),
         # The same picks within each plan, in slate order (allowances are per plan).
-        "plan_picks": [{"plan": sub, "picks": quick_picks([mm for mm in models if mm["subscription"] == sub], tol)}
+        "plan_picks": [{"plan": sub, "picks": quick_picks([mm for mm in models if mm["subscription"] == sub], tol, budget_floor)}
                        for sub in dict.fromkeys(mm["subscription"] for mm in models)],
     }
 

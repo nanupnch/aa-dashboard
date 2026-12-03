@@ -22,6 +22,7 @@ const effLabel = (e) => EFFORT_LABELS[e] || (e ? e[0].toUpperCase() + e.slice(1)
 
 /* ---------- formatting ---------- */
 function money(v) {
+  if (v === 0) return '$0.00';
   const p = Number(v.toPrecision(2));
   if (p >= 10) return '$' + Math.round(p);
   if (p >= 1) return '$' + p.toFixed(1);
@@ -102,23 +103,27 @@ function qualifies(v) {
   return true;
 }
 const below = (v) => thresholdOn() && !qualifies(v);
-const candidates = () => state.data.models.flatMap((m) => m.variants).filter((v) => v.status !== 'unconfirmed' && !v.merged_into);
+const current = (v) => v.status === 'ok';
+const candidates = () => state.data.models.flatMap((m) => m.variants).filter(current);
+const byCost = (a, b) => (a.cost ?? Infinity) - (b.cost ?? Infinity)
+  || (b.intelligence ?? -Infinity) - (a.intelligence ?? -Infinity) || (a.time ?? Infinity) - (b.time ?? Infinity);
 // The cheapest effort of this model that meets every active threshold.
 function pickGoodEnough(model) {
-  const vs = model.variants.filter((v) => v.status !== 'unconfirmed' && !v.merged_into);
-  const ok = vs.filter(qualifies)
-    .sort((a, b) => (a.cost ?? Infinity) - (b.cost ?? Infinity) || effortIdx(a.effort) - effortIdx(b.effort));
+  const vs = model.variants.filter(current);
+  const ok = vs.filter(qualifies).sort(byCost);
   if (ok.length) return { v: ok[0], meets: true };
   const fb = state.minScore != null
     ? vs.filter((v) => v.intelligence != null).sort((a, b) => b.intelligence - a.intelligence)[0]
     : vs.filter((v) => v.time != null).sort((a, b) => a.time - b.time)[0];
   return { v: fb || null, meets: false };
 }
-// The overall suggestion: cheapest and fastest among each model's good-enough pick.
+// The two winners can be different efforts of the same model.
 function bestPicks() {
-  const ok = state.data.models.map((m) => ({ m, ...pickGoodEnough(m) })).filter((r) => r.meets && r.v);
-  const best = (k) => ok.filter((r) => r.v[k] != null).sort((a, b) => a.v[k] - b.v[k])[0];
-  return { cheap: best('cost'), fast: best('time') };
+  const ok = candidates().filter(qualifies);
+  return {
+    cheap: ok.filter((v) => v.cost != null).sort(byCost)[0],
+    fast: ok.filter((v) => v.time != null).sort((a, b) => a.time - b.time || byCost(a, b))[0],
+  };
 }
 // Walk the values from loose to strict and keep the loosest value of each run with the same suggestion.
 function computeStops(name) {
@@ -132,7 +137,7 @@ function computeStops(name) {
   for (const x of vals) {
     state[th.state] = x;
     let sig;
-    if (th.trigger === 'overall') { const b = bestPicks(); sig = `${b.cheap?.v.slug}|${b.fast?.v.slug}`; }
+    if (th.trigger === 'overall') { const b = bestPicks(); sig = `${b.cheap?.slug}|${b.fast?.slug}`; }
     else sig = state.data.models.map((m) => { const p = pickGoodEnough(m); return p.meets ? p.v.slug : '-'; }).join(',');
     if (sig !== prev) { stops.push(x); prev = sig; }
   }
@@ -256,10 +261,11 @@ function rowHtml(r) {
   const gm = thresholdOn();
   const effNote = v && (gm || v.effort !== state.effort)
     ? ` <span class="eff" title="${gm ? (r.meets ? 'Cheapest effort that meets the thresholds' : 'Never meets the thresholds; closest effort shown') : pickReason(m, v)}">${effLabel(v.effort)}</span>` : '';
-  const badges = (r.badges || []).map((b) => { const w = b === '$' ? 'Cheapest' : 'Fastest'; return `<span class="pick-badge" title="${w} model that's good enough" aria-label="${w}">${b}</span>`; }).join('');
+  const badges = (r.badges || []).map((b) => `<span class="pick-badge" title="${esc(b.title)}">${esc(b.text)}</span>`).join('');
   const aria = v ? `${m.display_name} (${m.subscription}), ${effLabel(v.effort)}: intelligence ${fmt('intelligence', v.intelligence)}, ${fmt('cost', v.cost)} per task, ${fmt('time', v.time)} wait` : m.display_name;
   const dim = (gm ? !r.meets : v && v.dominated_by && !state.showBeaten) ? ' dim' : '';
-  return `<div class="row${dim}" role="button" tabindex="0" data-key="${esc(m.key)}" style="--c:var(--${sk})" aria-label="${esc(aria)}" title="${esc(m.subscription)} · ${esc(m.tier_role)}">`
+  const rowLabel = [aria, ...(r.badges || []).map((b) => b.title)].join('. ');
+  return `<div class="row${dim}" role="button" tabindex="0" data-key="${esc(m.key)}" style="--c:var(--${sk})" aria-label="${esc(rowLabel)}" title="${esc(m.subscription)} · ${esc(m.tier_role)}">`
     + `<div class="name">${rank}${glyph(m)}<b>${esc(m.display_name)}</b>${effNote}${badges}</div>`
     + lanes().map((l) => laneSvg(m, v, l.key)).join('') + '</div>';
 }
@@ -288,8 +294,11 @@ function renderLineup() {
     const bp = bestPicks();
     for (const r of rows) {
       r.badges = [];
-      if (bp.cheap && bp.cheap.m === r.model) r.badges.push('$');
-      if (bp.fast && bp.fast.m === r.model) r.badges.push('⚡');
+      if (bp.cheap && bp.cheap === r.v) r.badges.push({ text: '$', title: 'Cheapest qualifying effort' });
+      if (bp.fast && r.model.variants.includes(bp.fast)) {
+        const detail = `${effLabel(bp.fast.effort)} · ${seconds(bp.fast.time)}`;
+        r.badges.push({ text: bp.fast === r.v ? '⚡' : `⚡ ${detail}`, title: `Fastest qualifying effort: ${detail}` });
+      }
     }
   }
   const html = headRow() + rows.map(rowHtml).join('');
@@ -348,12 +357,13 @@ function capBars(m) {
   }).join('');
   return `<h3>Capabilities</h3><div class="caps">${rows}</div>`;
 }
-function openDetail(key) {
+function openDetail(key, pickReason = '') {
   const m = state.data.models.find((x) => x.key === key);
   if (!m) return;
   const dlg = $('#detail');
   $('#detail-h').innerHTML = `<span class="swatch" style="--c:var(--${subKey(m.subscription)})"></span>${esc(m.display_name)} <span class="muted">${esc(m.tier_role)}</span>`;
   $('.dlg-body', dlg).innerHTML = (m.notes ? `<blockquote>${esc(m.notes)}</blockquote>` : '')
+    + (pickReason ? `<p class="pick-detail">${esc(pickReason)}</p>` : '')
     + variantTable(m.variants.map((v) => ({ m, v })), false)
     + capBars(m);
   dlg.showModal();
@@ -397,7 +407,8 @@ function renderTradeoff() {
   let lines = '', dots = '', hits = '';
   for (const m of d.models) {
     const sk = subKey(m.subscription);
-    const pts = m.variants.filter((v) => shown(v) && v.intelligence != null && v[xKey] != null)
+    const pts = m.variants.filter((v) => (thresholdOn() ? current(v) && (qualifies(v) || shown(v)) : shown(v))
+      && v.intelligence != null && v[xKey] != null)
       .map((v) => ({ m, v, sk, x: xs(pos(xKey, v[xKey])), y: ys(v.intelligence) }));
     if (!pts.length) continue;
     all.push(...pts);
@@ -426,7 +437,7 @@ function renderTradeoff() {
   }
   if (thresholdOn()) {
     const okPts = all.filter((p) => qualifies(p.v));
-    const bestPt = okPts.sort((a, b) => b.x - a.x)[0]; // furthest right = cheapest / fastest
+    const bestPt = okPts.sort((a, b) => a.v[xKey] - b.v[xKey] || byCost(a.v, b.v))[0];
     if (bestPt) ring = `<circle class="ring" cx="${bestPt.x.toFixed(1)}" cy="${bestPt.y.toFixed(1)}" r="11"/>`;
   }
   let pareto = '';
@@ -550,13 +561,11 @@ function syncThresholds() {
     wrap.classList.toggle('on', on);
   }
 }
-// Set one threshold (null / ≤ 0 = off; capped at its strictest stop), then redraw.
+// Typed limits are exact, even outside the range of the slider.
 function setThreshold(name, v) {
-  const th = TH[name], st = th.stops;
-  let val = v == null || !Number.isFinite(v) || v <= 0 ? null : Math.round(v * 100) / 100;
-  if (val != null && st.length) val = name === 'score' ? Math.min(val, st[st.length - 1]) : Math.max(val, st[0]);
-  state[th.state] = val;
+  state[TH[name].state] = Number.isFinite(v) && v >= 0 ? v : null;
   syncThresholds();
+  renderPicks();
   renderEfforts();
   renderLineup();
   renderTradeoff();
@@ -571,6 +580,41 @@ function clearThresholds() {
 
 /* ---------- quick picks ---------- */
 const PICK_SHORT = { smartest: 'Smartest', value: 'Value', fast: 'Fast+smart', budget: 'Budget' };
+function comparisonText(v, slug) {
+  const other = bySlug(slug);
+  if (!other) return '';
+  const delta = (n) => Number(Math.abs(n).toFixed(2));
+  const change = v.intelligence - other.intelligence;
+  const parts = [change ? `${delta(change)} points ${change > 0 ? 'higher' : 'lower'}` : 'same score'];
+  if (v.cost != null && other.cost > 0) {
+    parts.push(`${Number((v.cost / other.cost).toPrecision(2))}× the cost`);
+  }
+  if (v.time != null && other.time != null) {
+    const diff = v.time - other.time;
+    const wait = `${delta(diff)} s ${diff > 0 ? 'longer' : 'shorter'}`;
+    parts.push(!diff ? 'same wait' : within('time', other.time, v.time) ? `similar wait (${wait})` : `${wait} wait`);
+  }
+  return `Compared with ${other.name}, ${parts.join(', ')}.`;
+}
+
+function filteredBudget(entries, models, floor) {
+  const rows = entries.map((e) => ({ ...e, picks: e.picks.filter((p) => p.id !== 'budget') }))
+    .filter((e) => e.picks.length);
+  const options = models.flatMap((m) => m.variants.map((v) => ({ m, v })));
+  const best = options.filter(({ v }) => current(v) && qualifies(v) && v.intelligence != null
+    && v.intelligence >= floor && v.cost != null).sort((a, b) => byCost(a.v, b.v))[0];
+  if (best) {
+    let row = rows.find((e) => e.slug === best.v.slug);
+    if (!row) {
+      row = { model: best.m.key, slug: best.v.slug, picks: [] };
+      rows.push(row);
+    }
+    const wait = state.maxTime == null ? '' : ` and wait ≤ ${state.maxTime} s`;
+    row.picks.push({ id: 'budget', label: 'Budget', why: `Cheapest at score ≥ ${floor}${wait}.` });
+  }
+  return rows;
+}
+
 function renderPicks() {
   // Overall, or within one plan (allowances are per plan). One compact row per winning variant:
   // labels | model + effort | score · cost · wait (aligned columns).
@@ -580,18 +624,35 @@ function renderPicks() {
     ...plans.map((p) => ({ id: p.plan, label: p.plan.split(' ')[0], title: p.plan, sk: subKey(p.plan) }))];
   $('#picks-plan').hidden = !plans.length;
   $('#picks-plan').innerHTML = tabs.map((t) => `<button type="button" data-plan="${esc(t.id)}" aria-pressed="${t.id === state.picksPlan}" title="${esc(t.title)}"${t.sk ? ` style="--c:var(--${t.sk})"` : ''}>${t.sk ? '<span class="pbar" aria-hidden="true"></span>' : ''}${esc(t.label)}</button>`).join('');
-  const qp = (state.picksPlan === 'overall' ? state.data.quick_picks : plans.find((p) => p.plan === state.picksPlan).picks) || [];
-  $('#picks-sec').hidden = !(state.data.quick_picks || []).length;
+  const overall = state.picksPlan === 'overall';
+  const models = state.data.models.filter((m) => overall || m.subscription === state.picksPlan);
+  const entries = (overall ? state.data.quick_picks : plans.find((p) => p.plan === state.picksPlan).picks) || [];
+  const floor = state.minScore ?? state.data.budget_score_floor;
+  const qp = thresholdOn() && floor != null ? filteredBudget(entries, models, floor) : entries;
+  const ids = new Set(qp.flatMap((e) => e.picks.map((p) => p.id)));
+  const messages = [];
+  if (!ids.has('value')) messages.push('Value: no clear winner');
+  if (!ids.has('fast')) messages.push('Fast+smart: no clear winner');
+  const limits = [floor != null ? `≥${floor}` : '', state.maxTime != null ? `≤${state.maxTime}s` : ''].filter(Boolean).join(' · ');
+  if (!ids.has('budget') && floor != null) {
+    messages.push(`Budget ${limits}: no match`);
+  }
+  $('#picks-sec').hidden = !state.data.models.length;
+  $('#pick-status').textContent = messages.join('  ·  ');
   $('#picks').innerHTML = qp.map((e) => {
     const m = state.data.models.find((x) => x.key === e.model);
     const v = m && m.variants.find((x) => x.slug === e.slug);
     if (!v) return '';
-    const why = e.picks.map((p) => `${p.label}: ${p.why}`).join('\n')
+    const why = e.picks.map((p) => [p.label + ' · ' + p.why, p.compare_slug && comparisonText(v, p.compare_slug)].filter(Boolean).join(' ')).join('\n')
       + (e.beats ? `\nBeats ${e.beats} other variant${e.beats > 1 ? 's' : ''} on all three measures` : '');
     return `<button type="button" class="pick" data-key="${esc(m.key)}" style="--c:var(--${subKey(m.subscription)})" title="${esc(why)}">`
-      + `<span class="pick-labels">${e.picks.map((p) => `<span class="pick-label">${esc(PICK_SHORT[p.id] || p.label)}</span>`).join('')}</span>`
-      + `<span class="pick-model">${glyph(m)}<span class="pm-name">${esc(m.display_name)}</span> <span class="eff">${effLabel(v.effort)}</span></span>`
-      + ['intelligence', 'cost', 'time'].map((k) => `<b class="pv">${fmt(k, v[k])}</b>`).join('')
+      + `<span class="pick-identity"><span class="pick-labels">${e.picks.map((p) => `<span class="pick-label">${esc(PICK_SHORT[p.id] || p.label)}${p.id === 'budget' ? ' ' + esc(limits) : ''}</span>`).join('')}</span>`
+      + `<span class="pick-model">${glyph(m)}<span class="pm-name">${esc(m.display_name)}</span> <span class="eff">${effLabel(v.effort)}</span></span></span>`
+      + LANES.map(({ key }) => {
+        const amount = v[key];
+        const magnitude = amount == null ? 0 : key === 'intelligence' ? pos(key, amount) : 1 - pos(key, amount);
+        return `<span class="pv"><span class="sr-only">${MEASURE[key]} </span>${fmt(key, amount)}${amount == null ? '' : `<i aria-hidden="true" style="--amount:${(100 * magnitude).toFixed(1)}%"></i>`}</span>`;
+      }).join('')
       + '</button>';
   }).join('');
 }
@@ -661,6 +722,7 @@ function wire() {
     if (!b) return;
     state.effort = b.dataset.effort;
     clearThresholds();
+    renderPicks();
     renderTradeoff();
     renderEfforts();
     renderLineup();
@@ -717,7 +779,7 @@ function wire() {
     const name = wrap.dataset.th;
     const num = wrap.querySelector('.th-num');
     wrap.querySelector('.th-range').addEventListener('input', (e) => setThreshold(name, valueAt(name, Number(e.target.value))));
-    num.addEventListener('input', () => { if (num.value !== '') setThreshold(name, Number(num.value)); });
+    num.addEventListener('input', () => setThreshold(name, num.value === '' ? null : Number(num.value)));
     num.addEventListener('change', () => { setThreshold(name, num.value === '' ? null : Number(num.value)); num.value = state[TH[name].state] ?? ''; });
     num.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setThreshold(name, null); num.value = ''; num.blur(); } });
     wrap.addEventListener('click', (e) => {
@@ -735,7 +797,7 @@ function wire() {
     try { localStorage.setItem(PLAN_KEY, state.picksPlan); } catch (_) { /* no storage */ }
     renderPicks();
   });
-  $('#picks').addEventListener('click', (e) => { const p = e.target.closest('.pick'); if (p) openDetail(p.dataset.key); });
+  $('#picks').addEventListener('click', (e) => { const p = e.target.closest('.pick'); if (p) openDetail(p.dataset.key, p.title); });
   const dlg = $('#detail');
   $('.close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
