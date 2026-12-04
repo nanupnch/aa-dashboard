@@ -12,7 +12,7 @@ const LANES = [
 const MEASURE = { intelligence: 'Intelligence', cost: 'Cost/task', time: 'Wait' };
 const X0 = 0.06, X1 = 0.94; // lane padding so edge dots stay inside
 
-const state = { theme: 'system', picksPlan: 'overall', data: null, events: [], effort: null, sortBy: null, tradeX: 'cost', changesDays: null, showBeaten: false, focus: null, minScore: null, maxTime: null };
+const state = { theme: 'system', picksPlan: 'overall', data: null, events: [], effort: null, effortPicked: false, sortBy: null, tradeX: 'cost', changesDays: null, showBeaten: false, focus: null, minScore: null, maxTime: null };
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -170,10 +170,12 @@ function valueAt(name, i) {
 }
 function pick(model) {
   if (thresholdOn()) return pickGoodEnough(model).v;
-  // Closest effort to the selected one (exact, then lower, then higher). A merged variant resolves to
-  // its cheaper twin; a beaten one is skipped while beaten variants are hidden.
   const vs = model.variants.filter((v) => v.status !== 'unconfirmed');
   if (!vs.length) return null;
+  // An explicit selection can inspect a benchmark that is grouped in the default lineup.
+  const exact = vs.find((v) => v.effort === state.effort);
+  if (state.effortPicked && exact?.merged_into) return exact;
+  // For fallback choices, resolve merged variants and skip hidden beaten variants.
   const rep = (v) => (v.merged_into ? bySlug(v.merged_into) : v);
   const want = effortIdx(state.effort);
   const rank = (v) => { const d = effortIdx(v.effort) - want; return d === 0 ? 0 : d < 0 ? -d : 100 + d; };
@@ -259,13 +261,13 @@ function rowHtml(r) {
   const m = r.model, v = r.v, sk = subKey(m.subscription);
   const rank = state.sortBy && r.rank ? `<span class="rank" title="${r.tie ? 'Tie within noise' : 'Rank'}">${r.tie ? '≈' : ''}${r.rank}</span>` : '';
   const gm = thresholdOn();
-  const effNote = v && (gm || v.effort !== state.effort)
-    ? ` <span class="eff" title="${gm ? (r.meets ? 'Cheapest effort that meets the thresholds' : 'Never meets the thresholds; closest effort shown') : pickReason(m, v)}">${effLabel(v.effort)}</span>` : '';
+  const effNote = v && (gm || v.effort !== state.effort || v.merged_into)
+    ? ` <span class="eff" title="${gm ? (r.meets ? 'Cheapest effort that meets the thresholds' : 'Never meets the thresholds; closest effort shown') : v.effort === state.effort ? 'Selected effort' : pickReason(m, v)}">${effLabel(v.effort)}</span>` : '';
   const badges = (r.badges || []).map((b) => `<span class="pick-badge" title="${esc(b.title)}">${esc(b.text)}</span>`).join('');
   const aria = v ? `${m.display_name} (${m.subscription}), ${effLabel(v.effort)}: intelligence ${fmt('intelligence', v.intelligence)}, ${fmt('cost', v.cost)} per task, ${fmt('time', v.time)} wait` : m.display_name;
   const dim = (gm ? !r.meets : v && v.dominated_by && !state.showBeaten) ? ' dim' : '';
   const rowLabel = [aria, ...(r.badges || []).map((b) => b.title)].join('. ');
-  return `<div class="row${dim}" role="button" tabindex="0" data-key="${esc(m.key)}" style="--c:var(--${sk})" aria-label="${esc(rowLabel)}" title="${esc(m.subscription)} · ${esc(m.tier_role)}">`
+  return `<div class="row${dim}" role="button" tabindex="0" data-key="${esc(m.key)}" style="--c:var(--${sk})" aria-label="${esc(rowLabel)}" aria-haspopup="dialog" title="View model details · ${esc(m.subscription)} · ${esc(m.tier_role)}">`
     + `<div class="name">${rank}${glyph(m)}<b>${esc(m.display_name)}</b>${effNote}${badges}</div>`
     + lanes().map((l) => laneSvg(m, v, l.key)).join('') + '</div>';
 }
@@ -721,6 +723,7 @@ function wire() {
     const b = e.target.closest('button[data-effort]');
     if (!b) return;
     state.effort = b.dataset.effort;
+    state.effortPicked = true;
     clearThresholds();
     renderPicks();
     renderTradeoff();
