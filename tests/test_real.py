@@ -54,6 +54,7 @@ class RealSample(unittest.TestCase):
         merged = {v["slug"]: v["merged_into"] for m in latest["models"] for v in m["variants"] if v["merged_into"]}
         self.assertEqual(merged["gpt-6-2-astra-xhigh"], "gpt-6-2-astra-high")     # 61.6 vs 60.1
         self.assertEqual(merged["gpt-6-2-astra"], "gpt-6-2-astra-high")           # 62.1 vs 60.1
+        self.assertNotIn("gemini-4-neon", merged)  # Keep Neon XHigh visible at its measured score.
         self.assertEqual(merged["claude-opus-5-5"], "claude-opus-5-5-xhigh")       # 59.1 vs 57.4
         self.assertEqual(merged["gpt-6-luna-non-reasoning"], "gpt-6-luna-low")     # 9.4 vs 9.7, Low cheaper
         self.assertNotIn("gpt-6-2-sol", merged)                                    # 57.3 vs 55.7

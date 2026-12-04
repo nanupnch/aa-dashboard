@@ -277,7 +277,8 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
                         f"{m['display_name']} {v['effort']}: {LABEL[k]} {val:g} off scale "
                         f"({ax[k]['min']}–{ax[k]['max']} in config/axes.json)")
             del v["_pin"]
-        merge_close(variants, tol)
+        distinct_efforts = set(m.get("keep_distinct_efforts", ()))
+        merge_close([v for v in variants if v["effort"] not in distinct_efforts], tol)
         models.append({
             "key": m["key"], "display_name": m["display_name"], "subscription": m["subscription"],
             "tier_role": m["tier_role"], "notes": m.get("my_notes", ""), "variants": variants,
