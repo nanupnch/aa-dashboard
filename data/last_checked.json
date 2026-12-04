@@ -1,15 +1,15 @@
 {
  "date": "2026-12-04",
- "checked_at": "2026-12-04T09:49:40Z",
+ "checked_at": "2026-12-04T17:22:49Z",
  "tier": "free",
  "intelligence_index_version": 5,
- "fingerprint": "sha256:d629691b1f37e64646231be56c5da6a276927359302daae91c2f9a8225fcd2f3",
+ "fingerprint": "sha256:34277f29b283303ea20fb7155fdcad2c7ef0644d908f34785728b55d52c62441",
  "snapshot_written": "2026-12-04.json",
  "records_total": 776,
  "records_kept": 84,
  "rate_limit": {
   "X-Ratelimit-Limit": "100",
-  "X-Ratelimit-Remaining": "92",
+  "X-Ratelimit-Remaining": "88",
   "X-Ratelimit-Reset": "1796445896"
  }
 }
