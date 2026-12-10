@@ -87,7 +87,8 @@ function effortIdx(e) {
   return i < 0 ? 999 : i;
 }
 const bySlug = (slug) => state.data.models.flatMap((m) => m.variants).find((v) => v.slug === slug);
-const shown = (v) => v.status !== 'unconfirmed' && !v.merged_into && (state.showBeaten || !v.dominated_by);
+// Beaten variants and superseded models are hidden until the "beaten" chip is on.
+const shown = (v) => v.status !== 'unconfirmed' && !v.merged_into && (state.showBeaten || (!v.dominated_by && !v.superseded));
 /* ---------- good-enough thresholds: minimum score and/or maximum wait ---------- */
 // Each threshold's stops are computed on their own (the other threshold off), so they never shift.
 // Score: a stop wherever the overall $ cheapest / ⚡ fastest pick changes (per-row picks change at almost
@@ -104,7 +105,8 @@ function qualifies(v) {
 }
 const below = (v) => thresholdOn() && !qualifies(v);
 const current = (v) => v.status === 'ok';
-const candidates = () => state.data.models.flatMap((m) => m.variants).filter(current);
+// Superseded models are never suggested, even while shown.
+const candidates = () => state.data.models.flatMap((m) => m.variants).filter((v) => current(v) && !v.superseded);
 const byCost = (a, b) => (a.cost ?? Infinity) - (b.cost ?? Infinity)
   || (b.intelligence ?? -Infinity) - (a.intelligence ?? -Infinity) || (a.time ?? Infinity) - (b.time ?? Infinity);
 // The cheapest effort of this model that meets every active threshold.
@@ -138,7 +140,7 @@ function computeStops(name) {
     state[th.state] = x;
     let sig;
     if (th.trigger === 'overall') { const b = bestPicks(); sig = `${b.cheap?.slug}|${b.fast?.slug}`; }
-    else sig = state.data.models.map((m) => { const p = pickGoodEnough(m); return p.meets ? p.v.slug : '-'; }).join(',');
+    else sig = state.data.models.filter((m) => !m.superseded_by).map((m) => { const p = pickGoodEnough(m); return p.meets ? p.v.slug : '-'; }).join(',');
     if (sig !== prev) { stops.push(x); prev = sig; }
   }
   state[th.state] = saved;
@@ -215,7 +217,7 @@ function rankRows(rows, key) {
 /* ---------- lineup ---------- */
 function dotClass(v) {
   if (v.status === 'unconfirmed') return 'unconf';
-  return [v.dominated_by ? 'hollow' : '', v.status === 'stale' ? 'stale' : ''].join(' ').trim();
+  return [v.dominated_by || v.superseded ? 'hollow' : '', v.status === 'stale' ? 'stale' : ''].join(' ').trim();
 }
 function laneSvg(m, sel, key) {
   const CY = 31; // dots sit low; the selected value is printed above them so it never covers a dot
@@ -263,7 +265,8 @@ function rowHtml(r) {
   const gm = thresholdOn();
   const effNote = v && (gm || v.effort !== state.effort || v.merged_into)
     ? ` <span class="eff" title="${gm ? (r.meets ? 'Cheapest effort that meets the thresholds' : 'Never meets the thresholds; closest effort shown') : v.effort === state.effort ? 'Selected effort' : pickReason(m, v)}">${effLabel(v.effort)}</span>` : '';
-  const badges = (r.badges || []).map((b) => `<span class="pick-badge" title="${esc(b.title)}">${esc(b.text)}</span>`).join('');
+  const badges = (m.superseded_by ? `<span class="eff" title="${esc(supersededText(m))}">superseded</span>` : '')
+    + (r.badges || []).map((b) => `<span class="pick-badge" title="${esc(b.title)}">${esc(b.text)}</span>`).join('');
   const aria = v ? `${m.display_name} (${m.subscription}), ${effLabel(v.effort)}: intelligence ${fmt('intelligence', v.intelligence)}, ${fmt('cost', v.cost)} per task, ${fmt('time', v.time)} wait` : m.display_name;
   const dim = (gm ? !r.meets : v && v.dominated_by && !state.showBeaten) ? ' dim' : '';
   const rowLabel = [aria, ...(r.badges || []).map((b) => b.title)].join('. ');
@@ -286,7 +289,8 @@ function shape(tier, cx, cy, r, cls = '', style = '') {
 const glyph = (m) => `<svg class="glyph" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="--c:var(--${subKey(m.subscription)})">${shape(m.tier_role, 7, 7, 4.6, 'gdot')}</svg>`;
 function renderLineup() {
   // One flat list, largest tier first; sorting (via an expanded lane) ranks across all models.
-  const rows = state.data.models.slice().sort((a, b) => tierIdx(a.tier_role) - tierIdx(b.tier_role))
+  const rows = state.data.models.filter((m) => state.showBeaten || !m.superseded_by)
+    .sort((a, b) => tierIdx(a.tier_role) - tierIdx(b.tier_role))
     .map((model) => ({ model, v: pick(model), meets: !thresholdOn() || pickGoodEnough(model).meets }));
   if (state.sortBy) rankRows(rows, state.sortBy);
   if (thresholdOn()) {
@@ -306,7 +310,8 @@ function renderLineup() {
   const html = headRow() + rows.map(rowHtml).join('');
   $('#lineup').innerHTML = html;
   $('#lineup').classList.toggle('focused', !!state.focus);
-  const nBeaten = state.data.models.flatMap((m) => m.variants).filter((v) => v.dominated_by && !v.merged_into).length;
+  const nBeaten = state.data.models.flatMap((m) => m.variants)
+    .filter((v) => (v.dominated_by || v.superseded) && v.status !== 'unconfirmed' && !v.merged_into).length;
   const tb = $('#beaten');
   tb.setAttribute('aria-pressed', String(state.showBeaten));
   $('#beaten-n').textContent = nBeaten;
@@ -320,12 +325,27 @@ function renderEfforts() {
 }
 
 /* ---------- table view & detail ---------- */
+function supersededText(m) {
+  const s = m.superseded_by;
+  const by = s.models.map((name) => {
+    const c = s.covers.find((x) => x.model === name);
+    return `${name} (released ${shortDate(c.release_date)})`;
+  }).join(' and ');
+  const ratios = s.covers.map((c) => c.cost_ratio);
+  const lo = times(Math.min(...ratios)), hi = times(Math.max(...ratios));
+  const range = lo === hi ? `${lo}×` : `${lo}–${hi}×`;
+  return `Superseded by ${by}, which matches the score of every effort for ${range} less. `
+    + 'Left out of the picks and hidden from the lineup; "beaten" shows it.';
+}
+const times = (x) => Number(x.toPrecision(2));
 function noteFor(v) {
   const n = [];
   if (v.status === 'unconfirmed') n.push('unpinned');
   if (v.merged_into) n.push(`≈ ${effLabel(bySlug(v.merged_into).effort)}, cheaper`);
   if (v.status === 'stale') n.push(`as of ${shortDate(v.as_of)}`);
   if (v.dominated_by) n.push(`beaten by ${v.dominated_by.label.replace(/\((\w[\w-]*)\)$/, (_, e) => effLabel(e))}`);
+  const cover = v.superseded?.covers.find((c) => c.effort === v.effort);
+  if (cover) n.push(`superseded: ${cover.model} ${effLabel(cover.model_effort)} scores as high for ${times(cover.cost_ratio)}× less`);
   if (v.clamped.length) n.push('off scale');
   return n.join(' · ');
 }
@@ -335,7 +355,7 @@ function variantTable(rows, withModel) {
   const body = rows.map(({ m, v }) => {
     const first = withModel && m !== last;
     last = m;
-    return `<tr class="${first ? 'first' : ''}${v.dominated_by || v.merged_into ? ' beaten' : ''}">${withModel ? `<td>${first ? `<span class="swatch" style="--c:var(--${subKey(m.subscription)})"></span>${esc(m.display_name)}` : ''}</td>` : ''}`
+    return `<tr class="${first ? 'first' : ''}${v.dominated_by || v.merged_into || v.superseded ? ' beaten' : ''}">${withModel ? `<td>${first ? `<span class="swatch" style="--c:var(--${subKey(m.subscription)})"></span>${esc(m.display_name)}` : ''}</td>` : ''}`
       + `<td>${effLabel(v.effort)}</td><td class="num">${fmt('intelligence', v.intelligence)}</td><td class="num">${fmt('cost', v.cost)}</td><td class="num">${fmt('time', v.time)}</td>`
       + `<td class="num">${v.prices.input == null ? '—' : '$' + v.prices.input}</td><td class="num">${v.prices.output == null ? '—' : '$' + v.prices.output}</td>`
       + `<td class="note">${esc(noteFor(v))}</td></tr>`;
@@ -366,6 +386,7 @@ function openDetail(key, pickReason = '') {
   $('#detail-h').innerHTML = `<span class="swatch" style="--c:var(--${subKey(m.subscription)})"></span>${esc(m.display_name)} <span class="muted">${esc(m.tier_role)}</span>`;
   $('.dlg-body', dlg).innerHTML = (m.notes ? `<blockquote>${esc(m.notes)}</blockquote>` : '')
     + (pickReason ? `<p class="pick-detail">${esc(pickReason)}</p>` : '')
+    + (m.superseded_by ? `<p class="pick-detail">${esc(supersededText(m))}</p>` : '')
     + variantTable(m.variants.map((v) => ({ m, v })), false)
     + capBars(m);
   dlg.showModal();
@@ -410,7 +431,7 @@ function renderTradeoff() {
   for (const m of d.models) {
     const sk = subKey(m.subscription);
     const pts = m.variants.filter((v) => (thresholdOn() ? current(v) && (qualifies(v) || shown(v)) : shown(v))
-      && v.intelligence != null && v[xKey] != null)
+      && (state.showBeaten || !v.superseded) && v.intelligence != null && v[xKey] != null)
       .map((v) => ({ m, v, sk, x: xs(pos(xKey, v[xKey])), y: ys(v.intelligence) }));
     if (!pts.length) continue;
     all.push(...pts);
@@ -603,7 +624,7 @@ function filteredBudget(entries, models, floor) {
   const rows = entries.map((e) => ({ ...e, picks: e.picks.filter((p) => p.id !== 'budget') }))
     .filter((e) => e.picks.length);
   const options = models.flatMap((m) => m.variants.map((v) => ({ m, v })));
-  const best = options.filter(({ v }) => current(v) && qualifies(v) && v.intelligence != null
+  const best = options.filter(({ v }) => current(v) && !v.superseded && qualifies(v) && v.intelligence != null
     && v.intelligence >= floor && v.cost != null).sort((a, b) => byCost(a.v, b.v))[0];
   if (best) {
     let row = rows.find((e) => e.slug === best.v.slug);
@@ -822,6 +843,7 @@ async function main() {
       fetch('data/changes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { events: [] })).catch(() => ({ events: [] })),
     ]);
     state.data = latest;
+    for (const m of latest.models) for (const v of m.variants) v.superseded = m.superseded_by || null;
     state.events = changes.events || [];
     state.changesDays = changes.window_days || null;
     const present = new Set(latest.models.flatMap((m) => m.variants.map((v) => v.effort)));

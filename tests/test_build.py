@@ -92,6 +92,65 @@ class QuickPicks(unittest.TestCase):
         self.assertFalse(any(p["id"] == "budget" for e in unavailable for p in e["picks"]))
 
 
+def sm(name, release, *variants, plan="Google AI Pro"):
+    return {"key": name.lower(), "display_name": name, "subscription": plan, "release_date": release,
+            "superseded_by": None, "variants": list(variants)}
+
+
+class Supersede(unittest.TestCase):
+    def test_newer_model_covering_every_effort_supersedes(self):
+        # Argon on Dec 4: Hydrogen High scores as high as both efforts for 3.8-4.6x less, though it waits longer.
+        argon = sm("Argon", "2026-09-30", dict(mv("a-med", "medium", 48, 8.63), time=8.6),
+                   dict(mv("a-high", "high", 51, 7.06), time=33.1))
+        hydrogen = sm("Hydrogen", "2026-11-12", dict(mv("h-med", "medium", 41, 0.80), time=11.4),
+                      dict(mv("h-high", "high", 51, 1.87), time=17.7))
+        build.supersede([argon, hydrogen], TOL)
+        s = argon["superseded_by"]
+        self.assertEqual(s["models"], ["Hydrogen"])
+        self.assertEqual([(c["effort"], c["slug"], c["cost_ratio"]) for c in s["covers"]],
+                         [("medium", "h-high", 4.61), ("high", "h-high", 3.78)])
+        self.assertIsNone(hydrogen["superseded_by"])  # older models never supersede newer ones
+
+    def test_one_uncovered_effort_keeps_the_model(self):
+        old = sm("Old", "2026-09-01", mv("o-low", "low", 29, 0.07), mv("o-high", "high", 43, 0.26))
+        new = sm("New", "2026-11-01", mv("n-low", "low", 41, 0.18))
+        build.supersede([old, new], TOL)
+        self.assertIsNone(old["superseded_by"])  # nothing newer reaches 27 for less than $0.063
+
+    def test_cover_needs_clearly_lower_cost_and_score_within_tolerance(self):
+        old = sm("Old", "2026-09-01", mv("o", "high", 50, 1.0))
+        for newer in (mv("n", "high", 50, 0.95), mv("n", "high", 47.9, 0.1)):  # 5% cheaper; 2.1 points lower
+            new = sm("New", "2026-11-01", newer)
+            build.supersede([old, new], TOL)
+            self.assertIsNone(old["superseded_by"])
+        new = sm("New", "2026-11-01", mv("n", "high", 48, 0.89))
+        build.supersede([old, new], TOL)
+        self.assertEqual(old["superseded_by"]["models"], ["New"])
+
+    def test_other_plans_and_unknowns_never_supersede(self):
+        cheap = mv("n", "high", 60, 0.1)
+        cases = [
+            (sm("Old", "2026-09-01", mv("o", "high", 50, 1.0)), sm("New", "2026-11-01", cheap, plan="Claude Pro")),
+            (sm("Old", None, mv("o", "high", 50, 1.0)), sm("New", "2026-11-01", cheap)),
+            (sm("Old", "2026-09-01", mv("o", "high", 50, 1.0)), sm("New", "2026-09-01", cheap)),   # same day
+            (sm("Old", "2026-09-01", mv("o", "high", 50, None)), sm("New", "2026-11-01", cheap)),  # no cost
+            (sm("Old", "2026-09-01", mv("o", "high", 50, 1.0)), sm("New", "2026-11-01", dict(cheap, status="stale"))),
+        ]
+        for old, new in cases:
+            build.supersede([old, new], TOL)
+            self.assertIsNone(old["superseded_by"])
+
+    def test_superseded_models_never_win_picks(self):
+        fast = sm("Fast", "2026-09-01", dict(mv("f", "medium", 48, 1.0), time=1.0))
+        others = sm("Other", "2026-11-01", dict(mv("o1", "low", 20, 0.1), time=5.0),
+                    dict(mv("o2", "medium", 40, 0.5), time=10.0), dict(mv("o3", "high", 50, 2.0), time=40.0))
+        winners = lambda: {p["id"]: e["slug"] for e in build.quick_picks([fast, others], TOL, 45) for p in e["picks"]}
+        self.assertEqual(winners()["budget"], "f")
+        fast["superseded_by"] = {"models": ["Other"], "covers": []}
+        self.assertEqual(winners()["budget"], "o3")
+        self.assertNotIn("f", winners().values())
+
+
 class Changed(unittest.TestCase):
     def test_tolerances(self):
         self.assertFalse(build.changed("intelligence", 50, 52, TOL))

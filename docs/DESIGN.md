@@ -226,6 +226,18 @@ A measure missing on either side counts as "no worse" for neither variant, so th
 
 **Merging close variants.** Within one model, two efforts whose intelligence scores are within the tolerance (±2 points) count as the same result, so only the cheaper one is shown. Variants are visited cheapest first. Each one either becomes a kept representative, or is merged into the cheapest kept variant whose score is within tolerance (`merged_into` on the folded variant, `merged` on the one kept). Selecting a merged effort shows the cheaper one, tagged with its effort. Merged variants don't take part in dominance and appear greyed in the detail table. Variants with no score or no cost are never merged. On the first real data this folded Astra XHigh into High, Opus and Haiku Max into XHigh, Flash High into Medium, and Terra and Luna "No reasoning" into Low.
 
+**Superseded models** (added Dec 10). A model is superseded when, for every one of its efforts, a model released later on the same plan has a current effort that scores at least as high (within ±2 points) and costs clearly less (beyond the 10% tolerance). The model's release date is the earliest `release_date` among its confirmed variants. The result goes on the model as `superseded_by`: the newer models' names, plus, for each effort, the cheapest covering effort and the cost ratio.
+
+- **Why age isn't the test.** Every model is measured on the same index, so an older model's score isn't stale. Age matters only through what the newer model offers. A newer model that covers the old one's whole score range for clearly less has replaced it.
+- **Why wait is not compared.** Wait is the stand-in measure, and the decision this page serves is about allowance. If any newer model's effort waited longer, letting wait count would keep alive a model that costs several times more at every score.
+- **When a model is kept.** A model is kept when any of its efforts has no score or cost, when it has no release date, or when the only covering effort is stale.
+- **How the page treats it.**
+  - Superseded models never win Quick picks and are never suggested by the Score or Wait thresholds.
+  - They never mark another variant beaten.
+  - They are hidden from the Lineup and the trade-off chart until the "beaten" chip is on. Then they appear with hollow dots and a "superseded" tag.
+  - The detail panel explains which model replaced them.
+- **First real result (Dec 4 data).** Only Gemini 4 Argon (released Sep 30) qualifies. Gemini 4 Hydrogen High (released Nov 12) scores as high as Argon Medium for 4.6× less and Argon High for 3.8× less. Argon Medium had been Google's Fast+smart pick on 18 of 23 days, because Fast+smart ignores cost. A replay over every snapshot flagged no other model.
+
 **Ranking with ties.** When sorting by a lane, values within the tolerance of the value ranked just above share its rank. Ties are broken alphabetically and drawn with an "≈" before the rank.
 
 **Change log.** Compare consecutive snapshots and emit events:
@@ -255,6 +267,8 @@ A measure missing on either side counts as "no worse" for neither variant, so th
       "subscription": "Claude Pro",
       "tier_role": "Flagship",
       "notes": "",
+      "release_date": "2026-09-22",
+      "superseded_by": null,
       "variants": [
         {
           "slug": "claude-opus-5-5-max", "effort": "max", "note": null,
@@ -292,7 +306,7 @@ A measure missing on either side counts as "no worse" for neither variant, so th
 ```
 
 - **Row:** model name and tier role. In each lane there is one small dot per effort, joined low → max by a thin line. The selected effort is a large dot with its value printed. **A hollow dot means dominated.** A grey dot means unconfirmed.
-- **Beaten variants are hidden by default.** The "○ beaten N" chip in the key toggles them back on, as hollow dots. While they're hidden, a row whose selected effort is beaten shows its closest effort that isn't, tagged with that effort's name. A row with every effort beaten still shows its closest one, dimmed. The detail table always lists every variant.
+- **Beaten variants are hidden by default.** The "○ beaten N" chip in the key toggles them back on, as hollow dots. While they're hidden, a row whose selected effort is beaten shows its closest effort that isn't, tagged with that effort's name. A row with every effort beaten still shows its closest one, dimmed. The chip also hides superseded models (§6.2) entirely. The detail table always lists every variant.
 - **Wait threshold:** a second control, "Wait ≤ … s", identical in shape (slider, − / +, number box in seconds, ✕). Both thresholds combine: each row shows its cheapest effort meeting *every* active threshold. Its slider runs from fastest (left) to "any" (right), so both controls read as number lines. Each control's stops are computed independently (the other threshold off) and never shift. Wait stops trigger when *any* model's suggested effort changes (11 on the first real data). The overall-pick rule used for score gave only 3, because cheap small models win regardless of wait. The limit is drawn in the Faster lane and, in the Wait view, as a vertical line on the trade-off chart.
 - **Good-enough threshold:** a "Score" control next to the effort buttons: a slider and − / + steppers that move only between **stops** (the scores where the suggested cheapest or fastest model changes, 18 on the first real data instead of ~60 integer steps), a number box for typing any exact value (kept as typed even beyond the available scores, with Esc to clear) and a ✕ reset. Stops are computed in the browser from the loaded data. Per-row picks were considered as the trigger but change at almost every score (34 of 35), so they wouldn't reduce the steps. Off by default. When it's set, each row shows that model's *cheapest* effort scoring at least the threshold, tagged with the effort. Models that never reach it drop to the bottom, dimmed, showing their best effort. Good-enough rows are ordered by cost. The cheapest and fastest qualifying efforts are marked $ and ⚡. When they differ within one model, the fastest badge names its effort and wait. A dashed line marks the threshold in the Smarter lane and across the trade-off chart, where points below it fade and the furthest-right point above it is ringed. Choosing an effort button turns the threshold off. This replaces composite intelligence-per-$ axes: those are dominated by cost's 2,000× range, need ratio-scale scores, and hide a weighting that varies by task. A threshold matches how the choice is actually made (cheapest model that's good enough).
 - **Effort selector:** Low to Max (no "None": non-reasoning variants are merged into Low where scores match, and listed in the detail panel). The default is **Max**. If a model lacks the selected effort, the highest effort below it is used and printed with its label ("High").
@@ -311,7 +325,7 @@ Cards for the variants that clearly win a common trade-off. They are computed in
 | Fast+smart | Apply the same rule to wait and choose the fastest tied effort. Compare it with Value, or with the next higher-scoring wait-frontier effort when Value is unavailable or identical. |
 | Budget | Lowest benchmark API cost per task at or above the configured score floor. Index v5 defaults to 40. A selected minimum score replaces the default, and an active maximum wait also applies. |
 
-Every confirmed effort in the latest snapshot is eligible, including efforts folded in the default chart. Stale and unconfirmed entries are excluded. Each winning effort gets one row with its labels, measurements and explanation. A flat frontier or one with fewer than three distinct points yields “no clear trade-off.” Budget reports when no priced effort meets its limits. The Overall tab compares benchmark API dollars per task. Each subscription tab repeats the calculations within that plan.
+Every confirmed effort in the latest snapshot is eligible, including efforts folded in the default chart. Stale and unconfirmed entries are excluded, and so are superseded models (§6.2). Each winning effort gets one row with its labels, measurements and explanation. A flat frontier or one with fewer than three distinct points yields “no clear trade-off.” Budget reports when no priced effort meets its limits. The Overall tab compares benchmark API dollars per task. Each subscription tab repeats the calculations within that plan.
 
 ### 7.2 Below the Lineup
 
@@ -430,7 +444,7 @@ jobs:
 | Test | Covers |
 | --- | --- |
 | `test_parse.py` | Name → (model, effort, note); unknown labels; name collisions (GPT-6 Sol vs GPT-6.1 Sol); bare names |
-| `test_build.py` | Dominance with tolerances and missing values; tie ranking; duplicate-effort choice; drift checks (unconfirmed, missing, candidate); out-of-range values |
+| `test_build.py` | Dominance with tolerances and missing values; tie ranking; duplicate-effort choice; drift checks (unconfirmed, missing, candidate); out-of-range values; supersession (full cover, tolerances, other plans, missing data, picks) |
 | `test_change.py` | Fingerprint is stable under sub-precision speed jitter; events fire beyond tolerance only; a version change starts a new segment |
 | Fixture | `tests/fixtures/sample_response.json`, trimmed from the real step-0 response |
 
@@ -467,6 +481,7 @@ The page gets a manual check at 375 px and 1280 px, in light and dark mode, and 
 | --- | --- |
 | Variant | One model at one effort level; one row in the API |
 | Dominated | Another variant from the same subscription is no worse on all three measures and clearly better on at least one |
+| Superseded | A model whose every effort is matched in score, for clearly less cost, by a newer model on the same plan |
 | Tolerance | The difference below which two values count as equal |
 | Fingerprint | Hash of the displayed values; a snapshot is written only when it changes |
 | Lane | One of the three measure strips in the Lineup |
