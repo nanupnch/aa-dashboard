@@ -68,6 +68,38 @@ def merge_close(variants: list, tol: dict) -> None:
             rep["merged"].append(v["effort"])
 
 
+def supersede(models: list, tol: dict) -> None:
+    """Mark a model superseded when newer models on the same plan cover every one of its efforts.
+
+    An effort is covered when a current effort of a model released later, on the same plan, scores at
+    least as high (within the intelligence tolerance) and costs clearly less. Wait is not compared: a
+    model whose whole score range is available for clearly less from a newer model on its plan has been
+    replaced, and the wait measure is a stand-in. An effort with no score or cost can't be judged, so its
+    model is kept; so is a model with no release date.
+    """
+    for m in models:
+        own = [v for v in m["variants"] if v["status"] != "unconfirmed"]
+        if not m["release_date"] or not own or any(v["intelligence"] is None or v["cost"] is None for v in own):
+            continue
+        newer = [(n, w) for n in models if n["subscription"] == m["subscription"]
+                 and n["release_date"] and n["release_date"] > m["release_date"]
+                 for w in n["variants"] if w["status"] == "ok"
+                 and w["intelligence"] is not None and w["cost"] is not None]
+        covers = []
+        for v in own:
+            match = [(n, w) for n, w in newer if w["intelligence"] >= v["intelligence"] - tol["intelligence_abs"]
+                     and clearly_better("cost", w["cost"], v["cost"], tol)]
+            if not match:
+                break
+            n, w = min(match, key=lambda p: (p[1]["cost"], -p[1]["intelligence"]))
+            covers.append({"effort": v["effort"], "slug": w["slug"], "model": n["display_name"],
+                           "model_effort": w["effort"], "release_date": n["release_date"],
+                           "cost_ratio": round(v["cost"] / w["cost"], 2)})
+        else:
+            names = list(dict.fromkeys(c["model"] for c in covers))
+            m["superseded_by"] = {"models": names, "covers": covers}
+
+
 def _knee(pool: list, key: str, tol: dict):
     """Knee of the intelligence-vs-`key` Pareto frontier (Kneedle-style: biggest gap above the line between
     the frontier's ends, on normalised intelligence and log `key`). Points within the score tolerance of the
@@ -102,8 +134,10 @@ def _knee(pool: list, key: str, tol: dict):
 
 
 def quick_picks(models: list, tol: dict, budget_floor: float) -> list:
-    """Variants that clearly win a common trade-off, merged into one entry per variant."""
-    pool = [(m, v) for m in models for v in m["variants"] if v["status"] == "ok"]
+    """Variants that clearly win a common trade-off, merged into one entry per variant.
+
+    Superseded models take no part: they never win and never count as beaten."""
+    pool = [(m, v) for m in models if not m.get("superseded_by") for v in m["variants"] if v["status"] == "ok"]
     full = [p for p in pool if all(p[1][k] is not None for k in aa.MEASURES)]
     beats = {p[1]["slug"]: sum(dominates(p[1], q[1], tol) for q in full if q is not p) for p in full}
     found = []
@@ -192,6 +226,7 @@ def make_variant(rec: dict, status: str, as_of: str, pinned_index, settings: dic
             "output": aa.number(aa.get_path(rec, aa.FIELDS["price_output"])),
         },
         "_pin": pinned_index,
+        "_release": rec.get("release_date"),
     }
 
 
@@ -277,21 +312,29 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
                         f"{m['display_name']} {v['effort']}: {LABEL[k]} {val:g} off scale "
                         f"({ax[k]['min']}–{ax[k]['max']} in config/axes.json)")
             del v["_pin"]
+        # The model's launch: the earliest release date among its confirmed variants.
+        release = min((v["_release"] for v in variants if v["status"] != "unconfirmed" and v["_release"]), default=None)
+        for v in variants:
+            del v["_release"]
         distinct_efforts = set(m.get("keep_distinct_efforts", ()))
         merge_close([v for v in variants if v["effort"] not in distinct_efforts], tol)
         models.append({
             "key": m["key"], "display_name": m["display_name"], "subscription": m["subscription"],
-            "tier_role": m["tier_role"], "notes": m.get("my_notes", ""), "variants": variants,
+            "tier_role": m["tier_role"], "notes": m.get("my_notes", ""), "release_date": release,
+            "superseded_by": None, "variants": variants,
         })
 
+    supersede(models, tol)
+
     # Dominance, within one subscription only (allowances don't convert across providers).
+    # A superseded model can still be beaten, but it never hides another variant.
     for sub in {mm["subscription"] for mm in models}:
         pool = [(mm, v) for mm in models if mm["subscription"] == sub
                 for v in mm["variants"] if v["status"] != "unconfirmed" and not v["merged_into"]]
         for _, b in pool:
             best = None
             for ma, a in pool:
-                if a is not b and dominates(a, b, tol):
+                if a is not b and not ma["superseded_by"] and dominates(a, b, tol):
                     if best is None or a["intelligence"] > best[1]["intelligence"]:
                         best = (ma, a)
             if best:
