@@ -26,8 +26,11 @@ class RealSample(unittest.TestCase):
 
     def test_field_paths_resolve(self):
         missing = [(r["slug"], k) for r in self.records for k, v in aa.measures_of(r).items() if v is None]
-        # No gaps for the current slate at capture time (Gemini 3.8 Flash Low, which lacked cost, was removed).
-        self.assertEqual(missing, [])
+        # No gaps for the current slate at capture time (Gemini 3.8 Flash Low, which lacked cost, was removed),
+        # except GPT-6.3 Astra's wait: AA had not measured it on Dec 11. The path resolves for every other row.
+        astra_63 = {r["slug"] for r in self.records if r["slug"].startswith("gpt-6-3-astra")}
+        self.assertEqual(len(astra_63), 6)
+        self.assertEqual(set(missing), {(s, "time") for s in astra_63})
         for r in self.records:
             self.assertIsNotNone(aa.creator_of(r))
             self.assertIsNotNone(aa.get_path(r, aa.FIELDS["price_input"]))
@@ -35,7 +38,8 @@ class RealSample(unittest.TestCase):
     def test_effort_labels_known(self):
         known = set(SETTINGS["effort_order"]) | {"default"}
         unknown = {aa.parse_name(r["name"], SETTINGS)[1] for r in self.records} - known
-        self.assertEqual(unknown, set())
+        # GPT-6.3 Astra's Persistent mode (Dec 11) is a new AA label; it is kept as is and sorts last.
+        self.assertEqual(unknown, {"persistent"})
 
     def test_builds_within_axes(self):
         snap = {"intelligence_index_version": self.meta["intelligence_index_version"], "tier": "free",
@@ -68,7 +72,7 @@ class RealSample(unittest.TestCase):
                 "fetched_at": "2026-11-12T19:00:00Z", "records": self.records}
         latest = build.build_latest([("2026-11-12", snap)], {}, SLATE, AXES, SETTINGS)
         picks = {p["id"]: e["slug"] for e in latest["quick_picks"] for p in e["picks"]}
-        self.assertEqual(picks["smartest"], "gpt-6-2-astra-high")      # 60.1 is within two points of the raw peak
+        self.assertEqual(picks["smartest"], "gpt-6-3-astra-xhigh")     # 62.0 is within two of 6.3 Max's 64.0; cheaper than 6.2 Max
         self.assertEqual(picks["value"], "gpt-6-2-sol-medium")         # flat cost knee; cheapest within noise
         self.assertEqual(picks["fast"], "gpt-6-2-astra-medium")
         self.assertNotIn("dominant", picks)                              # dropped Nov 12
@@ -84,7 +88,7 @@ class RealSample(unittest.TestCase):
         latest = build.build_latest([("2026-11-12", snap)], {}, SLATE, AXES, SETTINGS)
         plans = {p["plan"]: {x["id"]: e["slug"] for e in p["picks"] for x in e["picks"]} for p in latest["plan_picks"]}
         self.assertEqual(list(plans), ["ChatGPT Plus", "Claude Pro", "Google AI Pro"])
-        self.assertEqual(plans["ChatGPT Plus"]["smartest"], "gpt-6-2-astra-high")
+        self.assertEqual(plans["ChatGPT Plus"]["smartest"], "gpt-6-3-astra-xhigh")
         self.assertEqual(plans["Claude Pro"]["smartest"], "claude-opus-5-5-xhigh")
         self.assertEqual(plans["Claude Pro"]["value"], "claude-haiku-5-5-xhigh")
         self.assertEqual(plans["Google AI Pro"]["smartest"], "gemini-4-neon-high")
