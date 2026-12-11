@@ -36,6 +36,7 @@ Everything on the page exists to answer that question, for the 9 models unlocked
 
 | Subscription | Model | Tier |
 | --- | --- | --- |
+| ChatGPT Plus | GPT-6.3 Astra | Largest (added Dec 11; AA had not measured its wait yet; Persistent mode pinned as its own effort) |
 | ChatGPT Plus | GPT-6.2 Astra | Largest |
 | ChatGPT Plus | GPT-6.2 Sol | Flagship |
 | ChatGPT Plus | GPT-6.1 Terra | Mid |
