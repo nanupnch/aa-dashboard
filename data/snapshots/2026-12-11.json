@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "fetched_at": "2026-12-11T15:50:00Z",
+ "fetched_at": "2026-12-11T21:02:52Z",
  "tier": "free",
  "intelligence_index_version": 5,
- "fingerprint": "sha256:dca3d514ee885cc595f18e8f8ed9783d1422a5ff4578ce155fa18e562738ee39",
+ "fingerprint": "sha256:ceb0045771688d15f98d100f6bd7703d75ce12bd18b5e5e41b58d8d4f6181580",
  "records": [
   {
    "slug": "astra-for-law-6-2",
@@ -2470,6 +2470,210 @@
     "price_1m_output_tokens": 10,
     "price_1m_cache_hit_tokens": 0.1,
     "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "slug": "gpt-6-3-astra",
+   "name": "GPT-6.3 Astra (Max)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 64,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 61,
+    "artificial_analysis_strategy_and_ops_index": 63,
+    "artificial_analysis_legal_index": 58,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 68,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 5799.8,
+    "cost_per_task": {
+     "total_cost": 6.13
+    }
+   },
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "slug": "gpt-6-3-astra-high",
+   "name": "GPT-6.3 Astra (High)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 61,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 62,
+    "artificial_analysis_legal_index": 57,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 65,
+    "artificial_analysis_economics_index": 59
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1937.18,
+    "cost_per_task": {
+     "total_cost": 1.95
+    }
+   },
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "slug": "gpt-6-3-astra-low",
+   "name": "GPT-6.3 Astra (Low)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 43,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 47,
+    "artificial_analysis_strategy_and_ops_index": 50,
+    "artificial_analysis_legal_index": 46,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 49,
+    "artificial_analysis_economics_index": 46
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 662.26,
+    "cost_per_task": {
+     "total_cost": 0.39
+    }
+   },
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "slug": "gpt-6-3-astra-medium",
+   "name": "GPT-6.3 Astra (Medium)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 57,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 55,
+    "artificial_analysis_strategy_and_ops_index": 58,
+    "artificial_analysis_legal_index": 53,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 60,
+    "artificial_analysis_economics_index": 54
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1145.49,
+    "cost_per_task": {
+     "total_cost": 1.01
+    }
+   },
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "slug": "gpt-6-3-astra-persistent",
+   "name": "GPT-6.3 Astra (Persistent)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 63,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 63,
+    "artificial_analysis_legal_index": 59,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 67,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 15263.63,
+    "cost_per_task": {
+     "total_cost": 18.53
+    }
+   },
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "slug": "gpt-6-3-astra-xhigh",
+   "name": "GPT-6.3 Astra (Xhigh)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 62,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 63,
+    "artificial_analysis_legal_index": 58,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 66,
+    "artificial_analysis_economics_index": 61
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 2716.37,
+    "cost_per_task": {
+     "total_cost": 2.74
+    }
+   },
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
    }
   },
   {
