@@ -1,12 +1,12 @@
 # AI Model Dashboard — Project Design (v2)
 
-Nov 12, 2026 · supersedes the v1 design doc
+Nov 12, 2026 · supersedes the v1 design doc · checked against the code Dec 11, 2026
 
 ## 1. Purpose
 
 **The decision this serves:** "For this task, which model and effort should I use without wasting my subscription allowance?"
 
-Everything on the page exists to answer that question, for the 9 models unlocked by ChatGPT Plus, Claude Pro and Google AI Pro. Data comes from the Artificial Analysis (AA) free API. The page is a static site on GitHub Pages, refreshed by a GitHub Actions job every 6 hours. It costs nothing.
+Everything on the page exists to answer that question, for the models (§2) unlocked by ChatGPT Plus, Claude Pro and Google AI Pro. Data comes from the Artificial Analysis (AA) free API. The page is a static site on GitHub Pages, refreshed by a GitHub Actions job every 6 hours. It costs nothing.
 
 ### Design principles
 
@@ -32,7 +32,7 @@ Everything on the page exists to answer that question, for the 9 models unlocked
 
 ## 2. Scope
 
-**In scope:** 9 language models (the table below; Gemini 3.5 Flash-Lite was dropped Nov 12), every effort variant AA lists, and three measures: intelligence, cost per task, and time.
+**In scope:** the language models in the table below (Gemini 3.5 Flash-Lite was dropped Nov 12), every effort variant AA lists, and three measures: intelligence, cost per task, and time.
 
 | Subscription | Model | Tier |
 | --- | --- | --- |
@@ -74,12 +74,12 @@ Every lane runs better toward the right. The "Faster" lane header reads "Faster 
 | Cost per task | ±10% | Price and token-count rounding |
 | Wait before answer | ±20% | Day-to-day load variation on top of the 5-day average |
 
-All field paths are **unverified until step 0** (§10).
+All field paths were checked against the real step-0 response (§10). `tests/test_real.py` keeps checking them against `tests/fixtures/real_sample.json`. One known gap: GPT-6.3 Astra had no wait measured on Dec 11.
 
 ## 4. Architecture
 
 ```
-GitHub Actions (every 3 h)                            GitHub Pages
+GitHub Actions (every 6 h)                            GitHub Pages
 ┌──────────────────────────────────────────────┐     ┌─────────────────────┐
 │ fetch.py ──► data/snapshots/DATE.json        │     │ index.html          │
 │   │          (only when changed)             │     │ app.js  style.css   │
@@ -101,7 +101,7 @@ The key exists only as a repository secret, and the browser loads only pre-built
 aa-dashboard/
   .github/workflows/six-hour-refresh.yml
   config/
-    slate.json          9 models, pinned slugs, notes
+    slate.json          models, pinned slugs, ignored models, notes
     axes.json           fixed axis ranges per index major version
     settings.json       tolerances, tracked creators, effort order
   data/
@@ -113,8 +113,10 @@ aa-dashboard/
     build.py            snapshots + config → site/data/*.json
     discover.py         step-0 check; prints matching rows for each slate model
   tests/
-    fixtures/sample_response.json   trimmed real response from step 0
-    test_parse.py  test_build.py  test_change.py
+    fixtures/make_fixtures.py       generates the synthetic fixtures (own slate; invented numbers)
+    fixtures/sample_response.json   synthetic API response (with slate.json, snapshots/)
+    fixtures/real_sample.json       trimmed real AA response
+    test_parse.py  test_fetch.py  test_build.py  test_real.py  test_fixtures.py
   site/
     index.html  app.js  style.css
     data/       (generated in CI, git-ignored)
@@ -149,9 +151,9 @@ aa-dashboard/
 ```json
 {
   "5": {
-    "intelligence": { "min": 10, "max": 70 },
-    "cost":         { "min": 0.01, "max": 10 },
-    "time":         { "min": 1, "max": 600 }
+    "intelligence": { "min": 5, "max": 70 },
+    "cost":         { "min": 0.003, "max": 30 },
+    "time":         { "min": 1, "max": 900 }
   }
 }
 ```
@@ -162,8 +164,10 @@ Ranges are keyed by index **major** version. They are set once from step-0 data,
 
 ```json
 {
-  "effort_order": ["minimal", "low", "medium", "high", "xhigh", "max"],
+  "effort_order": ["non-reasoning", "minimal", "low", "medium", "high", "xhigh", "max"],
+  "effort_aliases": { "x-high": "xhigh", "extra high": "xhigh", "extra-high": "xhigh", "med": "medium", "maximum": "max" },
   "tolerance": { "intelligence_abs": 2, "cost_rel": 0.10, "time_rel": 0.20 },
+  "budget_score_by_index_major": { "5": 40 },
   "tracked_creators": ["OpenAI", "Anthropic", "Google"],
   "candidate_window_days": 120,
   "changes_window_days": 7,
@@ -306,6 +310,8 @@ A measure missing on either side counts as "no worse" for neither variant, so th
   Changes (last 7 days) · Trade-off chart · Data health · Footer
 ```
 
+This is an early sketch. The built page has no plan groups and no Group toggle: it is one flat list in tier order, with plan colour × tier shape marking each model (§1). Quick picks sit above the Lineup (§7.1a).
+
 - **Row:** model name and tier role. In each lane there is one small dot per effort, joined low → max by a thin line. The selected effort is a large dot with its value printed. **A hollow dot means dominated.** A grey dot means unconfirmed.
 - **Beaten variants are hidden by default.** The "○ beaten N" chip in the key toggles them back on, as hollow dots. While they're hidden, a row whose selected effort is beaten shows its closest effort that isn't, tagged with that effort's name. A row with every effort beaten still shows its closest one, dimmed. The chip also hides superseded models (§6.2) entirely. The detail table always lists every variant.
 - **Wait threshold:** a second control, "Wait ≤ … s", identical in shape (slider, − / +, number box in seconds, ✕). Both thresholds combine: each row shows its cheapest effort meeting *every* active threshold. Its slider runs from fastest (left) to "any" (right), so both controls read as number lines. Each control's stops are computed independently (the other threshold off) and never shift. Wait stops trigger when *any* model's suggested effort changes (11 on the first real data). The overall-pick rule used for score gave only 3, because cheap small models win regardless of wait. The limit is drawn in the Faster lane and, in the Wait view, as a vertical line on the trade-off chart.
@@ -347,11 +353,11 @@ A table with one row per effort and columns for intelligence, cost per task, wai
 
 | Badge | Condition |
 | --- | --- |
-| Green | `last_checked` less than 36 h ago |
-| Amber | `last_checked` 36–72 h ago |
-| Red | `last_checked` more than 72 h ago, or `latest.json` failed to load |
+| Green | `last_checked` less than 9 h ago |
+| Amber | `last_checked` 9–24 h ago |
+| Red | `last_checked` more than 24 h ago, or `latest.json` failed to load |
 
-The badge follows `last_checked`, not `data_date`. Unchanged data still counts as fresh.
+The badge follows `last_checked`, not `data_date`. Unchanged data still counts as fresh. The thresholds are `stale_hours` in `config/settings.json`. They were 36 h and 72 h while checks ran once a day.
 
 ### 7.5 Responsive and accessibility
 
@@ -415,7 +421,7 @@ jobs:
 
 **As built** (see `.github/workflows/six-hour-refresh.yml`, which supersedes the sketch above): when the last check is recent, the guard skips only the fetch and the data commit. Tests, build and deploy always run, so manual runs and code pushes always reach the site. A `push` to `main` also triggers it; the bot's own data commits use `GITHUB_TOKEN`, so they don't re-trigger it. Action versions: checkout v7, setup-python v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5. The first deploy showed why: the snapshot committed on day one marked the day as checked, so the original guard skipped the deploy entirely.
 
-**Superseded Nov 18 by a 3-hourly cron and a 2-hour guard.** Original rationale — **why three UTC crons and no `timezone:` key.** The three times cover both Pacific offsets, so the schedule doesn't depend on GitHub honouring a time-zone setting. Daylight-saving changes need no edits. In any season, the first run lands before 3 pm Pacific and at least one more follows as a safety net. The "already checked today (Pacific)" guard makes the later runs free.
+**Superseded Nov 18 by a 3-hourly cron and a 2-hour guard, and Dec 3 by the current 6-hourly cron.** Original rationale — **why three UTC crons and no `timezone:` key.** The three times cover both Pacific offsets, so the schedule doesn't depend on GitHub honouring a time-zone setting. Daylight-saving changes need no edits. In any season, the first run lands before 3 pm Pacific and at least one more follows as a safety net. The "already checked today (Pacific)" guard makes the later runs free.
 
 **Deploys within the same job** because commits pushed with `GITHUB_TOKEN` do not trigger other workflows.
 
@@ -425,13 +431,15 @@ jobs:
 
 | Event | Job | You see |
 | --- | --- | --- |
-| 401 (bad or missing key) | Fails before writing anything | GitHub email; badge turns amber after 36 h |
+| 401 (bad or missing key) | Fails before writing anything | GitHub email; badge turns amber after 9 h |
 | 429 (quota used) | Fails; logs `Retry-After` | Email; the safety-net run retries |
 | 5xx or timeout | 3 retries, then fails | Email if all retries fail |
 | Partial pagination | Discards the run | Nothing changes |
 | Unknown index major version | Build fails with "add axes for v6" | Email; the page keeps the previous deploy |
 | Unit test failure | No deploy | Email; the page keeps the previous deploy |
 | Run delayed or dropped | Next scheduled run six hours after the missed slot | Badge turns amber after nine hours without a check |
+
+GitHub fires `schedule` triggers on a best-effort basis, and in practice this is the most common event. From Dec 4 to Dec 11, 13 of 31 slots ran, between 23 and 317 minutes late. The cron settings are not the cause: each run started as soon as GitHub created it. Until a fix is chosen, a manual run with **force** ticked is the way to pick up a change at once.
 
 **Security.**
 
@@ -444,10 +452,12 @@ jobs:
 
 | Test | Covers |
 | --- | --- |
-| `test_parse.py` | Name → (model, effort, note); unknown labels; name collisions (GPT-6 Sol vs GPT-6.1 Sol); bare names |
-| `test_build.py` | Dominance with tolerances and missing values; tie ranking; duplicate-effort choice; drift checks (unconfirmed, missing, candidate); out-of-range values; supersession (full cover, tolerances, other plans, missing data, picks) |
-| `test_change.py` | Fingerprint is stable under sub-precision speed jitter; events fire beyond tolerance only; a version change starts a new segment |
-| Fixture | `tests/fixtures/sample_response.json`, trimmed from the real step-0 response |
+| `test_parse.py` | Name → (model, effort, note); aliases; unknown labels; name collisions (GPT-6 Sol vs GPT-6.1 Sol); bare names; number parsing; pagination shapes and partial failure |
+| `test_fetch.py` | Trimming (slate, recent tracked models, dropped fields); fingerprint stable under sub-precision jitter; snapshot only on change; the 2-hour guard; same-day overwrite; Pacific date; API errors write nothing; missing key |
+| `test_build.py` | Dominance with tolerances and missing values; merging close variants; Quick picks; supersession (full cover, tolerances, other plans, missing data, picks); duplicate-effort choice; drift checks (unconfirmed, missing, candidate, ignored); out-of-range values; unknown index major; change events beyond tolerance only, version changes, the 7-day window |
+| `test_real.py` | The live slate against `real_sample.json`: every pinned slug present, field paths resolve, effort labels known, values within axes, merges and picks on real numbers |
+| `test_fixtures.py` | The committed synthetic fixtures equal what `make_fixtures.py` generates |
+| Fixtures | Synthetic: `sample_response.json`, `slate.json` and `snapshots/` (invented numbers, generated by `make_fixtures.py` from its own slate). Real: `real_sample.json`, a trimmed AA response. |
 
 The page gets a manual check at 375 px and 1280 px, in light and dark mode, and by keyboard only. `build.py` validates `latest.json` against the schema before writing it.
 
@@ -469,10 +479,7 @@ The page gets a manual check at 375 px and 1280 px, in light and dark mode, and 
 - [x] **Time zone:** Pacific (`America/Los_Angeles`, so daylight saving is handled).
 - [x] **Public site:** acceptable.
 - [x] **Models AA doesn't track:** left off the page. The health panel lists them in one line so their absence is visible.
-- [ ] **Step-0 outcomes** that may change this design:
-  - a §3 field missing from the free tier
-  - effort labels outside `effort_order`
-  - the pagination shape
+- [x] **Step-0 outcomes:** every §3 field is on the free tier. Non-reasoning variants got their own `non-reasoning` effort at the front of `effort_order`. `aa.py` handles the pagination shape. Later, on Dec 11, GPT-6.3 Astra's "Persistent" label arrived. It is kept as is and sorts last.
 
   All field paths live in one table, `FIELDS` in `scripts/aa.py`, so a correction is a one-line change.
 

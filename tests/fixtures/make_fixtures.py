@@ -1,6 +1,8 @@
 """Generate SYNTHETIC fixtures (invented numbers) for tests and the --demo preview.
 
-Replace sample_response.json with a trimmed real response after the step-0 spike.
+The fixture slate is defined here, not read from config/slate.json, so editing the live slate
+never breaks this script or shifts the unit tests' numbers. Real field shapes are checked
+separately against tests/fixtures/real_sample.json (tests/test_real.py).
 Run: python tests/fixtures/make_fixtures.py
 """
 import json
@@ -12,6 +14,15 @@ sys.path.insert(0, str(HERE.parent.parent / "scripts"))
 import aa  # noqa: E402
 
 CREATOR = {"GPT": "OpenAI", "Claude": "Anthropic", "Gemini": "Google"}
+PLAN = {"GPT": "ChatGPT Plus", "Claude": "Claude Pro", "Gemini": "Google AI Pro"}
+TIER = {
+    "GPT-6 Astra": "Largest", "GPT-6.1 Sol": "Flagship", "GPT-6.1 Terra": "Mid", "GPT-6 Luna": "Small",
+    "Claude Opus 5.5": "Flagship", "Claude Sonnet 5.5": "Mid", "Claude Haiku 5.5": "Small",
+    "Gemini 4 Argon": "Flagship", "Gemini 3.8 Flash": "Mid", "Gemini 3.5 Flash-Lite": "Small",
+}
+SLATE_COMMENT = ("The models on the dashboard. 'slugs' are pinned by hand (run scripts/discover.py). "
+                 "A row matches when its name equals aa_name or starts with aa_name + ' (', "
+                 "so 'GPT-6 Sol' cannot match 'GPT-6.1 Sol (High)'.")
 RELEASE = {
     "GPT-6 Astra": "2026-09-30", "GPT-6.1 Sol": "2026-10-21", "GPT-6.1 Terra": "2026-10-28",
     "GPT-6 Luna": "2026-08-12", "Claude Opus 5.5": "2026-10-07", "Claude Sonnet 5.5": "2026-10-07",
@@ -88,24 +99,38 @@ def day_records(day):
     return out
 
 
-def main():
-    slate, _axes, settings = aa.load_config()
-    for m in slate["models"]:
-        m["slugs"] = [slugify(f"{m['display_name']} ({e})" if e else m["display_name"]) for e, *_ in DAY1[m["display_name"]]]
-    aa.write_json(HERE / "slate.json", slate)
+def fixture_slate():
+    return {"_comment": SLATE_COMMENT, "models": [
+        {"key": slugify(model), "display_name": model, "subscription": PLAN[model.split()[0].split("-")[0]],
+         "tier_role": TIER[model], "aa_name": model,
+         "slugs": [slugify(f"{model} ({e})" if e else model) for e, *_ in rows], "my_notes": ""}
+        for model, rows in DAY1.items()
+    ]}
 
-    meta = {"tier": "free", "intelligence_index_version": "5.0.1"}
-    aa.write_json(HERE / "sample_response.json",
-                  {**meta, "pagination": {"page": 1, "total_pages": 1}, "data": day_records(2)})
 
+def fixtures(settings) -> dict:
+    """Every fixture file, as {path relative to this folder: JSON value}."""
     from datetime import date
+    slate = fixture_slate()
+    meta = {"tier": "free", "intelligence_index_version": "5.0.1"}
+    out = {
+        "slate.json": slate,
+        "sample_response.json": {**meta, "pagination": {"page": 1, "total_pages": 1}, "data": day_records(2)},
+        "last_checked.json": {"date": "2026-11-11", "checked_at": "2026-11-11T21:43:10Z"},
+    }
     for day, d in ((1, "2026-11-10"), (2, "2026-11-11")):
         kept = aa.trim(day_records(day), slate, settings, date.fromisoformat(d))
-        aa.write_json(HERE / "snapshots" / f"{d}.json", {
+        out[f"snapshots/{d}.json"] = {
             "schema": 1, "fetched_at": f"{d}T21:43:10Z", **meta,
             "fingerprint": aa.fingerprint(kept, meta["intelligence_index_version"]), "records": kept,
-        })
-    aa.write_json(HERE / "last_checked.json", {"date": "2026-11-11", "checked_at": "2026-11-11T21:43:10Z"})
+        }
+    return out
+
+
+def main():
+    _slate, _axes, settings = aa.load_config()  # live settings, as the tests use
+    for rel, value in fixtures(settings).items():
+        aa.write_json(HERE / rel, value)
     print("Wrote synthetic fixtures to", HERE)
 
 
