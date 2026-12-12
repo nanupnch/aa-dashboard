@@ -32,12 +32,11 @@ Everything on the page exists to answer that question, for the models (§2) unlo
 
 ## 2. Scope
 
-**In scope:** the language models in the table below (Gemini 3.5 Flash-Lite was dropped Nov 12), every effort variant AA lists, and three measures: intelligence, cost per task, and time.
+**In scope:** the language models in the table below (Gemini 3.5 Flash-Lite was dropped Nov 12; GPT-6.2 Astra was dropped Dec 12, replaced by GPT-6.3 Astra), every effort variant AA lists, and three measures: intelligence, cost per task, and time.
 
 | Subscription | Model | Tier |
 | --- | --- | --- |
 | ChatGPT Plus | GPT-6.3 Astra | Largest (added Dec 11; AA had not measured its wait yet; Persistent mode pinned as its own effort) |
-| ChatGPT Plus | GPT-6.2 Astra | Largest |
 | ChatGPT Plus | GPT-6.2 Sol | Flagship |
 | ChatGPT Plus | GPT-6.1 Terra | Mid |
 | ChatGPT Plus | GPT-6 Luna | Small |

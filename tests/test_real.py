@@ -56,8 +56,8 @@ class RealSample(unittest.TestCase):
                 "fetched_at": "2026-11-12T19:00:00Z", "records": self.records}
         latest = build.build_latest([("2026-11-12", snap)], {}, SLATE, AXES, SETTINGS)
         merged = {v["slug"]: v["merged_into"] for m in latest["models"] for v in m["variants"] if v["merged_into"]}
-        self.assertEqual(merged["gpt-6-2-astra-xhigh"], "gpt-6-2-astra-high")     # 61.6 vs 60.1
-        self.assertEqual(merged["gpt-6-2-astra"], "gpt-6-2-astra-high")           # 62.1 vs 60.1
+        self.assertEqual(merged["gpt-6-3-astra-xhigh"], "gpt-6-3-astra-high")     # 62 vs 61
+        self.assertEqual(merged["gpt-6-3-astra-persistent"], "gpt-6-3-astra-high")  # 63 vs 61
         self.assertNotIn("gemini-4-neon", merged)  # Keep Neon XHigh visible at its measured score.
         self.assertEqual(merged["claude-opus-5-5"], "claude-opus-5-5-xhigh")       # 59.1 vs 57.4
         self.assertEqual(merged["gpt-6-luna-non-reasoning"], "gpt-6-luna-low")     # 9.4 vs 9.7, Low cheaper
@@ -72,13 +72,13 @@ class RealSample(unittest.TestCase):
                 "fetched_at": "2026-11-12T19:00:00Z", "records": self.records}
         latest = build.build_latest([("2026-11-12", snap)], {}, SLATE, AXES, SETTINGS)
         picks = {p["id"]: e["slug"] for e in latest["quick_picks"] for p in e["picks"]}
-        self.assertEqual(picks["smartest"], "gpt-6-3-astra-xhigh")     # 62.0 is within two of 6.3 Max's 64.0; cheaper than 6.2 Max
+        self.assertEqual(picks["smartest"], "gpt-6-3-astra-xhigh")     # 62.0 is within two of Max's 64.0
         self.assertEqual(picks["value"], "gpt-6-2-sol-medium")         # flat cost knee; cheapest within noise
-        self.assertEqual(picks["fast"], "gpt-6-2-astra-medium")
+        self.assertEqual(picks["fast"], "gpt-6-2-sol-medium")          # GPT-6.3 Astra has no wait in this sample, so it can't win
         self.assertNotIn("dominant", picks)                              # dropped Nov 12
         self.assertEqual(picks["budget"], "gpt-6-2-sol-low")           # cheapest at the index v5 floor of 40
         sol = next(e for e in latest["quick_picks"] if e["slug"] == "gpt-6-2-sol-medium")
-        self.assertEqual(len(sol["picks"]), 1)
+        self.assertEqual(len(sol["picks"]), 2)                           # Value and Fast+smart
         self.assertGreater(sol["beats"], 0)
 
     def test_plan_picks_on_real_data(self):
