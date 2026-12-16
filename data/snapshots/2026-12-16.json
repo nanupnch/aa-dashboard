@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "fetched_at": "2026-12-16T08:50:05Z",
+ "fetched_at": "2026-12-16T21:24:52Z",
  "tier": "free",
  "intelligence_index_version": 5,
- "fingerprint": "sha256:fb8a2fbf8864e1c9d7b0cae8fb6ad4cf51675f195de65984c1641921f77a378d",
+ "fingerprint": "sha256:8ff07b0e63792e0fd8bff85e33801b41fe26298448aeb8d87cc43bec46901af0",
  "records": [
   {
    "slug": "astra-for-law-6-2",
@@ -61,9 +61,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 89,
-    "mean_time_to_first_token_seconds": 173.6,
-    "mean_time_to_first_answer_token_seconds": 173.6
+    "mean_output_tokens_per_second": 88,
+    "mean_time_to_first_token_seconds": 178.21,
+    "mean_time_to_first_answer_token_seconds": 178.21
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -99,9 +99,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 90,
-    "mean_time_to_first_token_seconds": 28.81,
-    "mean_time_to_first_answer_token_seconds": 28.81
+    "mean_output_tokens_per_second": 89,
+    "mean_time_to_first_token_seconds": 29.03,
+    "mean_time_to_first_answer_token_seconds": 29.03
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -137,9 +137,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 90,
-    "mean_time_to_first_token_seconds": 7.41,
-    "mean_time_to_first_answer_token_seconds": 7.41
+    "mean_output_tokens_per_second": 88,
+    "mean_time_to_first_token_seconds": 7.42,
+    "mean_time_to_first_answer_token_seconds": 7.42
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -175,9 +175,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 92,
-    "mean_time_to_first_token_seconds": 11.96,
-    "mean_time_to_first_answer_token_seconds": 11.96
+    "mean_output_tokens_per_second": 91,
+    "mean_time_to_first_token_seconds": 12.02,
+    "mean_time_to_first_answer_token_seconds": 12.02
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -214,8 +214,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 90,
-    "mean_time_to_first_token_seconds": 64.95,
-    "mean_time_to_first_answer_token_seconds": 64.95
+    "mean_time_to_first_token_seconds": 63.82,
+    "mean_time_to_first_answer_token_seconds": 63.82
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -252,8 +252,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 109,
-    "mean_time_to_first_token_seconds": 291.73,
-    "mean_time_to_first_answer_token_seconds": 291.73
+    "mean_time_to_first_token_seconds": 290.65,
+    "mean_time_to_first_answer_token_seconds": 290.65
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -290,8 +290,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 107,
-    "mean_time_to_first_token_seconds": 34.46,
-    "mean_time_to_first_answer_token_seconds": 34.46
+    "mean_time_to_first_token_seconds": 32.07,
+    "mean_time_to_first_answer_token_seconds": 32.07
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -327,9 +327,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 110,
-    "mean_time_to_first_token_seconds": 9.74,
-    "mean_time_to_first_answer_token_seconds": 9.74
+    "mean_output_tokens_per_second": 109,
+    "mean_time_to_first_token_seconds": 9.97,
+    "mean_time_to_first_answer_token_seconds": 9.97
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -366,8 +366,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 109,
-    "mean_time_to_first_token_seconds": 12.1,
-    "mean_time_to_first_answer_token_seconds": 12.1
+    "mean_time_to_first_token_seconds": 12.03,
+    "mean_time_to_first_answer_token_seconds": 12.03
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -404,8 +404,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 108,
-    "mean_time_to_first_token_seconds": 86.08,
-    "mean_time_to_first_answer_token_seconds": 86.08
+    "mean_time_to_first_token_seconds": 84.3,
+    "mean_time_to_first_answer_token_seconds": 84.3
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -441,9 +441,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 254,
-    "mean_time_to_first_token_seconds": 193.63,
-    "mean_time_to_first_answer_token_seconds": 193.63
+    "mean_output_tokens_per_second": 253,
+    "mean_time_to_first_token_seconds": 192.77,
+    "mean_time_to_first_answer_token_seconds": 192.77
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -479,9 +479,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 236,
-    "mean_time_to_first_token_seconds": 22.98,
-    "mean_time_to_first_answer_token_seconds": 22.98
+    "mean_output_tokens_per_second": 234,
+    "mean_time_to_first_token_seconds": 23.37,
+    "mean_time_to_first_answer_token_seconds": 23.37
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -517,9 +517,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 227,
-    "mean_time_to_first_token_seconds": 8.07,
-    "mean_time_to_first_answer_token_seconds": 8.07
+    "mean_output_tokens_per_second": 225,
+    "mean_time_to_first_token_seconds": 8.1,
+    "mean_time_to_first_answer_token_seconds": 8.1
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -555,9 +555,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 228,
-    "mean_time_to_first_token_seconds": 10.36,
-    "mean_time_to_first_answer_token_seconds": 10.36
+    "mean_output_tokens_per_second": 229,
+    "mean_time_to_first_token_seconds": 10.17,
+    "mean_time_to_first_answer_token_seconds": 10.17
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -593,9 +593,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 242,
-    "mean_time_to_first_token_seconds": 55.14,
-    "mean_time_to_first_answer_token_seconds": 55.14
+    "mean_output_tokens_per_second": 241,
+    "mean_time_to_first_token_seconds": 55.34,
+    "mean_time_to_first_answer_token_seconds": 55.34
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -632,8 +632,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 113,
-    "mean_time_to_first_token_seconds": 393.44,
-    "mean_time_to_first_answer_token_seconds": 393.44
+    "mean_time_to_first_token_seconds": 391.9,
+    "mean_time_to_first_answer_token_seconds": 391.9
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -669,9 +669,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 112,
-    "mean_time_to_first_token_seconds": 39.46,
-    "mean_time_to_first_answer_token_seconds": 39.46
+    "mean_output_tokens_per_second": 111,
+    "mean_time_to_first_token_seconds": 36.39,
+    "mean_time_to_first_answer_token_seconds": 36.39
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -708,8 +708,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 109,
-    "mean_time_to_first_token_seconds": 6.2,
-    "mean_time_to_first_answer_token_seconds": 6.2
+    "mean_time_to_first_token_seconds": 6.36,
+    "mean_time_to_first_answer_token_seconds": 6.36
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -745,9 +745,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 108,
-    "mean_time_to_first_token_seconds": 17.34,
-    "mean_time_to_first_answer_token_seconds": 17.34
+    "mean_output_tokens_per_second": 107,
+    "mean_time_to_first_token_seconds": 16.87,
+    "mean_time_to_first_answer_token_seconds": 16.87
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -783,9 +783,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 112,
-    "mean_time_to_first_token_seconds": 100.11,
-    "mean_time_to_first_answer_token_seconds": 100.11
+    "mean_output_tokens_per_second": 111,
+    "mean_time_to_first_token_seconds": 98.22,
+    "mean_time_to_first_answer_token_seconds": 98.22
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -822,8 +822,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 149,
-    "mean_time_to_first_token_seconds": 271.33,
-    "mean_time_to_first_answer_token_seconds": 271.33
+    "mean_time_to_first_token_seconds": 271.2,
+    "mean_time_to_first_answer_token_seconds": 271.2
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -859,9 +859,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 150,
-    "mean_time_to_first_token_seconds": 11.32,
-    "mean_time_to_first_answer_token_seconds": 11.32
+    "mean_output_tokens_per_second": 149,
+    "mean_time_to_first_token_seconds": 11.07,
+    "mean_time_to_first_answer_token_seconds": 11.07
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -897,9 +897,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 140,
-    "mean_time_to_first_token_seconds": 5.99,
-    "mean_time_to_first_answer_token_seconds": 5.99
+    "mean_output_tokens_per_second": 138,
+    "mean_time_to_first_token_seconds": 6.14,
+    "mean_time_to_first_answer_token_seconds": 6.14
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -935,9 +935,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 146,
-    "mean_time_to_first_token_seconds": 6.83,
-    "mean_time_to_first_answer_token_seconds": 6.83
+    "mean_output_tokens_per_second": 143,
+    "mean_time_to_first_token_seconds": 6.88,
+    "mean_time_to_first_answer_token_seconds": 6.88
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -973,9 +973,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 145,
-    "mean_time_to_first_token_seconds": 41.8,
-    "mean_time_to_first_answer_token_seconds": 41.8
+    "mean_output_tokens_per_second": 143,
+    "mean_time_to_first_token_seconds": 40.22,
+    "mean_time_to_first_answer_token_seconds": 40.22
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -1011,9 +1011,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 129,
-    "mean_time_to_first_token_seconds": 22.94,
-    "mean_time_to_first_answer_token_seconds": 22.94
+    "mean_output_tokens_per_second": 131,
+    "mean_time_to_first_token_seconds": 22.74,
+    "mean_time_to_first_answer_token_seconds": 22.74
    },
    "pricing": {
     "price_1m_input_tokens": 0.75,
@@ -1044,9 +1044,9 @@
    },
    "artificial_analysis_intelligence_index_cost": null,
    "performance_v3": {
-    "mean_output_tokens_per_second": 114,
-    "mean_time_to_first_token_seconds": 3.97,
-    "mean_time_to_first_answer_token_seconds": 3.97
+    "mean_output_tokens_per_second": 112,
+    "mean_time_to_first_token_seconds": 4.02,
+    "mean_time_to_first_answer_token_seconds": 4.02
    },
    "pricing": {
     "price_1m_input_tokens": 0.75,
@@ -1082,9 +1082,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 120,
-    "mean_time_to_first_token_seconds": 14.49,
-    "mean_time_to_first_answer_token_seconds": 14.49
+    "mean_output_tokens_per_second": 121,
+    "mean_time_to_first_token_seconds": 14.38,
+    "mean_time_to_first_answer_token_seconds": 14.38
    },
    "pricing": {
     "price_1m_input_tokens": 0.75,
@@ -1120,9 +1120,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 72,
-    "mean_time_to_first_token_seconds": 38.82,
-    "mean_time_to_first_answer_token_seconds": 38.82
+    "mean_output_tokens_per_second": 74,
+    "mean_time_to_first_token_seconds": 43.73,
+    "mean_time_to_first_answer_token_seconds": 43.73
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -1158,9 +1158,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 71,
-    "mean_time_to_first_token_seconds": 11.01,
-    "mean_time_to_first_answer_token_seconds": 11.01
+    "mean_output_tokens_per_second": 74,
+    "mean_time_to_first_token_seconds": 14.32,
+    "mean_time_to_first_answer_token_seconds": 14.32
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -1196,9 +1196,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 78,
-    "mean_time_to_first_token_seconds": 65.4,
-    "mean_time_to_first_answer_token_seconds": 65.4
+    "mean_output_tokens_per_second": 81,
+    "mean_time_to_first_token_seconds": 65.99,
+    "mean_time_to_first_answer_token_seconds": 65.99
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -1234,9 +1234,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 79,
-    "mean_time_to_first_token_seconds": 7.45,
-    "mean_time_to_first_answer_token_seconds": 7.45
+    "mean_output_tokens_per_second": 76,
+    "mean_time_to_first_token_seconds": 7.2,
+    "mean_time_to_first_answer_token_seconds": 7.2
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -1273,8 +1273,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 83,
-    "mean_time_to_first_token_seconds": 25.63,
-    "mean_time_to_first_answer_token_seconds": 25.63
+    "mean_time_to_first_token_seconds": 26.98,
+    "mean_time_to_first_answer_token_seconds": 26.98
    },
    "pricing": {
     "price_1m_input_tokens": 4,
@@ -1310,9 +1310,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 201,
-    "mean_time_to_first_token_seconds": 41.26,
-    "mean_time_to_first_answer_token_seconds": 41.26
+    "mean_output_tokens_per_second": 197,
+    "mean_time_to_first_token_seconds": 41.48,
+    "mean_time_to_first_answer_token_seconds": 41.48
    },
    "pricing": {
     "price_1m_input_tokens": 1.5,
@@ -1349,8 +1349,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 193,
-    "mean_time_to_first_token_seconds": 14.21,
-    "mean_time_to_first_answer_token_seconds": 14.21
+    "mean_time_to_first_token_seconds": 14.26,
+    "mean_time_to_first_answer_token_seconds": 14.26
    },
    "pricing": {
     "price_1m_input_tokens": 1.5,
@@ -1386,9 +1386,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 182,
-    "mean_time_to_first_token_seconds": 6.48,
-    "mean_time_to_first_answer_token_seconds": 6.48
+    "mean_output_tokens_per_second": 179,
+    "mean_time_to_first_token_seconds": 6.59,
+    "mean_time_to_first_answer_token_seconds": 6.59
    },
    "pricing": {
     "price_1m_input_tokens": 1.5,
@@ -1424,9 +1424,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 190,
-    "mean_time_to_first_token_seconds": 11.7,
-    "mean_time_to_first_answer_token_seconds": 11.7
+    "mean_output_tokens_per_second": 187,
+    "mean_time_to_first_token_seconds": 11.62,
+    "mean_time_to_first_answer_token_seconds": 11.62
    },
    "pricing": {
     "price_1m_input_tokens": 1.5,
@@ -1462,9 +1462,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 114,
-    "mean_time_to_first_token_seconds": 53.04,
-    "mean_time_to_first_answer_token_seconds": 53.04
+    "mean_output_tokens_per_second": 117,
+    "mean_time_to_first_token_seconds": 53.73,
+    "mean_time_to_first_answer_token_seconds": 53.73
    },
    "pricing": {
     "price_1m_input_tokens": 3,
@@ -1500,9 +1500,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 129,
-    "mean_time_to_first_token_seconds": 24.74,
-    "mean_time_to_first_answer_token_seconds": 24.74
+    "mean_output_tokens_per_second": 128,
+    "mean_time_to_first_token_seconds": 25.77,
+    "mean_time_to_first_answer_token_seconds": 25.77
    },
    "pricing": {
     "price_1m_input_tokens": 3,
@@ -1538,9 +1538,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 129,
-    "mean_time_to_first_token_seconds": 13.18,
-    "mean_time_to_first_answer_token_seconds": 13.18
+    "mean_output_tokens_per_second": 128,
+    "mean_time_to_first_token_seconds": 13.17,
+    "mean_time_to_first_answer_token_seconds": 13.17
    },
    "pricing": {
     "price_1m_input_tokens": 3,
@@ -1576,9 +1576,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 133,
-    "mean_time_to_first_token_seconds": 19.08,
-    "mean_time_to_first_answer_token_seconds": 19.08
+    "mean_output_tokens_per_second": 130,
+    "mean_time_to_first_token_seconds": 19.55,
+    "mean_time_to_first_answer_token_seconds": 19.55
    },
    "pricing": {
     "price_1m_input_tokens": 3,
@@ -1615,8 +1615,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 39,
-    "mean_time_to_first_token_seconds": 114.4,
-    "mean_time_to_first_answer_token_seconds": 114.4
+    "mean_time_to_first_token_seconds": 112.62,
+    "mean_time_to_first_answer_token_seconds": 112.62
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -1652,9 +1652,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 49,
-    "mean_time_to_first_token_seconds": 58.19,
-    "mean_time_to_first_answer_token_seconds": 58.19
+    "mean_output_tokens_per_second": 48,
+    "mean_time_to_first_token_seconds": 57.17,
+    "mean_time_to_first_answer_token_seconds": 57.17
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -1690,9 +1690,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 49,
-    "mean_time_to_first_token_seconds": 3.65,
-    "mean_time_to_first_answer_token_seconds": 3.65
+    "mean_output_tokens_per_second": 48,
+    "mean_time_to_first_token_seconds": 3.67,
+    "mean_time_to_first_answer_token_seconds": 3.67
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -1728,9 +1728,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 49,
-    "mean_time_to_first_token_seconds": 7.92,
-    "mean_time_to_first_answer_token_seconds": 7.92
+    "mean_output_tokens_per_second": 51,
+    "mean_time_to_first_token_seconds": 8.3,
+    "mean_time_to_first_answer_token_seconds": 8.3
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -1766,9 +1766,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 50,
-    "mean_time_to_first_token_seconds": 111.01,
-    "mean_time_to_first_answer_token_seconds": 111.01
+    "mean_output_tokens_per_second": 49,
+    "mean_time_to_first_token_seconds": 111.37,
+    "mean_time_to_first_answer_token_seconds": 111.37
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -1804,9 +1804,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 63,
-    "mean_time_to_first_token_seconds": 215.51,
-    "mean_time_to_first_answer_token_seconds": 215.51
+    "mean_output_tokens_per_second": 61,
+    "mean_time_to_first_token_seconds": 231.77,
+    "mean_time_to_first_answer_token_seconds": 231.77
    },
    "pricing": {
     "price_1m_input_tokens": 1,
@@ -1842,9 +1842,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 63,
-    "mean_time_to_first_token_seconds": 14.79,
-    "mean_time_to_first_answer_token_seconds": 14.79
+    "mean_output_tokens_per_second": 61,
+    "mean_time_to_first_token_seconds": 15.69,
+    "mean_time_to_first_answer_token_seconds": 15.69
    },
    "pricing": {
     "price_1m_input_tokens": 1,
@@ -1880,9 +1880,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 59,
-    "mean_time_to_first_token_seconds": 3.09,
-    "mean_time_to_first_answer_token_seconds": 3.09
+    "mean_output_tokens_per_second": 57,
+    "mean_time_to_first_token_seconds": 3.15,
+    "mean_time_to_first_answer_token_seconds": 3.15
    },
    "pricing": {
     "price_1m_input_tokens": 1,
@@ -1918,9 +1918,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 62,
-    "mean_time_to_first_token_seconds": 6.33,
-    "mean_time_to_first_answer_token_seconds": 6.33
+    "mean_output_tokens_per_second": 60,
+    "mean_time_to_first_token_seconds": 6.73,
+    "mean_time_to_first_answer_token_seconds": 6.73
    },
    "pricing": {
     "price_1m_input_tokens": 1,
@@ -1956,9 +1956,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 63,
-    "mean_time_to_first_token_seconds": 2.01,
-    "mean_time_to_first_answer_token_seconds": 2.01
+    "mean_output_tokens_per_second": 60,
+    "mean_time_to_first_token_seconds": 2.1,
+    "mean_time_to_first_answer_token_seconds": 2.1
    },
    "pricing": {
     "price_1m_input_tokens": 1,
@@ -1994,9 +1994,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 60,
-    "mean_time_to_first_token_seconds": 46.59,
-    "mean_time_to_first_answer_token_seconds": 46.59
+    "mean_output_tokens_per_second": 57,
+    "mean_time_to_first_token_seconds": 48.58,
+    "mean_time_to_first_answer_token_seconds": 48.58
    },
    "pricing": {
     "price_1m_input_tokens": 1,
@@ -2032,9 +2032,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 50,
-    "mean_time_to_first_token_seconds": 168.14,
-    "mean_time_to_first_answer_token_seconds": 168.14
+    "mean_output_tokens_per_second": 51,
+    "mean_time_to_first_token_seconds": 162.12,
+    "mean_time_to_first_answer_token_seconds": 162.12
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2070,9 +2070,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 48,
-    "mean_time_to_first_token_seconds": 27.05,
-    "mean_time_to_first_answer_token_seconds": 27.05
+    "mean_output_tokens_per_second": 50,
+    "mean_time_to_first_token_seconds": 26.66,
+    "mean_time_to_first_answer_token_seconds": 26.66
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2109,8 +2109,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 48,
-    "mean_time_to_first_token_seconds": 2.4,
-    "mean_time_to_first_answer_token_seconds": 2.4
+    "mean_time_to_first_token_seconds": 2.32,
+    "mean_time_to_first_answer_token_seconds": 2.32
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2146,9 +2146,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 55,
-    "mean_time_to_first_token_seconds": 3.6,
-    "mean_time_to_first_answer_token_seconds": 3.6
+    "mean_output_tokens_per_second": 57,
+    "mean_time_to_first_token_seconds": 3.72,
+    "mean_time_to_first_answer_token_seconds": 3.72
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2184,9 +2184,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 48,
-    "mean_time_to_first_token_seconds": 49.64,
-    "mean_time_to_first_answer_token_seconds": 49.64
+    "mean_output_tokens_per_second": 50,
+    "mean_time_to_first_token_seconds": 48.87,
+    "mean_time_to_first_answer_token_seconds": 48.87
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2222,9 +2222,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 69,
-    "mean_time_to_first_token_seconds": 113.27,
-    "mean_time_to_first_answer_token_seconds": 113.27
+    "mean_output_tokens_per_second": 68,
+    "mean_time_to_first_token_seconds": 115.68,
+    "mean_time_to_first_answer_token_seconds": 115.68
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -2260,9 +2260,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 68,
-    "mean_time_to_first_token_seconds": 16,
-    "mean_time_to_first_answer_token_seconds": 16
+    "mean_output_tokens_per_second": 67,
+    "mean_time_to_first_token_seconds": 16.56,
+    "mean_time_to_first_answer_token_seconds": 16.56
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -2298,9 +2298,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 65,
-    "mean_time_to_first_token_seconds": 1.72,
-    "mean_time_to_first_answer_token_seconds": 1.72
+    "mean_output_tokens_per_second": 62,
+    "mean_time_to_first_token_seconds": 1.74,
+    "mean_time_to_first_answer_token_seconds": 1.74
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -2336,7 +2336,7 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 67,
+    "mean_output_tokens_per_second": 66,
     "mean_time_to_first_token_seconds": 3.7,
     "mean_time_to_first_answer_token_seconds": 3.7
    },
@@ -2374,9 +2374,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 68,
-    "mean_time_to_first_token_seconds": 45.26,
-    "mean_time_to_first_answer_token_seconds": 45.26
+    "mean_output_tokens_per_second": 67,
+    "mean_time_to_first_token_seconds": 47.99,
+    "mean_time_to_first_answer_token_seconds": 47.99
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -2412,9 +2412,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 61,
-    "mean_time_to_first_token_seconds": 127.92,
-    "mean_time_to_first_answer_token_seconds": 127.92
+    "mean_output_tokens_per_second": 60,
+    "mean_time_to_first_token_seconds": 134.45,
+    "mean_time_to_first_answer_token_seconds": 134.45
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2450,9 +2450,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 61,
-    "mean_time_to_first_token_seconds": 12.76,
-    "mean_time_to_first_answer_token_seconds": 12.76
+    "mean_output_tokens_per_second": 59,
+    "mean_time_to_first_token_seconds": 13.12,
+    "mean_time_to_first_answer_token_seconds": 13.12
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2488,9 +2488,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 57,
-    "mean_time_to_first_token_seconds": 2.39,
-    "mean_time_to_first_answer_token_seconds": 2.39
+    "mean_output_tokens_per_second": 55,
+    "mean_time_to_first_token_seconds": 2.37,
+    "mean_time_to_first_answer_token_seconds": 2.37
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2526,9 +2526,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 59,
-    "mean_time_to_first_token_seconds": 3.17,
-    "mean_time_to_first_answer_token_seconds": 3.17
+    "mean_output_tokens_per_second": 58,
+    "mean_time_to_first_token_seconds": 3.15,
+    "mean_time_to_first_answer_token_seconds": 3.15
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2564,9 +2564,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 60,
-    "mean_time_to_first_token_seconds": 221.23,
-    "mean_time_to_first_answer_token_seconds": 221.23
+    "mean_output_tokens_per_second": 59,
+    "mean_time_to_first_token_seconds": 238.53,
+    "mean_time_to_first_answer_token_seconds": 238.53
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2602,9 +2602,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 61,
-    "mean_time_to_first_token_seconds": 39.04,
-    "mean_time_to_first_answer_token_seconds": 39.04
+    "mean_output_tokens_per_second": 60,
+    "mean_time_to_first_token_seconds": 40.1,
+    "mean_time_to_first_answer_token_seconds": 40.1
    },
    "pricing": {
     "price_1m_input_tokens": 8,
@@ -2641,8 +2641,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 58,
-    "mean_time_to_first_token_seconds": 200.28,
-    "mean_time_to_first_answer_token_seconds": 200.28
+    "mean_time_to_first_token_seconds": 199.41,
+    "mean_time_to_first_answer_token_seconds": 199.41
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -2678,9 +2678,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 59,
-    "mean_time_to_first_token_seconds": 65.38,
-    "mean_time_to_first_answer_token_seconds": 65.38
+    "mean_output_tokens_per_second": 58,
+    "mean_time_to_first_token_seconds": 64.68,
+    "mean_time_to_first_answer_token_seconds": 64.68
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -2716,7 +2716,7 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 63,
+    "mean_output_tokens_per_second": 61,
     "mean_time_to_first_token_seconds": 3.35,
     "mean_time_to_first_answer_token_seconds": 3.35
    },
@@ -2754,9 +2754,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 60,
-    "mean_time_to_first_token_seconds": 10.4,
-    "mean_time_to_first_answer_token_seconds": 10.4
+    "mean_output_tokens_per_second": 59,
+    "mean_time_to_first_token_seconds": 10.52,
+    "mean_time_to_first_answer_token_seconds": 10.52
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -2793,8 +2793,8 @@
    },
    "performance_v3": {
     "mean_output_tokens_per_second": 59,
-    "mean_time_to_first_token_seconds": 88.48,
-    "mean_time_to_first_answer_token_seconds": 88.48
+    "mean_time_to_first_token_seconds": 87.59,
+    "mean_time_to_first_answer_token_seconds": 87.59
    },
    "pricing": {
     "price_1m_input_tokens": 10,
@@ -2830,9 +2830,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 152,
-    "mean_time_to_first_token_seconds": 65.07,
-    "mean_time_to_first_answer_token_seconds": 65.07
+    "mean_output_tokens_per_second": 148,
+    "mean_time_to_first_token_seconds": 67.87,
+    "mean_time_to_first_answer_token_seconds": 67.87
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -2868,9 +2868,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 140,
-    "mean_time_to_first_token_seconds": 9.78,
-    "mean_time_to_first_answer_token_seconds": 9.78
+    "mean_output_tokens_per_second": 135,
+    "mean_time_to_first_token_seconds": 9.89,
+    "mean_time_to_first_answer_token_seconds": 9.89
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -2906,9 +2906,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 128,
-    "mean_time_to_first_token_seconds": 2.09,
-    "mean_time_to_first_answer_token_seconds": 2.09
+    "mean_output_tokens_per_second": 124,
+    "mean_time_to_first_token_seconds": 2.05,
+    "mean_time_to_first_answer_token_seconds": 2.05
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -2944,9 +2944,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 133,
-    "mean_time_to_first_token_seconds": 5.16,
-    "mean_time_to_first_answer_token_seconds": 5.16
+    "mean_output_tokens_per_second": 130,
+    "mean_time_to_first_token_seconds": 5.18,
+    "mean_time_to_first_answer_token_seconds": 5.18
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -2982,9 +2982,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 120,
-    "mean_time_to_first_token_seconds": 1.72,
-    "mean_time_to_first_answer_token_seconds": 1.72
+    "mean_output_tokens_per_second": 117,
+    "mean_time_to_first_token_seconds": 1.65,
+    "mean_time_to_first_answer_token_seconds": 1.65
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -3020,9 +3020,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 142,
-    "mean_time_to_first_token_seconds": 16.61,
-    "mean_time_to_first_answer_token_seconds": 16.61
+    "mean_output_tokens_per_second": 139,
+    "mean_time_to_first_token_seconds": 17.44,
+    "mean_time_to_first_answer_token_seconds": 17.44
    },
    "pricing": {
     "price_1m_input_tokens": 0.1,
@@ -3058,9 +3058,9 @@
     }
    },
    "performance_v3": {
-    "mean_output_tokens_per_second": 134,
-    "mean_time_to_first_token_seconds": 54.1,
-    "mean_time_to_first_answer_token_seconds": 54.1
+    "mean_output_tokens_per_second": 132,
+    "mean_time_to_first_token_seconds": 53.61,
+    "mean_time_to_first_answer_token_seconds": 53.61
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -3120,9 +3120,9 @@
    },
    "artificial_analysis_intelligence_index_cost": null,
    "performance_v3": {
-    "mean_output_tokens_per_second": 128,
-    "mean_time_to_first_token_seconds": 10.79,
-    "mean_time_to_first_answer_token_seconds": 10.79
+    "mean_output_tokens_per_second": 123,
+    "mean_time_to_first_token_seconds": 10.91,
+    "mean_time_to_first_answer_token_seconds": 10.91
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -3153,9 +3153,9 @@
    },
    "artificial_analysis_intelligence_index_cost": null,
    "performance_v3": {
-    "mean_output_tokens_per_second": 119,
-    "mean_time_to_first_token_seconds": 2.01,
-    "mean_time_to_first_answer_token_seconds": 2.01
+    "mean_output_tokens_per_second": 118,
+    "mean_time_to_first_token_seconds": 2.03,
+    "mean_time_to_first_answer_token_seconds": 2.03
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -3215,9 +3215,9 @@
    },
    "artificial_analysis_intelligence_index_cost": null,
    "performance_v3": {
-    "mean_output_tokens_per_second": 113,
-    "mean_time_to_first_token_seconds": 1.28,
-    "mean_time_to_first_answer_token_seconds": 1.28
+    "mean_output_tokens_per_second": 118,
+    "mean_time_to_first_token_seconds": 1.42,
+    "mean_time_to_first_answer_token_seconds": 1.42
    },
    "pricing": {
     "price_1m_input_tokens": 2,
@@ -3249,8 +3249,8 @@
    "artificial_analysis_intelligence_index_cost": null,
    "performance_v3": {
     "mean_output_tokens_per_second": 129,
-    "mean_time_to_first_token_seconds": 25.31,
-    "mean_time_to_first_answer_token_seconds": 25.31
+    "mean_time_to_first_token_seconds": 25.55,
+    "mean_time_to_first_answer_token_seconds": 25.55
    },
    "pricing": {
     "price_1m_input_tokens": 2,
