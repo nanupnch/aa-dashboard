@@ -484,7 +484,14 @@ function eventHtml(e) {
     case 'variant_added': return `<span class="ev add" title="Added">+</span>${who}`;
     case 'variant_removed': return `<span class="ev rem" title="Removed">−</span>${who}`;
     case 'new_model': return `<span class="ev new" title="New model, not on the slate">★</span><b>${esc(e.model)}</b> <span class="muted">${esc(e.creator)}</span>`;
-    case 'index_version': return `<span class="ev warn" title="Scores before and after aren't comparable">⟳</span>Index v${esc(e.old)} → v${esc(e.new)}`;
+    case 'index_version': {
+      // A minor bump (5 → 5.1) changes some tests within the same index; a major bump redefines it.
+      const major = (v) => String(v ?? '').replace(/^v/i, '').split('.')[0];
+      const tip = major(e.old) === major(e.new)
+        ? 'Methodology update within the same index: some scores shift because the tests changed, not the models'
+        : "New index: scores before and after aren't comparable";
+      return `<span class="ev warn" title="${esc(tip)}">⟳</span>Index v${esc(e.old)} → v${esc(e.new)}`;
+    }
     case 'measure_changed': {
       const up = e.old != null && e.new != null && better(e.measure, e.new, e.old);
       return `<span class="ev ${up ? 'add' : 'rem'}" title="${up ? 'Better' : 'Worse'}">${up ? '▲' : '▼'}</span>${who} <span class="muted">${MEASURE[e.measure]}</span> ${fmt(e.measure, e.old)} → ${fmt(e.measure, e.new)}`;
@@ -539,6 +546,9 @@ function renderHealth() {
     ...h.unconfirmed.map((u) => healthItem('?', 'warn', `${esc(u.name)} <code>${esc(u.slug)}</code>`,
       `<p>Artificial Analysis now lists this variant, but its slug isn't pinned in the slate. It shows as a grey dot and is left out of the filters, merging, beaten marks and quick picks until you confirm it.</p>`
       + `<p><b>To confirm</b>, add <code>"${esc(u.slug)}"</code> to the <code>slugs</code> of <code>${esc(u.key)}</code> in <code>config/slate.json</code>.</p>`)),
+    ...(h.renamed || []).map((r) => healthItem('↻', 'warn', `${esc(r.model)} <code>${esc(r.old)}</code> → <code>${esc(r.new)}</code>`,
+      `<p>Artificial Analysis changed this variant's slug. It is still the same variant (same ID), so the page keeps showing it with today's values and no action is needed for that.</p>`
+      + `<p><b>To tidy up</b>, replace <code>"${esc(r.old)}"</code> with <code>"${esc(r.new)}"</code> in the <code>slugs</code> of <code>${esc(r.key)}</code> in <code>config/slate.json</code>.</p>`)),
     ...h.missing.map((x) => healthItem('−', 'rem', `${esc(x.model)} <code>${esc(x.slug)}</code> <span class="muted">${x.last_seen ? 'since ' + esc(shortDate(x.last_seen)) : 'never seen'}</span>`,
       x.last_seen
         ? `<p>This pinned variant isn't in today's data. The page keeps showing its values from ${esc(shortDate(x.last_seen))}, faded. It may have been renamed or retired.</p><p>Run <code>python3 scripts/discover.py</code> to see the model's current rows, then update or remove the slug in <code>config/slate.json</code>.</p>`

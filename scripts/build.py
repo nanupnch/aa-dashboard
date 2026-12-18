@@ -187,16 +187,19 @@ def changed(measure, old, new, tol) -> bool:
     return old == 0 or abs(new - old) / old > rel
 
 
-def model_for(name: str, slug: str, slate: dict):
+def model_for(record: dict, slate: dict, pins: dict | None = None):
+    pins = pins or {}
     for m in slate["models"]:
-        if slug in m.get("slugs", []) or aa.matches(name, m["aa_name"]):
+        slugs = m.get("slugs", [])
+        if record.get("slug") in slugs or aa.matches(record.get("name"), m["aa_name"]) \
+                or (record.get("id") and record.get("id") in {pins.get(s) for s in slugs}):
             return m
     return None
 
 
-def label_of(record, slate, settings) -> tuple[str, str | None]:
+def label_of(record, slate, settings, pins=None) -> tuple[str, str | None]:
     base, effort, _ = aa.parse_name(record.get("name"), settings)
-    m = model_for(record.get("name"), record.get("slug"), slate)
+    m = model_for(record, slate, pins)
     return (m["display_name"] if m else base), effort
 
 
@@ -209,6 +212,7 @@ def make_variant(rec: dict, status: str, as_of: str, pinned_index, settings: dic
     caps = {k: aa.number(v) for k, v in evals.items()
             if k != aa.INTELLIGENCE_KEY and aa.number(v) is not None}
     return {
+        "id": rec.get("id"),
         "slug": rec.get("slug"),
         "name": rec.get("name"),
         "effort": effort,
@@ -230,13 +234,13 @@ def make_variant(rec: dict, status: str, as_of: str, pinned_index, settings: dic
     }
 
 
-def last_known(slug: str, snapshots: list, major: str):
-    """Most recent record for slug in earlier snapshots of the same index major version."""
+def last_known(slug: str, pid: str | None, snapshots: list, major: str):
+    """Most recent record for a pin (by id, else slug) in earlier snapshots of the same index major version."""
     for date, snap in reversed(snapshots[:-1]):
         if major_of(snap.get("intelligence_index_version")) != major:
             break
         for r in snap.get("records", []):
-            if r.get("slug") == slug:
+            if (pid and r.get("id") == pid) or r.get("slug") == slug:
                 return r, date
     return None
 
@@ -258,8 +262,10 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
         raise BuildError(f"configure a Budget score floor for index major version {major}")
     budget_floor = settings["budget_score_by_index_major"][major]
     tol = settings["tolerance"]
-    recs = {r.get("slug"): r for r in latest.get("records", [])}
-    health = {"not_tracked": [], "unconfirmed": [], "missing": [], "duplicates": [],
+    by_slug = {r.get("slug"): r for r in latest.get("records", [])}
+    by_id = {r["id"]: r for r in latest.get("records", []) if r.get("id")}
+    pins = aa.pins_of(slate, snapshots)
+    health = {"not_tracked": [], "unconfirmed": [], "missing": [], "renamed": [], "duplicates": [],
               "candidates": [], "warnings": []}
     models = []
 
@@ -267,20 +273,25 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
         pinned = m.get("slugs", [])
         matches = [r for r in latest.get("records", [])
                    if aa.matches(r.get("name"), m["aa_name"])]
-        variants = []
+        variants, confirmed = [], set()
         for i, slug in enumerate(pinned):
-            rec = recs.get(slug)
+            # The pin as written wins; its id finds the variant again if AA changed the slug.
+            rec = by_slug.get(slug) or by_id.get(pins.get(slug))
             if rec is not None:
                 variants.append(make_variant(rec, "ok", data_date, i, settings))
+                confirmed.add(aa.key_of(rec))
+                if rec.get("slug") != slug:
+                    health["renamed"].append({"model": m["display_name"], "key": m["key"], "old": slug,
+                                              "new": rec.get("slug"), "name": rec.get("name")})
                 continue
-            found = last_known(slug, snapshots, major)
+            found = last_known(slug, pins.get(slug), snapshots, major)
             if found:
                 variants.append(make_variant(found[0], "stale", found[1], i, settings))
                 health["missing"].append({"model": m["display_name"], "slug": slug, "last_seen": found[1]})
             else:
                 health["missing"].append({"model": m["display_name"], "slug": slug, "last_seen": None})
         for r in matches:
-            if r.get("slug") not in pinned:
+            if aa.key_of(r) not in confirmed:
                 variants.append(make_variant(r, "unconfirmed", data_date, None, settings))
                 health["unconfirmed"].append({"model": m["display_name"], "name": r.get("name"),
                                               "slug": r.get("slug"), "key": m["key"]})
@@ -340,7 +351,7 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
             if best:
                 b["dominated_by"] = {"slug": best[1]["slug"], "label": f"{best[0]['display_name']} ({best[1]['effort']})"}
 
-    health["candidates"] = find_candidates(latest.get("records", []), slate, settings)
+    health["candidates"] = find_candidates(latest.get("records", []), slate, settings, pins)
 
     return {
         "schema": 1,
@@ -362,22 +373,22 @@ def build_latest(snapshots: list, last_checked: dict, slate: dict, axes: dict,
     }
 
 
-def find_candidates(records: list, slate: dict, settings: dict) -> list:
+def find_candidates(records: list, slate: dict, settings: dict, pins: dict | None = None) -> list:
     """New models from tracked creators released after the newest slate model from that creator."""
     creators = set(settings.get("tracked_creators", []))
     bases = [m["aa_name"] for m in slate["models"]]
     ignored = slate.get("ignored", [])
-    pinned = {s for m in slate["models"] for s in m.get("slugs", [])}
+    pinned = aa.pinned_keys(pins if pins is not None else aa.pins_of(slate, []))
     newest: dict = {}
     for r in records:
-        if aa.matches_any(r.get("name"), bases) or r.get("slug") in pinned:
+        if aa.matches_any(r.get("name"), bases) or aa.is_pinned(r, pinned):
             c, rd = aa.creator_of(r), r.get("release_date")
             if c and isinstance(rd, str) and rd > newest.get(c, ""):
                 newest[c] = rd
     out: dict = {}
     for r in records:
         c, rd, name = aa.creator_of(r), r.get("release_date"), r.get("name") or ""
-        if c not in creators or aa.matches_any(name, bases) or r.get("slug") in pinned \
+        if c not in creators or aa.matches_any(name, bases) or aa.is_pinned(r, pinned) \
                 or aa.matches_any(name, ignored):
             continue
         if not isinstance(rd, str) or rd <= newest.get(c, ""):
@@ -395,10 +406,11 @@ def build_changes(snapshots: list, slate: dict, settings: dict, today: str | Non
     window = settings.get("changes_window_days")
     cutoff = (dt.date.fromisoformat(today) - dt.timedelta(days=window)).isoformat() if today and window else None
     bases = [m["aa_name"] for m in slate["models"]]
-    pinned = {s for m in slate["models"] for s in m.get("slugs", [])}
+    pins = aa.pins_of(slate, snapshots)
+    pinned = aa.pinned_keys(pins)
 
     def relevant(r):
-        return aa.matches_any(r.get("name"), bases) or r.get("slug") in pinned
+        return aa.matches_any(r.get("name"), bases) or aa.is_pinned(r, pinned)
 
     events = []
     for (_, prev), (date, cur) in zip(snapshots, snapshots[1:]):
@@ -408,25 +420,28 @@ def build_changes(snapshots: list, slate: dict, settings: dict, today: str | Non
         version_changed = pv != cv
         if version_changed:
             events.append({"date": date, "type": "index_version", "old": pv, "new": cv})
-        p = {r.get("slug"): r for r in prev.get("records", []) if relevant(r)}
-        c = {r.get("slug"): r for r in cur.get("records", []) if relevant(r)}
-        for slug in sorted(c.keys() - p.keys()):
-            model, effort = label_of(c[slug], slate, settings)
-            events.append({"date": date, "type": "variant_added", "model": model, "effort": effort, "slug": slug})
-        for slug in sorted(p.keys() - c.keys()):
-            model, effort = label_of(p[slug], slate, settings)
-            events.append({"date": date, "type": "variant_removed", "model": model, "effort": effort, "slug": slug})
-        for slug in sorted(p.keys() & c.keys()):
-            old, new = aa.measures_of(p[slug]), aa.measures_of(c[slug])
-            model, effort = label_of(c[slug], slate, settings)
+        # Keyed by id, so a renamed slug is the same variant, not a removal plus an addition.
+        p = {aa.key_of(r): r for r in prev.get("records", []) if relevant(r)}
+        c = {aa.key_of(r): r for r in cur.get("records", []) if relevant(r)}
+        for k_ in sorted(c.keys() - p.keys()):
+            model, effort = label_of(c[k_], slate, settings, pins)
+            events.append({"date": date, "type": "variant_added", "model": model, "effort": effort,
+                           "slug": c[k_].get("slug")})
+        for k_ in sorted(p.keys() - c.keys()):
+            model, effort = label_of(p[k_], slate, settings, pins)
+            events.append({"date": date, "type": "variant_removed", "model": model, "effort": effort,
+                           "slug": p[k_].get("slug")})
+        for k_ in sorted(p.keys() & c.keys()):
+            old, new = aa.measures_of(p[k_]), aa.measures_of(c[k_])
+            model, effort = label_of(c[k_], slate, settings, pins)
             for k in aa.MEASURES:
                 if k == "intelligence" and version_changed:
                     continue
                 if changed(k, old[k], new[k], tol):
                     events.append({"date": date, "type": "measure_changed", "model": model, "effort": effort,
-                                   "slug": slug, "measure": k, "old": old[k], "new": new[k]})
-        prev_cands = {e["name"] for e in find_candidates(prev.get("records", []), slate, settings)}
-        for e in find_candidates(cur.get("records", []), slate, settings):
+                                   "slug": c[k_].get("slug"), "measure": k, "old": old[k], "new": new[k]})
+        prev_cands = {e["name"] for e in find_candidates(prev.get("records", []), slate, settings, pins)}
+        for e in find_candidates(cur.get("records", []), slate, settings, pins):
             if e["name"] not in prev_cands:
                 events.append({"date": date, "type": "new_model", "model": e["name"],
                                "creator": e["creator"], "release_date": e["release_date"]})
@@ -448,7 +463,9 @@ def validate(latest: dict) -> None:
 
 
 def load_snapshots(snapshots_dir: Path) -> list:
-    return [(p.stem, aa.read_json(p)) for p in aa.snapshot_paths(snapshots_dir)]
+    snaps = [(p.stem, aa.read_json(p)) for p in aa.snapshot_paths(snapshots_dir)]
+    aa.backfill_ids(snaps)
+    return snaps
 
 
 def main(argv=None) -> int:
