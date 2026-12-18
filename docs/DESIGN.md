@@ -46,7 +46,6 @@ Everything on the page exists to answer that question, for the models (§2) unlo
 | Google AI Pro | Gemini 4 Neon | Largest (added Nov 18) |
 | Google AI Pro | Gemini 4 Argon | Flagship |
 | Google AI Pro | Gemini 4 Hydrogen | Mid (added Nov 12: Flash-class, "Everyday help" in the Gemini app picker) |
-| Google AI Pro | Gemini Helium | Small (added Dec 18: budget model; AA names it without the "4", efforts Minimal–Xhigh) |
 
 **Quick picks per plan** (added Nov 12): tabs above Quick picks switch between Overall and each plan (ChatGPT Plus, Claude Pro, Google AI Pro). Each plan's picks are computed only from that plan's models (`plan_picks` in `latest.json`), because allowances are per plan. The chosen tab is remembered per browser.
 
