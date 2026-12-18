@@ -435,7 +435,7 @@ def build_changes(snapshots: list, slate: dict, settings: dict, today: str | Non
             old, new = aa.measures_of(p[k_]), aa.measures_of(c[k_])
             model, effort = label_of(c[k_], slate, settings, pins)
             for k in aa.MEASURES:
-                if k == "intelligence" and version_changed:
+                if k in aa.INDEX_MEASURES and version_changed:
                     continue
                 if changed(k, old[k], new[k], tol):
                     events.append({"date": date, "type": "measure_changed", "model": model, "effort": effort,

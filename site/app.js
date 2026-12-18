@@ -488,7 +488,7 @@ function eventHtml(e) {
       // A minor bump (5 → 5.1) changes some tests within the same index; a major bump redefines it.
       const major = (v) => String(v ?? '').replace(/^v/i, '').split('.')[0];
       const tip = major(e.old) === major(e.new)
-        ? 'Methodology update within the same index: some scores shift because the tests changed, not the models'
+        ? 'Methodology update within the same index: scores and costs per task shift because the tests changed, not the models'
         : "New index: scores before and after aren't comparable";
       return `<span class="ev warn" title="${esc(tip)}">⟳</span>Index v${esc(e.old)} → v${esc(e.new)}`;
     }

@@ -251,7 +251,7 @@ A measure missing on either side counts as "no worse" for neither variant, so th
 | Event | Trigger |
 | --- | --- |
 | `variant_added` / `variant_removed` | A variant's id (slug for records without one) appears or disappears (tracked or candidate) |
-| `index_version` | Version changes. The API sends major.minor as a number (`5`, `5.1`). Intelligence changes are not reported that day. A new major starts a new history segment. A minor bump keeps the axes, Budget floor and history of its major, and the page labels it a methodology update |
+| `index_version` | Version changes. The API sends major.minor as a number (`5`, `5.1`). Score and cost-per-task changes are not reported that day, because both are defined by the index (cost per task is the cost of running its tests); wait changes still are. A new major starts a new history segment. A minor bump keeps the axes, Budget floor and history of its major, and the page labels it a methodology update |
 | `measure_changed` | A displayed value moves beyond its tolerance |
 
 `changes.json` keeps only the events from the last `changes_window_days` (7) days, counted back from the Pacific date of the last check (`last_checked.date`), so the window keeps moving on days the data doesn't change. Each event has date, model, effort, measure, old and new values. Older events are dropped at build time; the snapshots stay, so a longer window is a one-line settings change.
