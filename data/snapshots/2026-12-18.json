@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "fetched_at": "2026-12-18T16:49:18Z",
+ "fetched_at": "2026-12-18T17:34:28Z",
  "tier": "free",
  "intelligence_index_version": 5.1,
- "fingerprint": "sha256:7c57696a529fd810271c4ac0ac21a6502d5071c57b4cb479085b101106088a49",
+ "fingerprint": "sha256:75cf866d41da360f9d9bf885cd5c89cc1b5579a605a216969a4e644b01ac2841",
  "records": [
   {
    "id": "583498f2-dcb7-42ff-b705-40ce8ef87a88",
@@ -1582,6 +1582,201 @@
     "price_1m_output_tokens": 15,
     "price_1m_cache_hit_tokens": 0.15,
     "price_1m_cache_write_tokens": 3
+   }
+  },
+  {
+   "id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+   "slug": "gemini-helium",
+   "name": "Gemini Helium (Xhigh)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 55,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 64,
+    "artificial_analysis_strategy_and_ops_index": 66,
+    "artificial_analysis_legal_index": 63,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 59,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 4271.67,
+    "cost_per_task": {
+     "total_cost": 3.8
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 251,
+    "mean_time_to_first_token_seconds": 25.22,
+    "mean_time_to_first_answer_token_seconds": 25.22
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+   "slug": "gemini-helium-high",
+   "name": "Gemini Helium (High)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 62,
+    "artificial_analysis_legal_index": 60,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": 58
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1699.11,
+    "cost_per_task": {
+     "total_cost": 2.28
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 254,
+    "mean_time_to_first_token_seconds": 12.85,
+    "mean_time_to_first_answer_token_seconds": 12.85
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+   "slug": "gemini-helium-low",
+   "name": "Gemini Helium (Low)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 25,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 47,
+    "artificial_analysis_strategy_and_ops_index": 47,
+    "artificial_analysis_legal_index": 45,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 34,
+    "artificial_analysis_economics_index": 44
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 168.61,
+    "cost_per_task": {
+     "total_cost": 0.21
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 220,
+    "mean_time_to_first_token_seconds": 2.67,
+    "mean_time_to_first_answer_token_seconds": 2.67
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+   "slug": "gemini-helium-medium",
+   "name": "Gemini Helium (Medium)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 40,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 55,
+    "artificial_analysis_strategy_and_ops_index": 56,
+    "artificial_analysis_legal_index": 55,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 47,
+    "artificial_analysis_economics_index": 53
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 660.52,
+    "cost_per_task": {
+     "total_cost": 0.91
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 257,
+    "mean_time_to_first_token_seconds": 6.12,
+    "mean_time_to_first_answer_token_seconds": 6.12
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+   "slug": "gemini-helium-minimal",
+   "name": "Gemini Helium (Minimal)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 21,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 41,
+    "artificial_analysis_strategy_and_ops_index": 42,
+    "artificial_analysis_legal_index": 38,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 29,
+    "artificial_analysis_economics_index": 38
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 122.11,
+    "cost_per_task": {
+     "total_cost": 0.15
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 238,
+    "mean_time_to_first_token_seconds": 2.19,
+    "mean_time_to_first_answer_token_seconds": 2.19
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
    }
   },
   {
