@@ -51,6 +51,9 @@ KEEP_KEYS = (
     "pricing",
 )
 MEASURES = ("intelligence", "cost", "time")
+# Measures defined by the index itself: the score, and the cost of running the index's tests.
+# They move when the index version changes, whatever the model does. Wait does not.
+INDEX_MEASURES = ("intelligence", "cost")
 
 
 # ---------------------------------------------------------------- files

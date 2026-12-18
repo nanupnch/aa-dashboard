@@ -282,14 +282,17 @@ class Changes(unittest.TestCase):
             ("variant_removed", "gpt-6-astra-medium"),
         ])  # Luna's +6% wait is within tolerance: no event
 
-    def test_version_change_suppresses_intelligence_diffs(self):
+    def test_version_change_suppresses_index_defined_diffs(self):
         snaps = copy.deepcopy(self.snaps)
-        snaps[-1][1]["intelligence_index_version"] = "5.1.0"
+        snaps[-1][1]["intelligence_index_version"] = 5.1
         for r in snaps[-1][1]["records"]:
             r["evaluations"]["artificial_analysis_intelligence_index"] += 5
+            r["artificial_analysis_intelligence_index_cost"]["cost_per_task"]["total_cost"] *= 1.5
+            r["performance_v3"]["mean_time_to_first_answer_token_seconds"] *= 2
         ev = build.build_changes(snaps, self.slate, SETTINGS)
         self.assertIn("index_version", [e["type"] for e in ev])
-        self.assertFalse(any(e.get("measure") == "intelligence" for e in ev))
+        measures = {e.get("measure") for e in ev if e["type"] == "measure_changed"}
+        self.assertEqual(measures, {"time"})  # score and cost per task depend on the index; wait doesn't
 
     def test_renamed_slug_is_not_an_add_and_remove(self):
         snaps = copy.deepcopy(self.snaps)
