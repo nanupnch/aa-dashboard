@@ -228,6 +228,38 @@ class BuildLatest(unittest.TestCase):
         self.assertIn("cost", next(x for x in astra["variants"] if x["effort"] == "xhigh")["clamped"])
         self.assertTrue(any("off scale" in w for w in latest["health"]["warnings"]))
 
+    def test_renamed_slug_is_found_by_id(self):
+        snaps = copy.deepcopy(self.snaps)
+        r = next(x for x in snaps[-1][1]["records"] if x["slug"] == "claude-opus-5-5-high")
+        r["slug"] = "claude-opus-5-5-thinking-high"
+        latest = build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+        opus = next(m for m in latest["models"] if m["display_name"] == "Claude Opus 5.5")
+        high = next(x for x in opus["variants"] if x["effort"] == "high")
+        self.assertEqual((high["status"], high["slug"]), ("ok", "claude-opus-5-5-thinking-high"))
+        self.assertEqual([(x["old"], x["new"]) for x in latest["health"]["renamed"]],
+                         [("claude-opus-5-5-high", "claude-opus-5-5-thinking-high")])
+        self.assertNotIn("claude-opus-5-5-high", [x["slug"] for x in latest["health"]["missing"]])
+        self.assertNotIn("claude-opus-5-5-thinking-high", [u["slug"] for u in latest["health"]["unconfirmed"]])
+
+    def test_without_ids_a_renamed_slug_is_missing(self):
+        snaps = copy.deepcopy(self.snaps)
+        for _, s in snaps:
+            for x in s["records"]:
+                x.pop("id", None)
+        r = next(x for x in snaps[-1][1]["records"] if x["slug"] == "claude-opus-5-5-high")
+        r["slug"] = "claude-opus-5-5-thinking-high"
+        latest = build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+        self.assertIn("claude-opus-5-5-high", [x["slug"] for x in latest["health"]["missing"]])
+
+    def test_minor_index_bump_keeps_axes_and_floor(self):
+        snaps = copy.deepcopy(self.snaps)
+        snaps[-1][1]["intelligence_index_version"] = 5.1  # the API sends a number
+        latest = build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+        self.assertEqual((latest["index_version"], latest["budget_score_floor"]),
+                         (5.1, SETTINGS["budget_score_by_index_major"]["5"]))
+        stale = next(x for m in latest["models"] for x in m["variants"] if x["status"] == "stale")
+        self.assertEqual(stale["as_of"], "2026-11-10")  # 5.0 history still counts within major 5
+
     def test_unknown_index_major_fails(self):
         snaps = copy.deepcopy(self.snaps)
         snaps[-1][1]["intelligence_index_version"] = "6.0.0"
@@ -258,6 +290,22 @@ class Changes(unittest.TestCase):
         ev = build.build_changes(snaps, self.slate, SETTINGS)
         self.assertIn("index_version", [e["type"] for e in ev])
         self.assertFalse(any(e.get("measure") == "intelligence" for e in ev))
+
+    def test_renamed_slug_is_not_an_add_and_remove(self):
+        snaps = copy.deepcopy(self.snaps)
+        r = next(x for x in snaps[-1][1]["records"] if x["slug"] == "claude-opus-5-5-high")
+        r["slug"] = "claude-opus-5-5-thinking-high"
+        kinds = [(e["type"], e.get("slug")) for e in build.build_changes(snaps, self.slate, SETTINGS)]
+        self.assertNotIn(("variant_removed", "claude-opus-5-5-high"), kinds)
+        self.assertNotIn(("variant_added", "claude-opus-5-5-thinking-high"), kinds)
+
+    def test_first_snapshot_with_ids_is_not_an_add_and_remove(self):
+        snaps = copy.deepcopy(self.snaps)
+        for x in snaps[0][1]["records"]:
+            del x["id"]  # saved before ids were kept
+        aa.backfill_ids(snaps)
+        self.assertEqual(build.build_changes(snaps, self.slate, SETTINGS),
+                         build.build_changes(self.snaps, self.slate, SETTINGS))
 
     def test_window_keeps_only_the_last_week(self):
         last = self.snaps[-1][0]  # the fixtures' only change day

@@ -54,12 +54,13 @@ def run(force: bool, data_dir: Path, config_dir: Path, key: str | None,
         print(f"::error::{msg}")
         return 1
 
-    kept = aa.trim(records, slate, settings, today)
+    snaps_dir = data_dir / "snapshots"
+    existing = aa.snapshot_paths(snaps_dir)
+    pins = aa.pins_of(slate, [(p.stem, aa.read_json(p) or {}) for p in existing])
+    kept = aa.trim(records, slate, settings, today, pinned_ids=[i for i in pins.values() if i])
     version = meta.get("intelligence_index_version")
     fp = aa.fingerprint(kept, version)
 
-    snaps_dir = data_dir / "snapshots"
-    existing = aa.snapshot_paths(snaps_dir)
     prev_fp = (aa.read_json(existing[-1]) or {}).get("fingerprint") if existing else None
 
     written = None

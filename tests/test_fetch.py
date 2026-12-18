@@ -39,12 +39,39 @@ class Trim(unittest.TestCase):
 
     def test_drops_untracked_creator_and_fields(self):
         self.assertNotIn("GLM-5.3 (High)", self.names)
-        self.assertTrue(all("unused_field" not in r and "id" not in r for r in self.kept))
+        self.assertTrue(all("unused_field" not in r for r in self.kept))
+        self.assertTrue(all(r.get("id") for r in self.kept))  # AA's stable identifier is kept
+
+    def test_pinned_id_keeps_a_fully_renamed_variant(self):
+        recs = copy.deepcopy(response()["data"])
+        r = next(x for x in recs if x["name"] == "Claude Opus 5.5 (Max)")
+        r["slug"], r["name"] = "opus-5-5-maximum", "Opus Five Point Five (Max)"
+        kept = aa.trim(recs, self.slate, SETTINGS, date(2027, 6, 1))
+        self.assertNotIn("opus-5-5-maximum", {x["slug"] for x in kept})
+        kept = aa.trim(recs, self.slate, SETTINGS, date(2027, 6, 1), pinned_ids=[r["id"]])
+        self.assertIn("opus-5-5-maximum", {x["slug"] for x in kept})
+
 
     def test_window_excludes_old_models(self):
         kept = aa.trim(response()["data"], self.slate, SETTINGS, date(2027, 6, 1))
         self.assertNotIn("Gemini 4.1 Neon (High)", {r["name"] for r in kept})
         self.assertIn("Claude Opus 5.5 (Max)", {r["name"] for r in kept})  # slate always kept
+
+
+class Identity(unittest.TestCase):
+    def test_backfill_gives_old_records_their_slugs_id(self):
+        snaps = [("d1", {"records": [{"slug": "a"}, {"slug": "gone"}]}),
+                 ("d2", {"records": [{"slug": "a", "id": "id-a"}]})]
+        aa.backfill_ids(snaps)
+        self.assertEqual(snaps[0][1]["records"][0]["id"], "id-a")
+        self.assertNotIn("id", snaps[0][1]["records"][1])  # never seen with an id: slug stays its key
+        self.assertEqual(aa.key_of(snaps[0][1]["records"][1]), "gone")
+
+    def test_pins_take_the_latest_id_of_each_slug(self):
+        slate = {"models": [{"slugs": ["a", "b"]}]}
+        snaps = [("d1", {"records": [{"slug": "a", "id": "old"}]}),
+                 ("d2", {"records": [{"slug": "a", "id": "new"}]})]
+        self.assertEqual(aa.pins_of(slate, snaps), {"a": "new", "b": None})
 
 
 class Fingerprint(unittest.TestCase):
@@ -58,6 +85,7 @@ class Fingerprint(unittest.TestCase):
         moved[0]["performance_v3"]["mean_time_to_first_answer_token_seconds"] *= 2
         self.assertNotEqual(fp, aa.fingerprint(moved, "5.0.1"))
         self.assertNotEqual(fp, aa.fingerprint(recs, "5.1.0"))
+        self.assertNotEqual(fp, aa.fingerprint(recs, 5.1))  # the API sends a number
 
 
 class FetchRun(unittest.TestCase):

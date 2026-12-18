@@ -143,6 +143,7 @@ aa-dashboard/
 ```
 
 - **Pinned `slugs` are authoritative** for what is displayed. `aa_name` is used only for drift detection.
+- **Pin by slug, track by `id`.** AA recommends its record `id` as the stable identifier, because slugs and names can change. Snapshots keep `id`, and `build.py` gives each pinned slug the id it last had in the snapshots. A pinned slug that is absent today is looked up by that id. If found, it is shown with today's values and listed in health as renamed. History, change events and the trim all use the id, so a rename is never reported as a removal plus an addition. Snapshots from before ids were kept get the id their slug had later (`aa.backfill_ids`). A slug never seen with an id falls back to slug-only matching.
 - A row matches when its name equals `aa_name` or starts with `aa_name (`, so "GPT-6 Sol" cannot match "GPT-6.1 Sol (High)". The step-0 spike showed AA lists some single-setting models with no bracket ("Gemini 3.5 Flash-Lite"); those get effort `default`.
 
 ### `config/axes.json`
@@ -186,8 +187,8 @@ Ranges are keyed by index **major** version. They are set once from step-0 data,
    - Exit 1 on 401.
    - Exit 1 on 429, logging `Retry-After`.
 3. If any page fails, discard the whole run.
-4. **Trim:** keep only records whose name matches a slate `aa_name`, or whose creator is in `tracked_creators` and which were released within the last `candidate_window_days` (needed to detect new models). From each, keep only the fields listed in §3 plus `name`, `slug`, `release_date`, `model_creator`, the capability indexes and the prices. This minimises how much of AA's data is republished.
-5. Compute a **display fingerprint**: a SHA-256 hash of each tracked record's displayed values, rounded to display precision, plus the index version. Compare it with the latest snapshot's fingerprint. If they differ, write `data/snapshots/<date>.json`.
+4. **Trim:** keep only records whose name matches a slate `aa_name`, whose slug or id is pinned, or whose creator is in `tracked_creators` and which were released within the last `candidate_window_days` (needed to detect new models). From each, keep only the fields listed in §3 plus `id`, `name`, `slug`, `release_date`, `model_creator`, the capability indexes and the prices. This minimises how much of AA's data is republished.
+5. Compute a **display fingerprint**: a SHA-256 hash of each tracked record's id, slug, name and displayed values, rounded to display precision, plus the index version. Compare it with the latest snapshot's fingerprint. If they differ, write `data/snapshots/<date>.json`.
 6. Always write `data/last_checked.json` with `checked_at`, `tier`, `index_version`, `fingerprint`, `snapshot_written` and the rate-limit headers.
 
 **Snapshot schema**
@@ -199,7 +200,7 @@ Ranges are keyed by index **major** version. They are set once from step-0 data,
   "tier": "free",
   "intelligence_index_version": "5.0.1",
   "fingerprint": "sha256:…",
-  "records": [ { "slug": "...", "name": "...", "...": "trimmed fields" } ]
+  "records": [ { "id": "...", "slug": "...", "name": "...", "...": "trimmed fields" } ]
 }
 ```
 
@@ -215,8 +216,9 @@ Input: every snapshot, `last_checked.json` and the three config files. Output: `
 
 | Check | Rule | Shown as |
 | --- | --- | --- |
-| Unconfirmed variant | Prefix matches but the slug is not pinned | Grey dot, plus a health line with the slug to paste in |
-| Missing variant | Pinned slug absent from the latest snapshot | Last known values, labelled "as of <date>" |
+| Unconfirmed variant | Prefix matches but neither the slug nor its id is pinned | Grey dot, plus a health line with the slug to paste in |
+| Renamed variant | Pinned slug absent, but its id is in the latest snapshot under a new slug | Shown normally, plus a health line with the replacement slug |
+| Missing variant | Pinned slug and its id both absent from the latest snapshot | Last known values, labelled "as of <date>" |
 | Candidate new model | Creator tracked, release date later than the newest slate model from that creator, matches no `aa_name` | Health line: "New from Anthropic: Claude X (2026-12-01) — add to slate?" |
 | Out-of-range value | Outside the `axes.json` range | ▸ edge marker plus a health line |
 | Missing field | An expected field is absent or null | "not measured" plus a health line |
@@ -248,8 +250,8 @@ A measure missing on either side counts as "no worse" for neither variant, so th
 
 | Event | Trigger |
 | --- | --- |
-| `variant_added` / `variant_removed` | Slug appears or disappears (tracked or candidate) |
-| `index_version` | Version string changes; also starts a new history segment |
+| `variant_added` / `variant_removed` | A variant's id (slug for records without one) appears or disappears (tracked or candidate) |
+| `index_version` | Version changes. The API sends major.minor as a number (`5`, `5.1`). Intelligence changes are not reported that day. A new major starts a new history segment. A minor bump keeps the axes, Budget floor and history of its major, and the page labels it a methodology update |
 | `measure_changed` | A displayed value moves beyond its tolerance |
 
 `changes.json` keeps only the events from the last `changes_window_days` (7) days, counted back from the Pacific date of the last check (`last_checked.date`), so the window keeps moving on days the data doesn't change. Each event has date, model, effort, measure, old and new values. Older events are dropped at build time; the snapshots stay, so a longer window is a one-line settings change.
@@ -373,7 +375,7 @@ The badge follows `last_checked`, not `data_date`. Unchanged data still counts a
 2. "Wait before answer" is AA's API speed test, run from us-central1. It is useful for ranking models, not for predicting your wait in the app.
 3. Speed values are 5-day averages. Single-day moves are noise.
 4. Ties (≈) mean the difference is within measurement noise.
-5. Index versions are not comparable. A score change at a version change is the test changing, not the model.
+5. Index versions are not comparable. A score change at a version change is the test changing, not the model. This holds for minor bumps too (v5 → v5.1 swapped one test), though the scale stays the same.
 6. Benchmarks are not your work. Use `my_notes`.
 
 ## 8. Workflow (`.github/workflows/six-hour-refresh.yml`)
@@ -492,5 +494,6 @@ The page gets a manual check at 375 px and 1280 px, in light and dark mode, and 
 | Tolerance | The difference below which two values count as equal |
 | Fingerprint | Hash of the displayed values; a snapshot is written only when it changes |
 | Lane | One of the three measure strips in the Lineup |
-| Slug | A variant's stable ID in the AA API |
+| Slug | A variant's readable name in the AA API, pinned in the slate; it can change |
+| ID | A variant's stable identifier in the AA API (`id`); used to track it across slug changes |
 | Snapshot | A saved copy of the trimmed data, written when it changes |

@@ -36,8 +36,11 @@ FIELDS = {
     "price_output": "pricing.price_1m_output_tokens",
 }
 INTELLIGENCE_KEY = FIELDS["intelligence"].split(".")[-1]
-# Top-level keys kept in snapshots; everything else is dropped.
+# Top-level keys kept in snapshots; everything else is dropped. AA recommends `id` as the stable
+# identifier (slugs and names may change), so records are tracked by id; the slate pins slugs
+# because people read them, and pins_of() maps each pin to the id it had.
 KEEP_KEYS = (
+    "id",
     "slug",
     "name",
     "release_date",
@@ -166,24 +169,68 @@ def display_values(record) -> tuple:
     return (intel, sig(m["cost"]), sig(m["time"]))
 
 
+def key_of(record) -> str | None:
+    """A record's identity: AA's stable id, or its slug for records saved before ids were kept."""
+    return record.get("id") or record.get("slug")
+
+
+def backfill_ids(snapshots: list) -> None:
+    """Give records from before ids were kept the id their slug had in later snapshots (in place).
+
+    Without this, the first snapshot with ids would look like every variant was removed and re-added.
+    """
+    ids: dict = {}
+    for _, snap in snapshots:
+        for r in snap.get("records", []):
+            if r.get("id") and r.get("slug"):
+                ids.setdefault(r["slug"], r["id"])
+    for _, snap in snapshots:
+        for r in snap.get("records", []):
+            if not r.get("id") and r.get("slug") in ids:
+                r["id"] = ids[r["slug"]]
+
+
+def pins_of(slate: dict, snapshots: list) -> dict:
+    """Pinned slug -> the id it last had in the snapshots (None when never seen with an id)."""
+    pins = {s: None for m in slate["models"] for s in m.get("slugs", [])}
+    for _, snap in reversed(snapshots):
+        for r in snap.get("records", []):
+            s = r.get("slug")
+            if s in pins and pins[s] is None and r.get("id"):
+                pins[s] = r["id"]
+    return pins
+
+
+def pinned_keys(pins: dict) -> set:
+    """Every slug and id the slate pins, for 'is this record pinned?' checks."""
+    return set(pins) | {i for i in pins.values() if i}
+
+
+def is_pinned(record, keys: set) -> bool:
+    return record.get("slug") in keys or record.get("id") in keys
+
+
 def fingerprint(records: list, index_version) -> str:
     rows = sorted(
-        (r.get("slug") or "", r.get("name") or "", *display_values(r)) for r in records
+        (r.get("id") or "", r.get("slug") or "", r.get("name") or "", *display_values(r)) for r in records
     )
     blob = json.dumps({"v": index_version, "rows": rows}, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(blob.encode()).hexdigest()
 
 
-def trim(records: list, slate: dict, settings: dict, today: date) -> list:
-    """Keep slate matches and recent records from tracked creators; drop unused fields."""
+def trim(records: list, slate: dict, settings: dict, today: date, pinned_ids=()) -> list:
+    """Keep slate matches and recent records from tracked creators; drop unused fields.
+
+    pinned_ids keeps a pinned variant whose slug and name have both changed since it was pinned.
+    """
     bases = [m["aa_name"] for m in slate["models"]]
-    pinned = {s for m in slate["models"] for s in m.get("slugs", [])}
+    pinned = {s for m in slate["models"] for s in m.get("slugs", [])} | set(pinned_ids)
     creators = set(settings.get("tracked_creators", []))
     cutoff = (today - timedelta(days=settings.get("candidate_window_days", 120))).isoformat()
     kept = []
     for r in records:
         name = r.get("name") or ""
-        keep = matches_any(name, bases) or r.get("slug") in pinned
+        keep = matches_any(name, bases) or is_pinned(r, pinned)
         if not keep and creator_of(r) in creators:
             rd = r.get("release_date")
             keep = isinstance(rd, str) and rd >= cutoff
