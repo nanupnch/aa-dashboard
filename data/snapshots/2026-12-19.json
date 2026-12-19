@@ -1,0 +1,3415 @@
+{
+ "schema": 1,
+ "fetched_at": "2026-12-19T12:47:23Z",
+ "tier": "free",
+ "intelligence_index_version": 5.1,
+ "fingerprint": "sha256:5fc39d856b2b629a16b5944dd15c2609afdb64a2c7e689bec5d2554c60c94ac5",
+ "records": [
+  {
+   "id": "583498f2-dcb7-42ff-b705-40ce8ef87a88",
+   "slug": "astra-for-law-6-2",
+   "name": "Astra for Law 6.2 (Max)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "3e87c73e-a257-495e-9730-367a66229811",
+   "slug": "claude-fable-5-1",
+   "name": "Claude Fable 5.1 (Max, Default Fallback)",
+   "release_date": "2026-09-01",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 85,
+    "mean_time_to_first_token_seconds": 131.37,
+    "mean_time_to_first_answer_token_seconds": 131.37
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 0.25,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "9d7d72cd-d95d-45a0-b109-4ad292c9aabd",
+   "slug": "claude-fable-5-1-high",
+   "name": "Claude Fable 5.1 (High, Default Fallback)",
+   "release_date": "2026-09-01",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 85,
+    "mean_time_to_first_token_seconds": 7.69,
+    "mean_time_to_first_answer_token_seconds": 7.69
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 0.25,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
+   "slug": "claude-fable-5-1-low",
+   "name": "Claude Fable 5.1 (Low, Default Fallback)",
+   "release_date": "2026-09-01",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 81,
+    "mean_time_to_first_token_seconds": 3.76,
+    "mean_time_to_first_answer_token_seconds": 3.76
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 0.25,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "3b7de71c-e034-4591-8ca6-6b6be2fa471f",
+   "slug": "claude-fable-5-1-medium",
+   "name": "Claude Fable 5.1 (Medium, Default Fallback)",
+   "release_date": "2026-09-01",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 85,
+    "mean_time_to_first_token_seconds": 5.37,
+    "mean_time_to_first_answer_token_seconds": 5.37
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 0.25,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "9b166bf3-42db-4f63-8338-1c4a1244ffe8",
+   "slug": "claude-fable-5-1-xhigh",
+   "name": "Claude Fable 5.1 (Xhigh, Default Fallback)",
+   "release_date": "2026-09-01",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 85,
+    "mean_time_to_first_token_seconds": 31.91,
+    "mean_time_to_first_answer_token_seconds": 31.91
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 0.25,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
+   "slug": "claude-fable-5-2",
+   "name": "Claude Fable 5.2 (Max, Default Fallback)",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 62,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 65,
+    "artificial_analysis_strategy_and_ops_index": 71,
+    "artificial_analysis_legal_index": 65,
+    "artificial_analysis_healthcare_and_medical_index": 66,
+    "artificial_analysis_engineering_index": 68,
+    "artificial_analysis_economics_index": 69
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 23285.61,
+    "cost_per_task": {
+     "total_cost": 32.63
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 108,
+    "mean_time_to_first_token_seconds": 250.15,
+    "mean_time_to_first_answer_token_seconds": 250.15
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
+   "slug": "claude-fable-5-2-high",
+   "name": "Claude Fable 5.2 (High, Default Fallback)",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 58,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 63,
+    "artificial_analysis_strategy_and_ops_index": 64,
+    "artificial_analysis_legal_index": 62,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 65,
+    "artificial_analysis_economics_index": 66
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 7218.6,
+    "cost_per_task": {
+     "total_cost": 11
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 109,
+    "mean_time_to_first_token_seconds": 22.44,
+    "mean_time_to_first_answer_token_seconds": 22.44
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
+   "slug": "claude-fable-5-2-low",
+   "name": "Claude Fable 5.2 (Low, Default Fallback)",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 51,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 59,
+    "artificial_analysis_strategy_and_ops_index": 61,
+    "artificial_analysis_legal_index": 58,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 58,
+    "artificial_analysis_economics_index": 60
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 2468.28,
+    "cost_per_task": {
+     "total_cost": 3.74
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 109,
+    "mean_time_to_first_token_seconds": 8.37,
+    "mean_time_to_first_answer_token_seconds": 8.37
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
+   "slug": "claude-fable-5-2-medium",
+   "name": "Claude Fable 5.2 (Medium, Default Fallback)",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 61,
+    "artificial_analysis_legal_index": 59,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 61,
+    "artificial_analysis_economics_index": 63
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 3033.91,
+    "cost_per_task": {
+     "total_cost": 4.61
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 108,
+    "mean_time_to_first_token_seconds": 10.1,
+    "mean_time_to_first_answer_token_seconds": 10.1
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "76942526-cc96-46b0-bc27-29561c53ed70",
+   "slug": "claude-fable-5-2-xhigh",
+   "name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 59,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 64,
+    "artificial_analysis_strategy_and_ops_index": 65,
+    "artificial_analysis_legal_index": 64,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 66,
+    "artificial_analysis_economics_index": 67
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 12391.18,
+    "cost_per_task": {
+     "total_cost": 18.26
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 109,
+    "mean_time_to_first_token_seconds": 73.39,
+    "mean_time_to_first_answer_token_seconds": 73.39
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "7d064a11-6e78-4030-b535-cdf940615041",
+   "slug": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5 (Max)",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 45,
+    "artificial_analysis_strategy_and_ops_index": 43,
+    "artificial_analysis_legal_index": 40,
+    "artificial_analysis_healthcare_and_medical_index": 38,
+    "artificial_analysis_engineering_index": 39,
+    "artificial_analysis_economics_index": 45
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1440.89,
+    "cost_per_task": {
+     "total_cost": 2.28
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 257,
+    "mean_time_to_first_token_seconds": 175.48,
+    "mean_time_to_first_answer_token_seconds": 175.48
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "20829974-af06-497e-9f42-77fb958d43b9",
+   "slug": "claude-haiku-5-5-high",
+   "name": "Claude Haiku 5.5 (High)",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 26,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 39,
+    "artificial_analysis_strategy_and_ops_index": 37,
+    "artificial_analysis_legal_index": 36,
+    "artificial_analysis_healthcare_and_medical_index": 32,
+    "artificial_analysis_engineering_index": 32,
+    "artificial_analysis_economics_index": 40
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 500.97,
+    "cost_per_task": {
+     "total_cost": 0.84
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 231,
+    "mean_time_to_first_token_seconds": 19.02,
+    "mean_time_to_first_answer_token_seconds": 19.02
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
+   "slug": "claude-haiku-5-5-low",
+   "name": "Claude Haiku 5.5 (Low)",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 17,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 30,
+    "artificial_analysis_strategy_and_ops_index": 28,
+    "artificial_analysis_legal_index": 27,
+    "artificial_analysis_healthcare_and_medical_index": 24,
+    "artificial_analysis_engineering_index": 25,
+    "artificial_analysis_economics_index": 30
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 111.49,
+    "cost_per_task": {
+     "total_cost": 0.18
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 224,
+    "mean_time_to_first_token_seconds": 5.69,
+    "mean_time_to_first_answer_token_seconds": 5.69
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "af26fff4-8120-41be-a5f0-86aaea023f20",
+   "slug": "claude-haiku-5-5-medium",
+   "name": "Claude Haiku 5.5 (Medium)",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 22,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 35,
+    "artificial_analysis_strategy_and_ops_index": 34,
+    "artificial_analysis_legal_index": 33,
+    "artificial_analysis_healthcare_and_medical_index": 29,
+    "artificial_analysis_engineering_index": 29,
+    "artificial_analysis_economics_index": 35
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 273.45,
+    "cost_per_task": {
+     "total_cost": 0.46
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 229,
+    "mean_time_to_first_token_seconds": 8.47,
+    "mean_time_to_first_answer_token_seconds": 8.47
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
+   "slug": "claude-haiku-5-5-xhigh",
+   "name": "Claude Haiku 5.5 (Xhigh)",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 31,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 43,
+    "artificial_analysis_strategy_and_ops_index": 42,
+    "artificial_analysis_legal_index": 39,
+    "artificial_analysis_healthcare_and_medical_index": 35,
+    "artificial_analysis_engineering_index": 36,
+    "artificial_analysis_economics_index": 43
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 814.24,
+    "cost_per_task": {
+     "total_cost": 1.33
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 239,
+    "mean_time_to_first_token_seconds": 45.92,
+    "mean_time_to_first_answer_token_seconds": 45.92
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+   "slug": "claude-opus-5-5",
+   "name": "Claude Opus 5.5 (Max, Default Fallback)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 55,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 61,
+    "artificial_analysis_legal_index": 59,
+    "artificial_analysis_healthcare_and_medical_index": 56,
+    "artificial_analysis_engineering_index": 61,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 9364.86,
+    "cost_per_task": {
+     "total_cost": 12.22
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 116,
+    "mean_time_to_first_token_seconds": 356.47,
+    "mean_time_to_first_answer_token_seconds": 356.47
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 5
+   }
+  },
+  {
+   "id": "f314eade-2232-44bf-a3ab-9b326bc67de6",
+   "slug": "claude-opus-5-5-high",
+   "name": "Claude Opus 5.5 (High, Default Fallback)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 48,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 53,
+    "artificial_analysis_strategy_and_ops_index": 55,
+    "artificial_analysis_legal_index": 52,
+    "artificial_analysis_healthcare_and_medical_index": 49,
+    "artificial_analysis_engineering_index": 54,
+    "artificial_analysis_economics_index": 57
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 2703.71,
+    "cost_per_task": {
+     "total_cost": 4.17
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 108,
+    "mean_time_to_first_token_seconds": 24.44,
+    "mean_time_to_first_answer_token_seconds": 24.44
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 5
+   }
+  },
+  {
+   "id": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
+   "slug": "claude-opus-5-5-low",
+   "name": "Claude Opus 5.5 (Low, Default Fallback)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 32,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 43,
+    "artificial_analysis_strategy_and_ops_index": 45,
+    "artificial_analysis_legal_index": 43,
+    "artificial_analysis_healthcare_and_medical_index": 43,
+    "artificial_analysis_engineering_index": 40,
+    "artificial_analysis_economics_index": 46
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 785.8,
+    "cost_per_task": {
+     "total_cost": 1.16
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 108,
+    "mean_time_to_first_token_seconds": 5.14,
+    "mean_time_to_first_answer_token_seconds": 5.14
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 5
+   }
+  },
+  {
+   "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
+   "slug": "claude-opus-5-5-medium",
+   "name": "Claude Opus 5.5 (Medium, Default Fallback)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 45,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 52,
+    "artificial_analysis_strategy_and_ops_index": 53,
+    "artificial_analysis_legal_index": 50,
+    "artificial_analysis_healthcare_and_medical_index": 49,
+    "artificial_analysis_engineering_index": 50,
+    "artificial_analysis_economics_index": 55
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1909.44,
+    "cost_per_task": {
+     "total_cost": 2.91
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 108,
+    "mean_time_to_first_token_seconds": 12.14,
+    "mean_time_to_first_answer_token_seconds": 12.14
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 5
+   }
+  },
+  {
+   "id": "df5bf99d-d228-4715-b41b-19ca86118777",
+   "slug": "claude-opus-5-5-xhigh",
+   "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 57,
+    "artificial_analysis_strategy_and_ops_index": 57,
+    "artificial_analysis_legal_index": 56,
+    "artificial_analysis_healthcare_and_medical_index": 54,
+    "artificial_analysis_engineering_index": 58,
+    "artificial_analysis_economics_index": 60
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 5019.27,
+    "cost_per_task": {
+     "total_cost": 7.4
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 110,
+    "mean_time_to_first_token_seconds": 76.04,
+    "mean_time_to_first_answer_token_seconds": 76.04
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 5
+   }
+  },
+  {
+   "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
+   "slug": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5 (Max, Default Fallback)",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 52,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 56,
+    "artificial_analysis_strategy_and_ops_index": 59,
+    "artificial_analysis_legal_index": 53,
+    "artificial_analysis_healthcare_and_medical_index": 52,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": 57
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 8676.14,
+    "cost_per_task": {
+     "total_cost": 12.25
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 149,
+    "mean_time_to_first_token_seconds": 260.66,
+    "mean_time_to_first_answer_token_seconds": 260.66
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
+   "slug": "claude-sonnet-5-5-high",
+   "name": "Claude Sonnet 5.5 (High, Default Fallback)",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 38,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 45,
+    "artificial_analysis_strategy_and_ops_index": 48,
+    "artificial_analysis_legal_index": 44,
+    "artificial_analysis_healthcare_and_medical_index": 40,
+    "artificial_analysis_engineering_index": 42,
+    "artificial_analysis_economics_index": 46
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1272.62,
+    "cost_per_task": {
+     "total_cost": 1.98
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 143,
+    "mean_time_to_first_token_seconds": 9.24,
+    "mean_time_to_first_answer_token_seconds": 9.24
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
+   "slug": "claude-sonnet-5-5-low",
+   "name": "Claude Sonnet 5.5 (Low, Default Fallback)",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 23,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 36,
+    "artificial_analysis_strategy_and_ops_index": 39,
+    "artificial_analysis_legal_index": 37,
+    "artificial_analysis_healthcare_and_medical_index": 34,
+    "artificial_analysis_engineering_index": 31,
+    "artificial_analysis_economics_index": 36
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 413.97,
+    "cost_per_task": {
+     "total_cost": 0.63
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 132,
+    "mean_time_to_first_token_seconds": 4.5,
+    "mean_time_to_first_answer_token_seconds": 4.5
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+   "slug": "claude-sonnet-5-5-medium",
+   "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 28,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 41,
+    "artificial_analysis_strategy_and_ops_index": 43,
+    "artificial_analysis_legal_index": 39,
+    "artificial_analysis_healthcare_and_medical_index": 37,
+    "artificial_analysis_engineering_index": 34,
+    "artificial_analysis_economics_index": 40
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 607.46,
+    "cost_per_task": {
+     "total_cost": 0.94
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 138,
+    "mean_time_to_first_token_seconds": 5.45,
+    "mean_time_to_first_answer_token_seconds": 5.45
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
+   "slug": "claude-sonnet-5-5-xhigh",
+   "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "f0aa413f-e8ae-4fcd-9c48-0e049f4f3128",
+    "name": "Anthropic",
+    "color": "#cc785c"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 46,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 48,
+    "artificial_analysis_strategy_and_ops_index": 52,
+    "artificial_analysis_legal_index": 48,
+    "artificial_analysis_healthcare_and_medical_index": 45,
+    "artificial_analysis_engineering_index": 50,
+    "artificial_analysis_economics_index": 51
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 3141.51,
+    "cost_per_task": {
+     "total_cost": 4.96
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 139,
+    "mean_time_to_first_token_seconds": 28.4,
+    "mean_time_to_first_answer_token_seconds": 28.4
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
+   "slug": "gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash (High)",
+   "release_date": "2026-09-02",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 126,
+    "mean_time_to_first_token_seconds": 17.7,
+    "mean_time_to_first_answer_token_seconds": 17.7
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.75,
+    "price_1m_output_tokens": 3.75,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": 0.75
+   }
+  },
+  {
+   "id": "f6db039b-0f3b-485c-9d7f-982988e44f26",
+   "slug": "gemini-3-8-flash-low",
+   "name": "Gemini 3.8 Flash (Low)",
+   "release_date": "2026-09-02",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 112,
+    "mean_time_to_first_token_seconds": 3.22,
+    "mean_time_to_first_answer_token_seconds": 3.22
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.75,
+    "price_1m_output_tokens": 3.75,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": 0.75
+   }
+  },
+  {
+   "id": "744fa3c1-42a7-4995-b138-fb6be11f463c",
+   "slug": "gemini-3-8-flash-medium",
+   "name": "Gemini 3.8 Flash (Medium)",
+   "release_date": "2026-09-02",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 116,
+    "mean_time_to_first_token_seconds": 8.3,
+    "mean_time_to_first_answer_token_seconds": 8.3
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.75,
+    "price_1m_output_tokens": 3.75,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": 0.75
+   }
+  },
+  {
+   "id": "d366dfa1-d940-4788-aa73-d298c45699b3",
+   "slug": "gemini-4-argon",
+   "name": "Gemini 4 Argon (High)",
+   "release_date": "2026-09-30",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": 50,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 87,
+    "mean_time_to_first_token_seconds": 59.26,
+    "mean_time_to_first_answer_token_seconds": 59.26
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
+   "slug": "gemini-4-argon-medium",
+   "name": "Gemini 4 Argon (Medium)",
+   "release_date": "2026-09-30",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 88,
+    "mean_time_to_first_token_seconds": 22.09,
+    "mean_time_to_first_answer_token_seconds": 22.09
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
+   "slug": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon (High)",
+   "release_date": "2026-10-28",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 55,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 62,
+    "artificial_analysis_strategy_and_ops_index": 62,
+    "artificial_analysis_legal_index": 63,
+    "artificial_analysis_healthcare_and_medical_index": 55,
+    "artificial_analysis_engineering_index": 60,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 7869.05,
+    "cost_per_task": {
+     "total_cost": 8.8
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 85,
+    "mean_time_to_first_token_seconds": 63.01,
+    "mean_time_to_first_answer_token_seconds": 63.01
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 4
+   }
+  },
+  {
+   "id": "b3866703-a9f7-4ea2-8f3f-b361c90aaf0e",
+   "slug": "gemini-4-carbon-low",
+   "name": "Gemini 4 Carbon (Low)",
+   "release_date": "2026-10-28",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 58,
+    "artificial_analysis_strategy_and_ops_index": 58,
+    "artificial_analysis_legal_index": 56,
+    "artificial_analysis_healthcare_and_medical_index": 52,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": 57
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 5763.62,
+    "cost_per_task": {
+     "total_cost": 8.01
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 74,
+    "mean_time_to_first_token_seconds": 6.65,
+    "mean_time_to_first_answer_token_seconds": 6.65
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 4
+   }
+  },
+  {
+   "id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
+   "slug": "gemini-4-carbon-medium",
+   "name": "Gemini 4 Carbon (Medium)",
+   "release_date": "2026-10-28",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 53,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 59,
+    "artificial_analysis_strategy_and_ops_index": 58,
+    "artificial_analysis_legal_index": 60,
+    "artificial_analysis_healthcare_and_medical_index": 53,
+    "artificial_analysis_engineering_index": 59,
+    "artificial_analysis_economics_index": 59
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 5582.57,
+    "cost_per_task": {
+     "total_cost": 7.53
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 86,
+    "mean_time_to_first_token_seconds": 26.17,
+    "mean_time_to_first_answer_token_seconds": 26.17
+   },
+   "pricing": {
+    "price_1m_input_tokens": 4,
+    "price_1m_output_tokens": 20,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 4
+   }
+  },
+  {
+   "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+   "slug": "gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen (Xhigh)",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 59,
+    "artificial_analysis_strategy_and_ops_index": 62,
+    "artificial_analysis_legal_index": 58,
+    "artificial_analysis_healthcare_and_medical_index": 54,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": 57
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 3988.17,
+    "cost_per_task": {
+     "total_cost": 3.61
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 196,
+    "mean_time_to_first_token_seconds": 37.08,
+    "mean_time_to_first_answer_token_seconds": 37.08
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
+   "slug": "gemini-4-hydrogen-high",
+   "name": "Gemini 4 Hydrogen (High)",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 47,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 57,
+    "artificial_analysis_strategy_and_ops_index": 58,
+    "artificial_analysis_legal_index": 56,
+    "artificial_analysis_healthcare_and_medical_index": 52,
+    "artificial_analysis_engineering_index": 52,
+    "artificial_analysis_economics_index": 55
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1749.38,
+    "cost_per_task": {
+     "total_cost": 2.17
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 177,
+    "mean_time_to_first_token_seconds": 17.08,
+    "mean_time_to_first_answer_token_seconds": 17.08
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
+   "slug": "gemini-4-hydrogen-low",
+   "name": "Gemini 4 Hydrogen (Low)",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 22,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 40,
+    "artificial_analysis_strategy_and_ops_index": 39,
+    "artificial_analysis_legal_index": 41,
+    "artificial_analysis_healthcare_and_medical_index": 35,
+    "artificial_analysis_engineering_index": 32,
+    "artificial_analysis_economics_index": 39
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 306.53,
+    "cost_per_task": {
+     "total_cost": 0.41
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 175,
+    "mean_time_to_first_token_seconds": 6.23,
+    "mean_time_to_first_answer_token_seconds": 6.23
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
+   "slug": "gemini-4-hydrogen-medium",
+   "name": "Gemini 4 Hydrogen (Medium)",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 36,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 52,
+    "artificial_analysis_strategy_and_ops_index": 51,
+    "artificial_analysis_legal_index": 51,
+    "artificial_analysis_healthcare_and_medical_index": 45,
+    "artificial_analysis_engineering_index": 44,
+    "artificial_analysis_economics_index": 50
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 732.63,
+    "cost_per_task": {
+     "total_cost": 0.9
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 178,
+    "mean_time_to_first_token_seconds": 11.29,
+    "mean_time_to_first_answer_token_seconds": 11.29
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
+   "slug": "gemini-4-neon",
+   "name": "Gemini 4 Neon (Xhigh)",
+   "release_date": "2026-11-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 59,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 66,
+    "artificial_analysis_strategy_and_ops_index": 68,
+    "artificial_analysis_legal_index": 66,
+    "artificial_analysis_healthcare_and_medical_index": 62,
+    "artificial_analysis_engineering_index": 63,
+    "artificial_analysis_economics_index": 64
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 7688.96,
+    "cost_per_task": {
+     "total_cost": 7.52
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 125,
+    "mean_time_to_first_token_seconds": 52.43,
+    "mean_time_to_first_answer_token_seconds": 52.43
+   },
+   "pricing": {
+    "price_1m_input_tokens": 3,
+    "price_1m_output_tokens": 15,
+    "price_1m_cache_hit_tokens": 0.15,
+    "price_1m_cache_write_tokens": 3
+   }
+  },
+  {
+   "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
+   "slug": "gemini-4-neon-high",
+   "name": "Gemini 4 Neon (High)",
+   "release_date": "2026-11-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 57,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 64,
+    "artificial_analysis_strategy_and_ops_index": 66,
+    "artificial_analysis_legal_index": 64,
+    "artificial_analysis_healthcare_and_medical_index": 59,
+    "artificial_analysis_engineering_index": 61,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 3604.17,
+    "cost_per_task": {
+     "total_cost": 4.39
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 121,
+    "mean_time_to_first_token_seconds": 27.09,
+    "mean_time_to_first_answer_token_seconds": 27.09
+   },
+   "pricing": {
+    "price_1m_input_tokens": 3,
+    "price_1m_output_tokens": 15,
+    "price_1m_cache_hit_tokens": 0.15,
+    "price_1m_cache_write_tokens": 3
+   }
+  },
+  {
+   "id": "09fea5f5-7217-452d-b693-fcca01e07bdf",
+   "slug": "gemini-4-neon-low",
+   "name": "Gemini 4 Neon (Low)",
+   "release_date": "2026-11-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 39,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 54,
+    "artificial_analysis_strategy_and_ops_index": 54,
+    "artificial_analysis_legal_index": 55,
+    "artificial_analysis_healthcare_and_medical_index": 49,
+    "artificial_analysis_engineering_index": 46,
+    "artificial_analysis_economics_index": 53
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 767.49,
+    "cost_per_task": {
+     "total_cost": 1.02
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 122,
+    "mean_time_to_first_token_seconds": 14.34,
+    "mean_time_to_first_answer_token_seconds": 14.34
+   },
+   "pricing": {
+    "price_1m_input_tokens": 3,
+    "price_1m_output_tokens": 15,
+    "price_1m_cache_hit_tokens": 0.15,
+    "price_1m_cache_write_tokens": 3
+   }
+  },
+  {
+   "id": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
+   "slug": "gemini-4-neon-medium",
+   "name": "Gemini 4 Neon (Medium)",
+   "release_date": "2026-11-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 51,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 61,
+    "artificial_analysis_legal_index": 61,
+    "artificial_analysis_healthcare_and_medical_index": 55,
+    "artificial_analysis_engineering_index": 56,
+    "artificial_analysis_economics_index": 59
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1710.99,
+    "cost_per_task": {
+     "total_cost": 2.18
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 122,
+    "mean_time_to_first_token_seconds": 18.75,
+    "mean_time_to_first_answer_token_seconds": 18.75
+   },
+   "pricing": {
+    "price_1m_input_tokens": 3,
+    "price_1m_output_tokens": 15,
+    "price_1m_cache_hit_tokens": 0.15,
+    "price_1m_cache_write_tokens": 3
+   }
+  },
+  {
+   "id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
+   "slug": "gemini-helium",
+   "name": "Gemini Helium (Xhigh)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 55,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 64,
+    "artificial_analysis_strategy_and_ops_index": 66,
+    "artificial_analysis_legal_index": 63,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 59,
+    "artificial_analysis_economics_index": 62
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 4271.67,
+    "cost_per_task": {
+     "total_cost": 3.8
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 248,
+    "mean_time_to_first_token_seconds": 25.45,
+    "mean_time_to_first_answer_token_seconds": 25.45
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+   "slug": "gemini-helium-high",
+   "name": "Gemini Helium (High)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 60,
+    "artificial_analysis_strategy_and_ops_index": 62,
+    "artificial_analysis_legal_index": 60,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": 58
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1699.11,
+    "cost_per_task": {
+     "total_cost": 2.28
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 247,
+    "mean_time_to_first_token_seconds": 12.75,
+    "mean_time_to_first_answer_token_seconds": 12.75
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+   "slug": "gemini-helium-low",
+   "name": "Gemini Helium (Low)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 25,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 47,
+    "artificial_analysis_strategy_and_ops_index": 47,
+    "artificial_analysis_legal_index": 45,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 34,
+    "artificial_analysis_economics_index": 44
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 168.61,
+    "cost_per_task": {
+     "total_cost": 0.21
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 215,
+    "mean_time_to_first_token_seconds": 2.93,
+    "mean_time_to_first_answer_token_seconds": 2.93
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+   "slug": "gemini-helium-medium",
+   "name": "Gemini Helium (Medium)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 40,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 55,
+    "artificial_analysis_strategy_and_ops_index": 56,
+    "artificial_analysis_legal_index": 55,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 47,
+    "artificial_analysis_economics_index": 53
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 660.52,
+    "cost_per_task": {
+     "total_cost": 0.91
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 248,
+    "mean_time_to_first_token_seconds": 6,
+    "mean_time_to_first_answer_token_seconds": 6
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "a862575e-913e-4fa0-b3db-910544ed70bc",
+   "slug": "gemini-helium-minimal",
+   "name": "Gemini Helium (Minimal)",
+   "release_date": "2026-12-18",
+   "model_creator": {
+    "id": "faddc6d9-2c14-445f-9b28-56726f59c793",
+    "name": "Google",
+    "color": "#34A853"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 21,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 41,
+    "artificial_analysis_strategy_and_ops_index": 42,
+    "artificial_analysis_legal_index": 38,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 29,
+    "artificial_analysis_economics_index": 38
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 122.11,
+    "cost_per_task": {
+     "total_cost": 0.15
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 231,
+    "mean_time_to_first_token_seconds": 2.44,
+    "mean_time_to_first_answer_token_seconds": 2.44
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1.5,
+    "price_1m_output_tokens": 7.5,
+    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_cache_write_tokens": null
+   }
+  },
+  {
+   "id": "b25ac058-1e33-4c31-bbc9-a20c3ad0717a",
+   "slug": "gpt-6-1-sol",
+   "name": "GPT-6.1 Sol (Max)",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 54,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 43,
+    "mean_time_to_first_token_seconds": 167.14,
+    "mean_time_to_first_answer_token_seconds": 167.14
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "3b84fee3-b70a-41bc-819e-5fbdef9a0042",
+   "slug": "gpt-6-1-sol-high",
+   "name": "GPT-6.1 Sol (High)",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 44,
+    "mean_time_to_first_token_seconds": 23.8,
+    "mean_time_to_first_answer_token_seconds": 23.8
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "e76e0fe5-93ca-4272-9359-2eb1740467d1",
+   "slug": "gpt-6-1-sol-low",
+   "name": "GPT-6.1 Sol (Low)",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 41,
+    "mean_time_to_first_token_seconds": 2.84,
+    "mean_time_to_first_answer_token_seconds": 2.84
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "a2e51d62-ea4e-4f15-8be0-be9dc1fb489d",
+   "slug": "gpt-6-1-sol-medium",
+   "name": "GPT-6.1 Sol (Medium)",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 46,
+    "mean_time_to_first_token_seconds": 5.68,
+    "mean_time_to_first_answer_token_seconds": 5.68
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "092a3b0e-c5c8-45dc-bf1b-53673c8ff352",
+   "slug": "gpt-6-1-sol-xhigh",
+   "name": "GPT-6.1 Sol (Xhigh)",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 43,
+    "mean_time_to_first_token_seconds": 71.3,
+    "mean_time_to_first_answer_token_seconds": 71.3
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
+   "slug": "gpt-6-1-terra",
+   "name": "GPT-6.1 Terra (Max)",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 47,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 52,
+    "artificial_analysis_strategy_and_ops_index": 50,
+    "artificial_analysis_legal_index": 48,
+    "artificial_analysis_healthcare_and_medical_index": 45,
+    "artificial_analysis_engineering_index": 49,
+    "artificial_analysis_economics_index": 51
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 932.54,
+    "cost_per_task": {
+     "total_cost": 1.08
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 51,
+    "mean_time_to_first_token_seconds": 258.46,
+    "mean_time_to_first_answer_token_seconds": 258.46
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1,
+    "price_1m_output_tokens": 5,
+    "price_1m_cache_hit_tokens": 0.05,
+    "price_1m_cache_write_tokens": 1.25
+   }
+  },
+  {
+   "id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
+   "slug": "gpt-6-1-terra-high",
+   "name": "GPT-6.1 Terra (High)",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 38,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 47,
+    "artificial_analysis_strategy_and_ops_index": 47,
+    "artificial_analysis_legal_index": 44,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 41,
+    "artificial_analysis_economics_index": 45
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 228.9,
+    "cost_per_task": {
+     "total_cost": 0.31
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 52,
+    "mean_time_to_first_token_seconds": 14.42,
+    "mean_time_to_first_answer_token_seconds": 14.42
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1,
+    "price_1m_output_tokens": 5,
+    "price_1m_cache_hit_tokens": 0.05,
+    "price_1m_cache_write_tokens": 1.25
+   }
+  },
+  {
+   "id": "c955b262-a17f-4f1a-b097-6860b866295b",
+   "slug": "gpt-6-1-terra-low",
+   "name": "GPT-6.1 Terra (Low)",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 25,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 39,
+    "artificial_analysis_strategy_and_ops_index": 41,
+    "artificial_analysis_legal_index": 38,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 30,
+    "artificial_analysis_economics_index": 38
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 62.58,
+    "cost_per_task": {
+     "total_cost": 0.0783
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 50,
+    "mean_time_to_first_token_seconds": 3.08,
+    "mean_time_to_first_answer_token_seconds": 3.08
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1,
+    "price_1m_output_tokens": 5,
+    "price_1m_cache_hit_tokens": 0.05,
+    "price_1m_cache_write_tokens": 1.25
+   }
+  },
+  {
+   "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
+   "slug": "gpt-6-1-terra-medium",
+   "name": "GPT-6.1 Terra (Medium)",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 44,
+    "artificial_analysis_strategy_and_ops_index": 45,
+    "artificial_analysis_legal_index": 42,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 38,
+    "artificial_analysis_economics_index": 43
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 148.52,
+    "cost_per_task": {
+     "total_cost": 0.2
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 49,
+    "mean_time_to_first_token_seconds": 6.65,
+    "mean_time_to_first_answer_token_seconds": 6.65
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1,
+    "price_1m_output_tokens": 5,
+    "price_1m_cache_hit_tokens": 0.05,
+    "price_1m_cache_write_tokens": 1.25
+   }
+  },
+  {
+   "id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
+   "slug": "gpt-6-1-terra-non-reasoning",
+   "name": "GPT-6.1 Terra (Non-reasoning)",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 28,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 35,
+    "artificial_analysis_strategy_and_ops_index": 40,
+    "artificial_analysis_legal_index": 29,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 30,
+    "artificial_analysis_economics_index": 34
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 179.68,
+    "cost_per_task": {
+     "total_cost": 0.27
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 52,
+    "mean_time_to_first_token_seconds": 2.26,
+    "mean_time_to_first_answer_token_seconds": 2.26
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1,
+    "price_1m_output_tokens": 5,
+    "price_1m_cache_hit_tokens": 0.05,
+    "price_1m_cache_write_tokens": 1.25
+   }
+  },
+  {
+   "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
+   "slug": "gpt-6-1-terra-xhigh",
+   "name": "GPT-6.1 Terra (Xhigh)",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 41,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 49,
+    "artificial_analysis_strategy_and_ops_index": 49,
+    "artificial_analysis_legal_index": 46,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 44,
+    "artificial_analysis_economics_index": 48
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 356.48,
+    "cost_per_task": {
+     "total_cost": 0.46
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 50,
+    "mean_time_to_first_token_seconds": 44.5,
+    "mean_time_to_first_answer_token_seconds": 44.5
+   },
+   "pricing": {
+    "price_1m_input_tokens": 1,
+    "price_1m_output_tokens": 5,
+    "price_1m_cache_hit_tokens": 0.05,
+    "price_1m_cache_write_tokens": 1.25
+   }
+  },
+  {
+   "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+   "slug": "gpt-6-2-astra",
+   "name": "GPT-6.2 Astra (Max)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": 56,
+    "artificial_analysis_engineering_index": 62,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 57,
+    "mean_time_to_first_token_seconds": 114.54,
+    "mean_time_to_first_answer_token_seconds": 114.54
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
+   "slug": "gpt-6-2-astra-high",
+   "name": "GPT-6.2 Astra (High)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": 54,
+    "artificial_analysis_engineering_index": 58,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 56,
+    "mean_time_to_first_token_seconds": 8.39,
+    "mean_time_to_first_answer_token_seconds": 8.39
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
+   "slug": "gpt-6-2-astra-low",
+   "name": "GPT-6.2 Astra (Low)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": 40,
+    "artificial_analysis_engineering_index": 45,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 47,
+    "mean_time_to_first_token_seconds": 3.85,
+    "mean_time_to_first_answer_token_seconds": 3.85
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
+   "slug": "gpt-6-2-astra-medium",
+   "name": "GPT-6.2 Astra (Medium)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": 49,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 56,
+    "mean_time_to_first_token_seconds": 2.57,
+    "mean_time_to_first_answer_token_seconds": 2.57
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "592572d5-f789-4106-abbc-fadf2206d10b",
+   "slug": "gpt-6-2-astra-xhigh",
+   "name": "GPT-6.2 Astra (Xhigh)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": 55,
+    "artificial_analysis_engineering_index": 60,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 50,
+    "mean_time_to_first_token_seconds": 24.8,
+    "mean_time_to_first_answer_token_seconds": 24.8
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+   "slug": "gpt-6-2-sol",
+   "name": "GPT-6.2 Sol (Max)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 58,
+    "artificial_analysis_strategy_and_ops_index": 59,
+    "artificial_analysis_legal_index": 56,
+    "artificial_analysis_healthcare_and_medical_index": 53,
+    "artificial_analysis_engineering_index": 57,
+    "artificial_analysis_economics_index": 60
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1014.39,
+    "cost_per_task": {
+     "total_cost": 1.14
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 64,
+    "mean_time_to_first_token_seconds": 104.87,
+    "mean_time_to_first_answer_token_seconds": 104.87
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
+   "slug": "gpt-6-2-sol-high",
+   "name": "GPT-6.2 Sol (High)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 51,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 56,
+    "artificial_analysis_strategy_and_ops_index": 57,
+    "artificial_analysis_legal_index": 53,
+    "artificial_analysis_healthcare_and_medical_index": 51,
+    "artificial_analysis_engineering_index": 54,
+    "artificial_analysis_economics_index": 57
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 466.81,
+    "cost_per_task": {
+     "total_cost": 0.65
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 63,
+    "mean_time_to_first_token_seconds": 13.29,
+    "mean_time_to_first_answer_token_seconds": 13.29
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
+   "slug": "gpt-6-2-sol-low",
+   "name": "GPT-6.2 Sol (Low)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 36,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 42,
+    "artificial_analysis_strategy_and_ops_index": 46,
+    "artificial_analysis_legal_index": 41,
+    "artificial_analysis_healthcare_and_medical_index": 40,
+    "artificial_analysis_engineering_index": 40,
+    "artificial_analysis_economics_index": 43
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 150.11,
+    "cost_per_task": {
+     "total_cost": 0.22
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 58,
+    "mean_time_to_first_token_seconds": 1.72,
+    "mean_time_to_first_answer_token_seconds": 1.72
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
+   "slug": "gpt-6-2-sol-medium",
+   "name": "GPT-6.2 Sol (Medium)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 48,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 52,
+    "artificial_analysis_strategy_and_ops_index": 55,
+    "artificial_analysis_legal_index": 50,
+    "artificial_analysis_healthcare_and_medical_index": 47,
+    "artificial_analysis_engineering_index": 51,
+    "artificial_analysis_economics_index": 53
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 324.08,
+    "cost_per_task": {
+     "total_cost": 0.47
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 62,
+    "mean_time_to_first_token_seconds": 3.05,
+    "mean_time_to_first_answer_token_seconds": 3.05
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
+   "slug": "gpt-6-2-sol-xhigh",
+   "name": "GPT-6.2 Sol (Xhigh)",
+   "release_date": "2026-11-17",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 52,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 56,
+    "artificial_analysis_strategy_and_ops_index": 58,
+    "artificial_analysis_legal_index": 54,
+    "artificial_analysis_healthcare_and_medical_index": 52,
+    "artificial_analysis_engineering_index": 55,
+    "artificial_analysis_economics_index": 58
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 598.09,
+    "cost_per_task": {
+     "total_cost": 0.73
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 63,
+    "mean_time_to_first_token_seconds": 41.68,
+    "mean_time_to_first_answer_token_seconds": 41.68
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.1,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+   "slug": "gpt-6-3-astra",
+   "name": "GPT-6.3 Astra (Max)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 61,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 63,
+    "artificial_analysis_strategy_and_ops_index": 65,
+    "artificial_analysis_legal_index": 60,
+    "artificial_analysis_healthcare_and_medical_index": 58,
+    "artificial_analysis_engineering_index": 65,
+    "artificial_analysis_economics_index": 65
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 6134.97,
+    "cost_per_task": {
+     "total_cost": 8.06
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 54,
+    "mean_time_to_first_token_seconds": 149.48,
+    "mean_time_to_first_answer_token_seconds": 149.48
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+   "slug": "gpt-6-3-astra-high",
+   "name": "GPT-6.3 Astra (High)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 58,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 61,
+    "artificial_analysis_strategy_and_ops_index": 63,
+    "artificial_analysis_legal_index": 58,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 61,
+    "artificial_analysis_economics_index": 61
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 1688.99,
+    "cost_per_task": {
+     "total_cost": 2.39
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 55,
+    "mean_time_to_first_token_seconds": 12.94,
+    "mean_time_to_first_answer_token_seconds": 12.94
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+   "slug": "gpt-6-3-astra-low",
+   "name": "GPT-6.3 Astra (Low)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 39,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 48,
+    "artificial_analysis_strategy_and_ops_index": 48,
+    "artificial_analysis_legal_index": 47,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 44,
+    "artificial_analysis_economics_index": 48
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 320.62,
+    "cost_per_task": {
+     "total_cost": 0.41
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 51,
+    "mean_time_to_first_token_seconds": 2.23,
+    "mean_time_to_first_answer_token_seconds": 2.23
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+   "slug": "gpt-6-3-astra-medium",
+   "name": "GPT-6.3 Astra (Medium)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 56,
+    "artificial_analysis_strategy_and_ops_index": 58,
+    "artificial_analysis_legal_index": 54,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 56,
+    "artificial_analysis_economics_index": 56
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 832.75,
+    "cost_per_task": {
+     "total_cost": 1.2
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 54,
+    "mean_time_to_first_token_seconds": 3.33,
+    "mean_time_to_first_answer_token_seconds": 3.33
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+   "slug": "gpt-6-3-astra-persistent",
+   "name": "GPT-6.3 Astra (Persistent)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 63,
+    "artificial_analysis_strategy_and_ops_index": 66,
+    "artificial_analysis_legal_index": 61,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": 65
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 55,
+    "mean_time_to_first_token_seconds": 230.73,
+    "mean_time_to_first_answer_token_seconds": 230.73
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+   "slug": "gpt-6-3-astra-xhigh",
+   "name": "GPT-6.3 Astra (Xhigh)",
+   "release_date": "2026-12-11",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 59,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 62,
+    "artificial_analysis_strategy_and_ops_index": 64,
+    "artificial_analysis_legal_index": 59,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": 62,
+    "artificial_analysis_economics_index": 63
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 2491.69,
+    "cost_per_task": {
+     "total_cost": 3.37
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 54,
+    "mean_time_to_first_token_seconds": 38.7,
+    "mean_time_to_first_answer_token_seconds": 38.7
+   },
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   }
+  },
+  {
+   "id": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
+   "slug": "gpt-6-astra",
+   "name": "GPT-6 Astra (Max)",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 55,
+    "mean_time_to_first_token_seconds": 136.37,
+    "mean_time_to_first_answer_token_seconds": 136.37
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 1,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "e05a4828-0536-4876-870d-a235023f992b",
+   "slug": "gpt-6-astra-high",
+   "name": "GPT-6 Astra (High)",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 55,
+    "mean_time_to_first_token_seconds": 23.2,
+    "mean_time_to_first_answer_token_seconds": 23.2
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 1,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "a3f8100d-e38f-408b-b0fa-0085dae18dc1",
+   "slug": "gpt-6-astra-low",
+   "name": "GPT-6 Astra (Low)",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 57,
+    "mean_time_to_first_token_seconds": 2.47,
+    "mean_time_to_first_answer_token_seconds": 2.47
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 1,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "e97a4ef5-e817-480e-9595-12f81dc4974f",
+   "slug": "gpt-6-astra-medium",
+   "name": "GPT-6 Astra (Medium)",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 57,
+    "mean_time_to_first_token_seconds": 3.67,
+    "mean_time_to_first_answer_token_seconds": 3.67
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 1,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "1f541ef3-913f-4eb2-9d07-0e93c7a9a5e3",
+   "slug": "gpt-6-astra-xhigh",
+   "name": "GPT-6 Astra (Xhigh)",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 58,
+    "mean_time_to_first_token_seconds": 54.12,
+    "mean_time_to_first_answer_token_seconds": 54.12
+   },
+   "pricing": {
+    "price_1m_input_tokens": 10,
+    "price_1m_output_tokens": 50,
+    "price_1m_cache_hit_tokens": 1,
+    "price_1m_cache_write_tokens": 12.5
+   }
+  },
+  {
+   "id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+   "slug": "gpt-6-luna",
+   "name": "GPT-6 Luna (Max)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 24,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 35,
+    "artificial_analysis_strategy_and_ops_index": 41,
+    "artificial_analysis_legal_index": 33,
+    "artificial_analysis_healthcare_and_medical_index": 32,
+    "artificial_analysis_engineering_index": 29,
+    "artificial_analysis_economics_index": 37
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 180.51,
+    "cost_per_task": {
+     "total_cost": 0.27
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 141,
+    "mean_time_to_first_token_seconds": 57.45,
+    "mean_time_to_first_answer_token_seconds": 57.45
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
+   "slug": "gpt-6-luna-high",
+   "name": "GPT-6 Luna (High)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 19,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 29,
+    "artificial_analysis_strategy_and_ops_index": 35,
+    "artificial_analysis_legal_index": 27,
+    "artificial_analysis_healthcare_and_medical_index": 27,
+    "artificial_analysis_engineering_index": 24,
+    "artificial_analysis_economics_index": 31
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 68.08,
+    "cost_per_task": {
+     "total_cost": 0.11
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 126,
+    "mean_time_to_first_token_seconds": 8.16,
+    "mean_time_to_first_answer_token_seconds": 8.16
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
+   "slug": "gpt-6-luna-low",
+   "name": "GPT-6 Luna (Low)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 9,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 17,
+    "artificial_analysis_strategy_and_ops_index": 18,
+    "artificial_analysis_legal_index": 17,
+    "artificial_analysis_healthcare_and_medical_index": 17,
+    "artificial_analysis_engineering_index": 18,
+    "artificial_analysis_economics_index": 19
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 4.71,
+    "cost_per_task": {
+     "total_cost": 0.0048
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 116,
+    "mean_time_to_first_token_seconds": 2.11,
+    "mean_time_to_first_answer_token_seconds": 2.11
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "36667da0-9222-4967-adbb-f7efa15ad213",
+   "slug": "gpt-6-luna-medium",
+   "name": "GPT-6 Luna (Medium)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 16,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 27,
+    "artificial_analysis_strategy_and_ops_index": 32,
+    "artificial_analysis_legal_index": 25,
+    "artificial_analysis_healthcare_and_medical_index": 26,
+    "artificial_analysis_engineering_index": 22,
+    "artificial_analysis_economics_index": 29
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 35.13,
+    "cost_per_task": {
+     "total_cost": 0.0524
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 118,
+    "mean_time_to_first_token_seconds": 4.85,
+    "mean_time_to_first_answer_token_seconds": 4.85
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
+   "slug": "gpt-6-luna-non-reasoning",
+   "name": "GPT-6 Luna (Non-reasoning)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 9,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 19,
+    "artificial_analysis_strategy_and_ops_index": 17,
+    "artificial_analysis_legal_index": 17,
+    "artificial_analysis_healthcare_and_medical_index": 16,
+    "artificial_analysis_engineering_index": 16,
+    "artificial_analysis_economics_index": 20
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 91.58,
+    "cost_per_task": {
+     "total_cost": 0.16
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 104,
+    "mean_time_to_first_token_seconds": 1.97,
+    "mean_time_to_first_answer_token_seconds": 1.97
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "19813eb2-460a-475c-af65-810bb8660fec",
+   "slug": "gpt-6-luna-xhigh",
+   "name": "GPT-6 Luna (Xhigh)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 21,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": 31,
+    "artificial_analysis_strategy_and_ops_index": 38,
+    "artificial_analysis_legal_index": 29,
+    "artificial_analysis_healthcare_and_medical_index": 27,
+    "artificial_analysis_engineering_index": 26,
+    "artificial_analysis_economics_index": 34
+   },
+   "artificial_analysis_intelligence_index_cost": {
+    "total_cost": 102.55,
+    "cost_per_task": {
+     "total_cost": 0.16
+    }
+   },
+   "performance_v3": {
+    "mean_output_tokens_per_second": 124,
+    "mean_time_to_first_token_seconds": 14.79,
+    "mean_time_to_first_answer_token_seconds": 14.79
+   },
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.5,
+    "price_1m_cache_hit_tokens": 0.01,
+    "price_1m_cache_write_tokens": 0.13
+   }
+  },
+  {
+   "id": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
+   "slug": "gpt-6-sol",
+   "name": "GPT-6 Sol (Max)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 120,
+    "mean_time_to_first_token_seconds": 31.26,
+    "mean_time_to_first_answer_token_seconds": 31.26
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "93e12518-6e04-4713-b52d-2c56dac49c63",
+   "slug": "gpt-6-sol-daybreak-blue",
+   "name": "GPT-6 Sol (Daybreak Blue, max)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "52eebe3e-6ede-4e46-92db-c5dea49fc410",
+   "slug": "gpt-6-sol-high",
+   "name": "GPT-6 Sol (High)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 108,
+    "mean_time_to_first_token_seconds": 4.45,
+    "mean_time_to_first_answer_token_seconds": 4.45
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "01459872-433a-4ab2-8e99-7083162172eb",
+   "slug": "gpt-6-sol-low",
+   "name": "GPT-6 Sol (Low)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 107,
+    "mean_time_to_first_token_seconds": 1.9,
+    "mean_time_to_first_answer_token_seconds": 1.9
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "780a4a85-17ff-4175-a8dd-ebca4823e61b",
+   "slug": "gpt-6-sol-medium",
+   "name": "GPT-6 Sol (Medium)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": null,
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "d3e20e76-9e1a-45b6-b809-ad6aa37430cf",
+   "slug": "gpt-6-sol-non-reasoning",
+   "name": "GPT-6 Sol (Non-reasoning)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 110,
+    "mean_time_to_first_token_seconds": 1.47,
+    "mean_time_to_first_answer_token_seconds": 1.47
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  },
+  {
+   "id": "da2642fe-9f73-4788-b5af-24edcd55b37e",
+   "slug": "gpt-6-sol-xhigh",
+   "name": "GPT-6 Sol (Xhigh)",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "e67e56e3-15cd-43db-b679-da4660a69f41",
+    "name": "OpenAI",
+    "color": "#1f1f1f"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null,
+    "artificial_analysis_finance_and_accounting_index": null,
+    "artificial_analysis_strategy_and_ops_index": null,
+    "artificial_analysis_legal_index": null,
+    "artificial_analysis_healthcare_and_medical_index": null,
+    "artificial_analysis_engineering_index": null,
+    "artificial_analysis_economics_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "performance_v3": {
+    "mean_output_tokens_per_second": 115,
+    "mean_time_to_first_token_seconds": 15.29,
+    "mean_time_to_first_answer_token_seconds": 15.29
+   },
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": 2.5
+   }
+  }
+ ]
+}
