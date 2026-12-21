@@ -32,7 +32,7 @@ Everything on the page exists to answer that question, for the models (§2) unlo
 
 ## 2. Scope
 
-**In scope:** the language models in the table below (Gemini 3.5 Flash-Lite was dropped Nov 12; GPT-6.2 Astra was dropped Dec 12, replaced by GPT-6.3 Astra), every effort variant AA lists, and three measures: intelligence, cost per task, and time.
+**In scope:** the language models in the table below (Gemini 3.5 Flash-Lite was dropped Nov 12; GPT-6.2 Astra was dropped Dec 12, replaced by GPT-6.3 Astra; Claude Opus 5.5 and Sonnet 5.5 were replaced by 5.6, and Gemini 4 Argon and Hydrogen were dropped, Dec 21: AI Pro now offers only Helium and Neon), every effort variant AA lists, and three measures: intelligence, cost per task, and time.
 
 | Subscription | Model | Tier |
 | --- | --- | --- |
@@ -40,12 +40,10 @@ Everything on the page exists to answer that question, for the models (§2) unlo
 | ChatGPT Plus | GPT-6.2 Sol | Flagship |
 | ChatGPT Plus | GPT-6.1 Terra | Mid |
 | ChatGPT Plus | GPT-6 Luna | Small |
-| Claude Pro | Claude Opus 5.5 | Flagship |
-| Claude Pro | Claude Sonnet 5.5 | Mid |
+| Claude Pro | Claude Opus 5.6 | Flagship (added Dec 21; AA had not measured its wait yet) |
+| Claude Pro | Claude Sonnet 5.6 | Mid (added Dec 21; AA had not measured its wait yet) |
 | Claude Pro | Claude Haiku 5.5 | Small |
 | Google AI Pro | Gemini 4 Neon | Largest (added Nov 18) |
-| Google AI Pro | Gemini 4 Argon | Flagship |
-| Google AI Pro | Gemini 4 Hydrogen | Mid (added Nov 12: Flash-class, "Everyday help" in the Gemini app picker) |
 | Google AI Pro | Gemini Helium | Small (added Dec 18: budget model; AA names it without the "4", efforts Minimal–Xhigh) |
 
 **Quick picks per plan** (added Nov 12): tabs above Quick picks switch between Overall and each plan (ChatGPT Plus, Claude Pro, Google AI Pro). Each plan's picks are computed only from that plan's models (`plan_picks` in `latest.json`), because allowances are per plan. The chosen tab is remembered per browser.
