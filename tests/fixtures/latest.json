@@ -1,9 +1,6 @@
 {
- "schema": 1,
  "fetched_at": "2026-11-11T21:43:10Z",
- "tier": "free",
  "intelligence_index_version": "5.0.1",
- "fingerprint": "sha256:49ea7ab5ea74721b4b4c9d5edc8e735bea7da5bd0bece3594dca145f1155ed3d",
  "records": [
   {
    "id": "x-claude-haiku-5-5-high",
@@ -299,7 +296,7 @@
    },
    "artificial_analysis_intelligence_index_cost": {
     "cost_per_task": {
-     "total_cost": 0.75
+     "total_cost": 0.9
     }
    },
    "performance_v3": {
@@ -307,8 +304,8 @@
     "median_output_speed": 120
    },
    "pricing": {
-    "price_1m_input_tokens": 1.5,
-    "price_1m_output_tokens": 6.0
+    "price_1m_input_tokens": 1.8,
+    "price_1m_output_tokens": 7.2
    }
   },
   {
@@ -1119,7 +1116,7 @@
     }
    },
    "performance_v3": {
-    "mean_time_to_first_answer_token_seconds": 5.3,
+    "mean_time_to_first_answer_token_seconds": 5.0,
     "median_output_speed": 120
    },
    "pricing": {

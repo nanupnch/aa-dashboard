@@ -1,11 +1,9 @@
 """Shared helpers: paths, config, Artificial Analysis API access, record parsing.
 
-Standard library only. Field paths below are unverified until the step-0 spike;
-correct them here and nowhere else.
+Standard library only. Every field path is in FIELDS; correct them there and nowhere else.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 import ssl
@@ -18,14 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
-DATA_DIR = ROOT / "data"
+LATEST_PATH = ROOT / "data" / "latest.json"  # the only copy of the data; git-ignored
 SITE_DATA_DIR = ROOT / "site" / "data"
 
 FREE_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 PAGE_SIZE = 200
 RETRY_DELAYS = (2, 8, 32)
 
-# Dotted paths into one API record. Verify in step 0.
+# Dotted paths into one API record. build.py stops if none of the slate has a value at one of them.
 FIELDS = {
     "intelligence": "evaluations.artificial_analysis_intelligence_index",
     "cost": "artificial_analysis_intelligence_index_cost.cost_per_task.total_cost",
@@ -36,9 +34,8 @@ FIELDS = {
     "price_output": "pricing.price_1m_output_tokens",
 }
 INTELLIGENCE_KEY = FIELDS["intelligence"].split(".")[-1]
-# Top-level keys kept in snapshots; everything else is dropped. AA recommends `id` as the stable
-# identifier (slugs and names may change), so records are tracked by id; the slate pins slugs
-# because people read them, and pins_of() maps each pin to the id it had.
+# Top-level keys kept; everything else is dropped. AA recommends `id` as the stable identifier
+# (slugs and names may change), so the slate stores the id next to each readable slug.
 KEEP_KEYS = (
     "id",
     "slug",
@@ -51,9 +48,6 @@ KEEP_KEYS = (
     "pricing",
 )
 MEASURES = ("intelligence", "cost", "time")
-# Measures defined by the index itself: the score, and the cost of running the index's tests.
-# They move when the index version changes, whatever the model does. Wait does not.
-INDEX_MEASURES = ("intelligence", "cost")
 
 
 # ---------------------------------------------------------------- files
@@ -81,10 +75,6 @@ def load_config(config_dir: Path = CONFIG_DIR):
         read_json(config_dir / "axes.json"),
         read_json(config_dir / "settings.json"),
     )
-
-
-def snapshot_paths(snapshots_dir: Path) -> list[Path]:
-    return sorted(p for p in snapshots_dir.glob("*.json") if p.stem[:4].isdigit())
 
 
 # ---------------------------------------------------------------- records
@@ -157,83 +147,25 @@ def effort_rank(effort: str | None, settings: dict) -> tuple:
     return (1, 0, effort or "")
 
 
-def sig(x, n: int = 2):
-    """Round to n significant figures (display precision)."""
-    if x is None:
-        return None
-    if x == 0:
-        return 0.0
-    return round(x, -int(math.floor(math.log10(abs(x)))) + (n - 1))
+def pins_of(slate: dict) -> dict:
+    """Pinned slug -> AA id (None when the slate doesn't know it yet)."""
+    return {s: i for m in slate["models"] for s, i in m.get("slugs", {}).items()}
 
 
-def display_values(record) -> tuple:
-    m = measures_of(record)
-    intel = None if m["intelligence"] is None else round(m["intelligence"])
-    return (intel, sig(m["cost"]), sig(m["time"]))
+def is_pinned(record, pins: dict) -> bool:
+    return record.get("slug") in pins or (record.get("id") is not None and record["id"] in pins.values())
 
 
-def key_of(record) -> str | None:
-    """A record's identity: AA's stable id, or its slug for records saved before ids were kept."""
-    return record.get("id") or record.get("slug")
-
-
-def backfill_ids(snapshots: list) -> None:
-    """Give records from before ids were kept the id their slug had in later snapshots (in place).
-
-    Without this, the first snapshot with ids would look like every variant was removed and re-added.
-    """
-    ids: dict = {}
-    for _, snap in snapshots:
-        for r in snap.get("records", []):
-            if r.get("id") and r.get("slug"):
-                ids.setdefault(r["slug"], r["id"])
-    for _, snap in snapshots:
-        for r in snap.get("records", []):
-            if not r.get("id") and r.get("slug") in ids:
-                r["id"] = ids[r["slug"]]
-
-
-def pins_of(slate: dict, snapshots: list) -> dict:
-    """Pinned slug -> the id it last had in the snapshots (None when never seen with an id)."""
-    pins = {s: None for m in slate["models"] for s in m.get("slugs", [])}
-    for _, snap in reversed(snapshots):
-        for r in snap.get("records", []):
-            s = r.get("slug")
-            if s in pins and pins[s] is None and r.get("id"):
-                pins[s] = r["id"]
-    return pins
-
-
-def pinned_keys(pins: dict) -> set:
-    """Every slug and id the slate pins, for 'is this record pinned?' checks."""
-    return set(pins) | {i for i in pins.values() if i}
-
-
-def is_pinned(record, keys: set) -> bool:
-    return record.get("slug") in keys or record.get("id") in keys
-
-
-def fingerprint(records: list, index_version) -> str:
-    rows = sorted(
-        (r.get("id") or "", r.get("slug") or "", r.get("name") or "", *display_values(r)) for r in records
-    )
-    blob = json.dumps({"v": index_version, "rows": rows}, separators=(",", ":"))
-    return "sha256:" + hashlib.sha256(blob.encode()).hexdigest()
-
-
-def trim(records: list, slate: dict, settings: dict, today: date, pinned_ids=()) -> list:
-    """Keep slate matches and recent records from tracked creators; drop unused fields.
-
-    pinned_ids keeps a pinned variant whose slug and name have both changed since it was pinned.
-    """
+def trim(records: list, slate: dict, settings: dict, today: date) -> list:
+    """Keep slate matches and recent records from tracked creators; drop unused fields."""
     bases = [m["aa_name"] for m in slate["models"]]
-    pinned = {s for m in slate["models"] for s in m.get("slugs", [])} | set(pinned_ids)
+    pins = pins_of(slate)
     creators = set(settings.get("tracked_creators", []))
     cutoff = (today - timedelta(days=settings.get("candidate_window_days", 120))).isoformat()
     kept = []
     for r in records:
         name = r.get("name") or ""
-        keep = matches_any(name, bases) or is_pinned(r, pinned)
+        keep = matches_any(name, bases) or is_pinned(r, pins)
         if not keep and creator_of(r) in creators:
             rd = r.get("release_date")
             keep = isinstance(rd, str) and rd >= cutoff
@@ -292,7 +224,7 @@ def _get(url: str, key: str, timeout: int = 30, sleep=time.sleep):
 
 
 def has_next(pagination: dict, page: int, n_items: int) -> bool:
-    """Interpret the pagination block defensively; shape verified in step 0."""
+    """Interpret the pagination block defensively."""
     p = pagination or {}
     for k in ("has_more", "has_next", "has_next_page"):
         if k in p:

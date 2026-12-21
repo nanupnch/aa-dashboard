@@ -1,0 +1,89 @@
+name: refresh
+
+on:
+  schedule:
+    # Every 12 hours, at 00:43 and 12:43 UTC. GitHub often starts these late or skips one.
+    - cron: '43 */12 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # Before the fetch, so a broken change spends no API calls.
+      - name: Test
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/*.test.js
+
+      # Nothing is committed: the data lives only in this run and in the deployed page.
+      # If anything here fails, the previous deploy stays up.
+      - name: Fetch and build
+        run: |
+          python scripts/fetch.py
+          python scripts/build.py
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # GitHub disables schedules in public repositories after 60 days without a commit. Data is no longer
+  # committed, so when the last commit is over 30 days old this adds a one-line dated commit.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          age=$(( ( $(date +%s) - $(git log -1 --format=%ct) ) / 86400 ))
+          echo "Last commit was $age days ago"
+          [ "$age" -ge 30 ] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          date -u +%F > .github/keepalive
+          git add .github/keepalive
+          git commit -m "Keep the schedule active"
+          for i in 1 2 3; do timeout 60 git push && exit 0; sleep 10; done
+          exit 1

@@ -19,110 +19,60 @@ try {
 <header class="top">
   <div class="top-bar">
     <h1>AI Model Lineup</h1>
-    <div class="seg theme-seg" id="theme" role="group" aria-label="Theme">
-      <button type="button" data-theme="system" aria-pressed="true" title="Follow system theme">
-        <svg class="t-ico sys-light" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M8.5 11.5H2.5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9.5a1 1 0 0 1 1 1v3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M4.5 14h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="12" cy="11.5" r="1.7" fill="currentColor"/>
-          <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <line x1="12" y1="8.1" x2="12" y2="8.8"/><line x1="12" y1="14.2" x2="12" y2="14.9"/>
-            <line x1="8.6" y1="11.5" x2="9.3" y2="11.5"/><line x1="14.7" y1="11.5" x2="15.4" y2="11.5"/>
-          </g>
-        </svg>
-        <svg class="t-ico sys-dark" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M8.5 11.5H2.5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9.5a1 1 0 0 1 1 1v3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M4.5 14h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path fill="currentColor" d="M14.7 12.6a3 3 0 0 1-3.6-3.6 3.2 3.2 0 1 0 3.6 3.6Z"/>
-        </svg>
-        System<span class="sr-only sys-light"> (currently light)</span><span class="sr-only sys-dark"> (currently dark)</span>
-      </button>
-      <button type="button" data-theme="light" aria-pressed="false" title="Light theme">
-        <svg class="t-ico" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="8" cy="8" r="3.2" fill="currentColor"/>
-          <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <line x1="8" y1="1.5" x2="8" y2="3.1"/><line x1="8" y1="12.9" x2="8" y2="14.5"/>
-            <line x1="1.5" y1="8" x2="3.1" y2="8"/><line x1="12.9" y1="8" x2="14.5" y2="8"/>
-            <line x1="3.4" y1="3.4" x2="4.6" y2="4.6"/><line x1="11.4" y1="11.4" x2="12.6" y2="12.6"/>
-            <line x1="12.6" y1="3.4" x2="11.4" y2="4.6"/><line x1="4.6" y1="11.4" x2="3.4" y2="12.6"/>
-          </g>
-        </svg>
-        Light
-      </button>
-      <button type="button" data-theme="dark" aria-pressed="false" title="Dark theme">
-        <svg class="t-ico" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-          <path fill="currentColor" d="M12.8 10.3A5.6 5.6 0 0 1 5.7 3.2a5.8 5.8 0 1 0 7.1 7.1Z"/>
-        </svg>
-        Dark
-      </button>
-    </div>
+    <span id="badge" class="badge" role="status">…</span><span id="demo" class="demo" hidden>demo data</span>
+    <button type="button" id="theme" class="icon-btn" data-mode="system">
+      <svg class="t-system" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M8 2a6 6 0 0 1 0 12Z"/></svg>
+      <svg class="t-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="8" y1="1.5" x2="8" y2="3.1"/><line x1="8" y1="12.9" x2="8" y2="14.5"/><line x1="1.5" y1="8" x2="3.1" y2="8"/><line x1="12.9" y1="8" x2="14.5" y2="8"/><line x1="3.4" y1="3.4" x2="4.6" y2="4.6"/><line x1="11.4" y1="11.4" x2="12.6" y2="12.6"/><line x1="12.6" y1="3.4" x2="11.4" y2="4.6"/><line x1="4.6" y1="11.4" x2="3.4" y2="12.6"/></g></svg>
+      <svg class="t-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.8 10.3A5.6 5.6 0 0 1 5.7 3.2a5.8 5.8 0 1 0 7.1 7.1Z"/></svg>
+    </button>
   </div>
-  <p class="meta"><span id="badge" class="badge" role="status">…</span><span id="meta"></span><span id="demo" class="demo" hidden>demo data</span></p>
+  <div class="seg plan-seg" id="plan-tabs" role="group" aria-label="Plan"></div>
 </header>
 
 <main>
   <section id="picks-sec" aria-labelledby="picks-h" hidden>
-    <div class="section-head">
-      <h2 id="picks-h">Quick picks</h2>
-      <div class="seg plan-seg" id="picks-plan" role="group" aria-label="Picks for"></div>
-    </div>
-    <div class="pick-head" aria-hidden="true"><span>Model · effort</span><span>Score ↑</span><span>API $/task ↓</span><span>Wait ↓</span></div>
+    <div class="pick-head"><h2 id="picks-h">Quick picks</h2><span aria-hidden="true">Score ↑</span><span aria-hidden="true">API $/task ↓</span><span aria-hidden="true">Wait ↓</span></div>
     <div id="picks" class="picks"></div>
     <p id="pick-status" class="pick-note" role="status"></p>
   </section>
 
-  <section aria-label="Lineup">
-    <div class="controls">
-      <div class="pickers">
-        <div class="ctl" id="effort-ctl" role="group" aria-label="Effort">
-          <span class="ctl-k">Effort</span>
-          <div class="seg" id="efforts"></div>
-          <span class="ctl-end"></span>
-        </div>
-        <div class="ctl thresh" data-th="score" role="group" aria-label="Minimum score" title="Good enough: each model's cheapest effort scoring at least this">
-          <span class="ctl-k">Score ≥</span>
-          <div class="ctl-body">
-            <input class="th-range" type="range" min="0" step="1" value="0" aria-label="Minimum score slider">
-            <button type="button" class="step" data-step="-1" aria-label="Lower minimum score">−</button>
-            <label class="num"><input class="th-num" type="number" inputmode="decimal" step="0.1" placeholder="any" aria-label="Minimum score"></label>
-            <button type="button" class="step" data-step="1" aria-label="Raise minimum score">+</button>
-          </div>
-          <span class="ctl-end"><button type="button" class="reset" aria-label="Reset minimum score" title="Reset" hidden>✕</button></span>
-        </div>
-        <div class="ctl thresh" data-th="time" role="group" aria-label="Maximum wait in seconds" title="Good enough: each model's cheapest effort that answers within this many seconds">
-          <span class="ctl-k">Wait ≤</span>
-          <div class="ctl-body">
-            <input class="th-range" type="range" min="0" step="1" value="0" aria-label="Maximum wait slider">
-            <button type="button" class="step" data-step="-1" aria-label="Lower maximum wait">−</button>
-            <label class="num"><input class="th-num" type="number" inputmode="decimal" step="0.01" placeholder="any" aria-label="Maximum wait, seconds"><span class="unit" aria-hidden="true">s</span></label>
-            <button type="button" class="step" data-step="1" aria-label="Raise maximum wait">+</button>
-          </div>
-          <span class="ctl-end"><button type="button" class="reset" aria-label="Reset maximum wait" title="Reset" hidden>✕</button></span>
-        </div>
+  <section aria-labelledby="lineup-h">
+    <h2 id="lineup-h">Lineup</h2>
+    <div class="pickers">
+      <div class="ctl" id="effort-ctl" role="group" aria-label="Effort">
+        <span class="ctl-k">Effort</span>
+        <button type="button" id="limits-btn" class="ktoggle" aria-expanded="false">Limits</button>
+        <div class="seg" id="efforts"></div>
       </div>
-      <div class="key legend">
-        <div class="krow"><span class="ctl-k">Plan</span><span id="plans" class="plans" aria-hidden="true"></span></div>
-        <div class="krow" aria-hidden="true"><span class="ctl-k">Dots</span>
-          <span class="kitems">
-            <span class="k"><svg width="16" height="14"><circle cx="8" cy="7" r="5.5" class="kdot"/></svg>selected</span>
-            <span class="k"><svg width="34" height="14"><line x1="4" x2="30" y1="7" y2="7" class="kline"/><circle cx="4" cy="7" r="3.5" class="kdot"/><circle cx="17" cy="7" r="3.5" class="kdot"/><circle cx="30" cy="7" r="3.5" class="kdot"/></svg>other efforts</span>
-          </span>
+      <div class="ctl thresh" data-th="score" role="group" aria-label="Minimum score" title="Only efforts scoring at least this">
+        <span class="ctl-k">Score ≥</span>
+        <div class="ctl-body">
+          <input class="th-range" type="range" min="0" step="1" value="0" aria-label="Minimum score slider">
+          <button type="button" class="step" data-step="-1" aria-label="Lower minimum score">−</button>
+          <label class="num"><input class="th-num" type="number" inputmode="decimal" step="0.1" placeholder="any" aria-label="Minimum score"></label>
+          <button type="button" class="step" data-step="1" aria-label="Raise minimum score">+</button>
         </div>
-        <div class="krow"><span class="ctl-k">Beaten</span>
-          <span class="kitems">
-            <button id="beaten" class="k ktoggle" type="button" aria-pressed="false" title="Show or hide beaten variants"><svg width="16" height="14" aria-hidden="true"><circle cx="8" cy="7" r="5" class="khollow"/></svg>beaten <span id="beaten-n" class="n"></span></button>
-            <button id="beaten-info" class="info" type="button" aria-label="What does beaten mean?" aria-describedby="beaten-def">i</button>
-            <span id="beaten-def" hidden>Another effort on the same plan is at least as smart, cheap and fast, and clearly better on one of them. Differences within 2 points, 10% cost or 20% wait count as equal. Also hides superseded models: for every effort, a newer model on the same plan scores as high for clearly less.</span>
-          </span>
+        <span class="ctl-end"><button type="button" class="reset" aria-label="Reset minimum score" title="Reset" hidden>✕</button></span>
+      </div>
+      <div class="ctl thresh" data-th="time" role="group" aria-label="Maximum wait in seconds" title="Only efforts that answer within this many seconds">
+        <span class="ctl-k">Wait ≤</span>
+        <div class="ctl-body">
+          <input class="th-range" type="range" min="0" step="1" value="0" aria-label="Maximum wait slider">
+          <button type="button" class="step" data-step="-1" aria-label="Lower maximum wait">−</button>
+          <label class="num"><input class="th-num" type="number" inputmode="decimal" step="0.01" placeholder="any" aria-label="Maximum wait, seconds"><span class="unit" aria-hidden="true">s</span></label>
+          <button type="button" class="step" data-step="1" aria-label="Raise maximum wait">+</button>
         </div>
+        <span class="ctl-end"><button type="button" class="reset" aria-label="Reset maximum wait" title="Reset" hidden>✕</button></span>
       </div>
     </div>
+    <div class="key">
+      <span class="k" aria-hidden="true"><svg width="16" height="14"><circle cx="8" cy="7" r="5.5" class="kdot"/></svg>selected</span>
+      <span class="k" aria-hidden="true"><svg width="34" height="14"><line x1="4" x2="30" y1="7" y2="7" class="kline"/><circle cx="4" cy="7" r="3.5" class="kdot"/><circle cx="17" cy="7" r="3.5" class="kdot"/><circle cx="30" cy="7" r="3.5" class="kdot"/></svg>other efforts</span>
+      <button id="beaten" class="k ktoggle" type="button" aria-pressed="false" title="Show or hide beaten variants"><svg width="16" height="14" aria-hidden="true"><circle cx="8" cy="7" r="5" class="khollow"/></svg>beaten <span id="beaten-n" class="n"></span></button>
+      <button id="beaten-info" class="info" type="button" aria-label="What does beaten mean?" aria-describedby="beaten-def">i</button>
+      <span id="beaten-def" hidden>Another effort on the same plan is clearly better on score, cost or wait, and not clearly worse on the others. Differences within 2 points, 10% cost or 20% wait count as equal. Also hides superseded models: for every effort, a newer model on the same plan scores as high for clearly less.</span>
+    </div>
     <div id="lineup" class="lineup"></div>
-  </section>
-
-  <section id="changes-sec" aria-labelledby="changes-h" hidden>
-    <h2 id="changes-h">Changes <span id="changes-window" class="muted"></span></h2>
-    <div id="changes"></div>
   </section>
 
   <section aria-labelledby="trade-h">
@@ -135,29 +85,32 @@ try {
     </div>
     <div id="trade-key" class="key trade-key"></div>
     <div id="tradeoff" class="chart"></div>
+    <p id="trade-note" class="pick-note"></p>
   </section>
 
   <section id="health-sec" aria-labelledby="health-h" hidden>
     <h2 id="health-h">Needs attention <span id="health-count" class="count"></span></h2>
     <ul id="health" class="health"></ul>
   </section>
+  <p id="unmeasured" class="pick-note" hidden></p>
 </main>
 
 <footer class="foot">
-  <p id="foot-line">Data: <a href="https://artificialanalysis.ai/" rel="noopener">Artificial Analysis</a></p>
+  <p id="foot-line">Data: <a href="https://artificialanalysis.ai/" rel="noopener">Artificial Analysis</a> <span id="meta"></span></p>
   <details>
     <summary>Notes</summary>
     <ul>
       <li>Cost per task ≈ allowance use; compare within a plan only.</li>
       <li>Wait = API time to first answer token, from one US region.</li>
-      <li>≈ = tie within noise (±2 points, ±10% cost, ±20% wait).</li>
+      <li>Picks: Smartest, Value and Budget are the cheapest effort within 2 points of the top score, within 10 points of it, and at or above the Budget score. When costs are within 10%, the higher score wins.</li>
+      <li>≈ = treated as a tie (±2 points, ±10% cost, ±20% wait). These margins are a judgement call.</li>
       <li>Scores from different index versions aren't comparable; a minor update (v5 → v5.1) also shifts some scores.</li>
       <li>Benchmarks aren't your work.</li>
     </ul>
   </details>
 </footer>
 
-<dialog id="detail" aria-labelledby="detail-h">
+<dialog id="detail" closedby="any" aria-labelledby="detail-h">
   <div class="dlg-head">
     <h2 id="detail-h"></h2>
     <button type="button" class="close" aria-label="Close">✕</button>
@@ -168,6 +121,7 @@ try {
 <div id="tip" class="tip" role="tooltip" hidden></div>
 
 <noscript><p class="noscript">Needs JavaScript. Raw data: <a href="data/latest.json">data/latest.json</a>.</p></noscript>
+<script src="logic.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

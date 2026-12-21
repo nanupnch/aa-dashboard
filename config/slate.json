@@ -1,16 +1,81 @@
 {
-  "_comment": "The models on the dashboard. 'slugs' are pinned by hand (run scripts/discover.py). A row matches when its name equals aa_name or starts with aa_name + ' (', so 'GPT-6 Sol' cannot match 'GPT-6.1 Sol (High)'.",
+  "_comment": "The models on the dashboard. 'slugs' maps each pinned variant's slug to its stable AA id (scripts/discover.py --write fills both in), so a renamed slug is still found. A row matches a model when its name equals aa_name or starts with aa_name + ' (', so 'GPT-6 Sol' cannot match 'GPT-6.1 Sol (High)'.",
   "_ignored_comment": "Models deliberately left off the slate; the new-model check skips them.",
   "ignored": ["GPT-6 Sol", "Claude Fable 5.2", "GPT-5.6 Sol", "Gemini 3.1 Pro", "Gemini Deep Think", "Claude Mythos 5.2", "Gemini 3.8 Flash", "Gemini 3.5 Flash-Lite", "Astra for Law"],
   "models": [
-    {"key": "gpt-6-3-astra", "display_name": "GPT-6.3 Astra", "subscription": "ChatGPT Plus", "tier_role": "Largest", "aa_name": "GPT-6.3 Astra", "slugs": ["gpt-6-3-astra-low", "gpt-6-3-astra-medium", "gpt-6-3-astra-high", "gpt-6-3-astra-xhigh", "gpt-6-3-astra", "gpt-6-3-astra-persistent"], "my_notes": ""},
-    {"key": "gpt-6-2-sol", "display_name": "GPT-6.2 Sol", "subscription": "ChatGPT Plus", "tier_role": "Flagship", "aa_name": "GPT-6.2 Sol", "slugs": ["gpt-6-2-sol-low", "gpt-6-2-sol-medium", "gpt-6-2-sol-high", "gpt-6-2-sol-xhigh", "gpt-6-2-sol"], "my_notes": ""},
-    {"key": "gpt-6-1-terra", "display_name": "GPT-6.1 Terra", "subscription": "ChatGPT Plus", "tier_role": "Mid", "aa_name": "GPT-6.1 Terra", "slugs": ["gpt-6-1-terra-non-reasoning", "gpt-6-1-terra-low", "gpt-6-1-terra-medium", "gpt-6-1-terra-high", "gpt-6-1-terra-xhigh", "gpt-6-1-terra"], "my_notes": ""},
-    {"key": "gpt-6-luna", "display_name": "GPT-6 Luna", "subscription": "ChatGPT Plus", "tier_role": "Small", "aa_name": "GPT-6 Luna", "slugs": ["gpt-6-luna-non-reasoning", "gpt-6-luna-low", "gpt-6-luna-medium", "gpt-6-luna-high", "gpt-6-luna-xhigh", "gpt-6-luna"], "my_notes": ""},
-    {"key": "claude-opus-5-6", "display_name": "Claude Opus 5.6", "subscription": "Claude Pro", "tier_role": "Flagship", "aa_name": "Claude Opus 5.6", "slugs": ["claude-opus-5-6-low", "claude-opus-5-6-medium", "claude-opus-5-6-high", "claude-opus-5-6-xhigh", "claude-opus-5-6"], "my_notes": ""},
-    {"key": "claude-sonnet-5-6", "display_name": "Claude Sonnet 5.6", "subscription": "Claude Pro", "tier_role": "Mid", "aa_name": "Claude Sonnet 5.6", "slugs": ["claude-sonnet-5-6-low", "claude-sonnet-5-6-medium", "claude-sonnet-5-6-high", "claude-sonnet-5-6-xhigh", "claude-sonnet-5-6"], "my_notes": ""},
-    {"key": "claude-haiku-5-5", "display_name": "Claude Haiku 5.5", "subscription": "Claude Pro", "tier_role": "Small", "aa_name": "Claude Haiku 5.5", "slugs": ["claude-haiku-5-5-low", "claude-haiku-5-5-medium", "claude-haiku-5-5-high", "claude-haiku-5-5-xhigh", "claude-haiku-5-5"], "my_notes": ""},
-    {"key": "gemini-4-neon", "display_name": "Gemini 4 Neon", "subscription": "Google AI Pro", "tier_role": "Largest", "aa_name": "Gemini 4 Neon", "slugs": ["gemini-4-neon-low", "gemini-4-neon-medium", "gemini-4-neon-high", "gemini-4-neon"], "keep_distinct_efforts": ["xhigh"], "my_notes": ""},
-    {"key": "gemini-helium", "display_name": "Gemini Helium", "subscription": "Google AI Pro", "tier_role": "Small", "aa_name": "Gemini Helium", "slugs": ["gemini-helium-minimal", "gemini-helium-low", "gemini-helium-medium", "gemini-helium-high", "gemini-helium"], "my_notes": ""}
+    {"key": "gpt-6-3-astra", "display_name": "GPT-6.3 Astra", "subscription": "ChatGPT Plus", "tier_role": "Largest", "aa_name": "GPT-6.3 Astra",
+     "slugs": {
+      "gpt-6-3-astra-low": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+      "gpt-6-3-astra-medium": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+      "gpt-6-3-astra-high": "76111b32-7646-4ecc-8b47-441b4cac4103",
+      "gpt-6-3-astra-xhigh": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+      "gpt-6-3-astra": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+      "gpt-6-3-astra-persistent": "3fcc54ac-145a-4c15-8d8b-59728c07c526"
+     }},
+    {"key": "gpt-6-2-sol", "display_name": "GPT-6.2 Sol", "subscription": "ChatGPT Plus", "tier_role": "Flagship", "aa_name": "GPT-6.2 Sol",
+     "slugs": {
+      "gpt-6-2-sol-low": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
+      "gpt-6-2-sol-medium": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
+      "gpt-6-2-sol-high": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
+      "gpt-6-2-sol-xhigh": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
+      "gpt-6-2-sol": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4"
+     }},
+    {"key": "gpt-6-1-terra", "display_name": "GPT-6.1 Terra", "subscription": "ChatGPT Plus", "tier_role": "Mid", "aa_name": "GPT-6.1 Terra",
+     "slugs": {
+      "gpt-6-1-terra-non-reasoning": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
+      "gpt-6-1-terra-low": "c955b262-a17f-4f1a-b097-6860b866295b",
+      "gpt-6-1-terra-medium": "c441e158-a87d-4116-911b-93325e4b4f1c",
+      "gpt-6-1-terra-high": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
+      "gpt-6-1-terra-xhigh": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
+      "gpt-6-1-terra": "b0c462cf-f2d0-4126-9434-28db9502219f"
+     }},
+    {"key": "gpt-6-luna", "display_name": "GPT-6 Luna", "subscription": "ChatGPT Plus", "tier_role": "Small", "aa_name": "GPT-6 Luna",
+     "slugs": {
+      "gpt-6-luna-non-reasoning": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
+      "gpt-6-luna-low": "bf9708d8-933d-44f6-affa-b696a7a650c9",
+      "gpt-6-luna-medium": "36667da0-9222-4967-adbb-f7efa15ad213",
+      "gpt-6-luna-high": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
+      "gpt-6-luna-xhigh": "19813eb2-460a-475c-af65-810bb8660fec",
+      "gpt-6-luna": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7"
+     }},
+    {"key": "claude-opus-5-6", "display_name": "Claude Opus 5.6", "subscription": "Claude Pro", "tier_role": "Flagship", "aa_name": "Claude Opus 5.6",
+     "slugs": {
+      "claude-opus-5-6-low": "a4420f12-6102-455f-a699-d3fd4487be86",
+      "claude-opus-5-6-medium": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+      "claude-opus-5-6-high": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+      "claude-opus-5-6-xhigh": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+      "claude-opus-5-6": "a2357475-4e83-47bf-91a7-bf69f9c24c90"
+     }},
+    {"key": "claude-sonnet-5-6", "display_name": "Claude Sonnet 5.6", "subscription": "Claude Pro", "tier_role": "Mid", "aa_name": "Claude Sonnet 5.6",
+     "slugs": {
+      "claude-sonnet-5-6-low": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+      "claude-sonnet-5-6-medium": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+      "claude-sonnet-5-6-high": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+      "claude-sonnet-5-6-xhigh": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+      "claude-sonnet-5-6": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132"
+     }},
+    {"key": "claude-haiku-5-5", "display_name": "Claude Haiku 5.5", "subscription": "Claude Pro", "tier_role": "Small", "aa_name": "Claude Haiku 5.5",
+     "slugs": {
+      "claude-haiku-5-5-low": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
+      "claude-haiku-5-5-medium": "af26fff4-8120-41be-a5f0-86aaea023f20",
+      "claude-haiku-5-5-high": "20829974-af06-497e-9f42-77fb958d43b9",
+      "claude-haiku-5-5-xhigh": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
+      "claude-haiku-5-5": "7d064a11-6e78-4030-b535-cdf940615041"
+     }},
+    {"key": "gemini-4-neon", "display_name": "Gemini 4 Neon", "subscription": "Google AI Pro", "tier_role": "Largest", "aa_name": "Gemini 4 Neon", "keep_distinct_efforts": ["xhigh"],
+     "slugs": {
+      "gemini-4-neon-low": "09fea5f5-7217-452d-b693-fcca01e07bdf",
+      "gemini-4-neon-medium": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
+      "gemini-4-neon-high": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
+      "gemini-4-neon": "7c667f2d-0149-4eb1-864c-7e66c166ad88"
+     }},
+    {"key": "gemini-helium", "display_name": "Gemini Helium", "subscription": "Google AI Pro", "tier_role": "Small", "aa_name": "Gemini Helium",
+     "slugs": {
+      "gemini-helium-minimal": "a862575e-913e-4fa0-b3db-910544ed70bc",
+      "gemini-helium-low": "497fca04-bd63-40c4-a28f-346bbe8d57fe",
+      "gemini-helium-medium": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
+      "gemini-helium-high": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
+      "gemini-helium": "ea1d8234-bcd1-4106-98dd-e0cc5570011d"
+     }}
   ]
 }

@@ -16,19 +16,19 @@ def v(i, c, t):
     return {"intelligence": i, "cost": c, "time": t}
 
 
-class Dominance(unittest.TestCase):
-    def test_clear_domination(self):
-        self.assertTrue(build.dominates(v(42, 0.2, 7), v(41, 0.7, 9), TOL))
+class Beats(unittest.TestCase):
+    def test_clearly_better_and_not_clearly_worse(self):
+        self.assertTrue(build.beats(v(42, 0.2, 7), v(41, 0.7, 9), TOL))
+        self.assertFalse(build.beats(v(50, 0.2, 12), v(41, 0.7, 9), TOL))  # 33% longer wait
 
-    def test_within_tolerance_is_not_domination(self):
-        self.assertFalse(build.dominates(v(43, 0.69, 8.9), v(42, 0.7, 9), TOL))
+    def test_differences_within_tolerance_count_as_equal(self):
+        self.assertFalse(build.beats(v(43, 0.69, 8.9), v(42, 0.7, 9), TOL))  # equal on all three
+        # Dec 21: GPT-6.2 Sol Medium cost a cent more than GPT-6.1 Terra XHigh, scored 7 higher and waited 34 s less.
+        self.assertTrue(build.beats(v(48, 0.47, 3.0), v(41, 0.46, 36.6), TOL))
 
-    def test_worse_on_one_measure(self):
-        self.assertFalse(build.dominates(v(50, 0.2, 10), v(41, 0.7, 9), TOL))
-
-    def test_missing_value_never_dominates(self):
-        self.assertFalse(build.dominates(v(60, 0.1, None), v(41, 0.7, 9), TOL))
-        self.assertFalse(build.dominates(v(60, 0.1, 1), v(41, 0.7, None), TOL))
+    def test_missing_value_never_beats_or_is_beaten(self):
+        self.assertFalse(build.beats(v(60, 0.1, None), v(41, 0.7, 9), TOL))
+        self.assertFalse(build.beats(v(60, 0.1, 1), v(41, 0.7, None), TOL))
 
 
 def mv(slug, effort, i, c):
@@ -55,46 +55,9 @@ class MergeClose(unittest.TestCase):
         self.assertTrue(all(v["merged_into"] is None for v in vs))
 
 
-class QuickPicks(unittest.TestCase):
-    def test_merges_and_has_reasons(self):
-        snaps = build.load_snapshots(FX / "snapshots")
-        latest = build.build_latest(snaps, {}, aa.read_json(FX / "slate.json"), AXES, SETTINGS)
-        qp = latest["quick_picks"]
-        ids = [p["id"] for e in qp for p in e["picks"]]
-        self.assertIn("smartest", ids)
-        self.assertEqual(len({e["slug"] for e in qp}), len(qp))        # one entry per variant
-        self.assertTrue(all(p["why"] for e in qp for p in e["picks"]))
-
-    def test_knee_needs_three_frontier_points(self):
-        m = {"key": "m", "variants": [mv("a", "low", 10, 0.1), mv("b", "high", 20, 1.0)]}
-        self.assertIsNone(build._knee([(m, v) for v in m["variants"]], "cost", TOL))
-
-    def test_flat_or_noisy_knee_abstains(self):
-        for middle in (18, 20, 21.9):
-            points = [({}, v(10, 1, 1)), ({}, v(middle, 10, 2)), ({}, v(30, 100, 3))]
-            self.assertIsNone(build._knee(points, "cost", TOL))
-
-    def test_picks_use_current_unfolded_scores(self):
-        cheap = mv("cheap", "low", 38, 1)
-        near = mv("near", "medium", 40, 2)
-        peak = mv("peak", "high", 42, 3)
-        stale = dict(mv("old", "max", 60, 0.1), status="stale")
-        unpinned = dict(mv("unknown", "xhigh", 60, 0.1), status="unconfirmed")
-        build.merge_close([near, peak], TOL)
-        self.assertEqual(peak["merged_into"], "near")
-        models = [{"key": "one", "variants": [near, peak, stale, unpinned]},
-                  {"key": "two", "variants": [cheap]}]
-        picks = build.quick_picks(models, TOL, 41)
-        winners = {p["id"]: e["slug"] for e in picks for p in e["picks"]}
-        self.assertEqual(winners["smartest"], "near")
-        self.assertEqual(winners["budget"], "peak")
-        unavailable = build.quick_picks(models, TOL, 43)
-        self.assertFalse(any(p["id"] == "budget" for e in unavailable for p in e["picks"]))
-
-
 def sm(name, release, *variants, plan="Google AI Pro"):
     return {"key": name.lower(), "display_name": name, "subscription": plan, "release_date": release,
-            "superseded_by": None, "variants": list(variants)}
+            "superseded_by": None, "keep_distinct_efforts": [], "variants": list(variants)}
 
 
 class Supersede(unittest.TestCase):
@@ -134,39 +97,49 @@ class Supersede(unittest.TestCase):
             (sm("Old", None, mv("o", "high", 50, 1.0)), sm("New", "2026-11-01", cheap)),
             (sm("Old", "2026-09-01", mv("o", "high", 50, 1.0)), sm("New", "2026-09-01", cheap)),   # same day
             (sm("Old", "2026-09-01", mv("o", "high", 50, None)), sm("New", "2026-11-01", cheap)),  # no cost
-            (sm("Old", "2026-09-01", mv("o", "high", 50, 1.0)), sm("New", "2026-11-01", dict(cheap, status="stale"))),
+            (sm("Old", "2026-09-01", mv("o", "high", 50, 1.0)), sm("New", "2026-11-01", dict(cheap, status="unconfirmed"))),
         ]
         for old, new in cases:
             build.supersede([old, new], TOL)
             self.assertIsNone(old["superseded_by"])
 
-    def test_superseded_models_never_win_picks(self):
-        fast = sm("Fast", "2026-09-01", dict(mv("f", "medium", 48, 1.0), time=1.0))
-        others = sm("Other", "2026-11-01", dict(mv("o1", "low", 20, 0.1), time=5.0),
-                    dict(mv("o2", "medium", 40, 0.5), time=10.0), dict(mv("o3", "high", 50, 2.0), time=40.0))
-        winners = lambda: {p["id"]: e["slug"] for e in build.quick_picks([fast, others], TOL, 45) for p in e["picks"]}
-        self.assertEqual(winners()["budget"], "f")
-        fast["superseded_by"] = {"models": ["Other"], "covers": []}
-        self.assertEqual(winners()["budget"], "o3")
-        self.assertNotIn("f", winners().values())
 
+class MarkBeaten(unittest.TestCase):
+    def marks(self, *models):
+        models = [dict(m, variants=[dict(x, dominated_by=None) for x in m["variants"]]) for m in models]
+        build.mark_beaten(models, TOL)
+        return {x["slug"]: (x["dominated_by"] or {}).get("slug") for m in models for x in m["variants"]}
 
-class Changed(unittest.TestCase):
-    def test_tolerances(self):
-        self.assertFalse(build.changed("intelligence", 50, 52, TOL))
-        self.assertTrue(build.changed("intelligence", 50, 53, TOL))
-        self.assertFalse(build.changed("cost", 1.0, 1.09, TOL))
-        self.assertTrue(build.changed("cost", 1.0, 0.85, TOL))
-        self.assertFalse(build.changed("time", 5.0, 5.3, TOL))
-        self.assertTrue(build.changed("time", None, 5.0, TOL))
+    def test_only_within_a_plan(self):
+        good, bad = mv("good", "high", 50, 1.0), mv("bad", "high", 40, 2.0)
+        self.assertEqual(self.marks(sm("A", None, good), sm("B", None, bad))["bad"], "good")
+        self.assertIsNone(self.marks(sm("A", None, good), sm("B", None, bad, plan="Claude Pro"))["bad"])
+
+    def test_a_cycle_never_hides_everything(self):
+        # a wins on wait, b on cost, c on score; every other difference is within tolerance.
+        a, b, c = (dict(mv(s, "high", i, k), time=t) for s, i, k, t in
+                   (("a", 50, 1.05, 10), ("b", 51.5, 1.0, 12.6), ("c", 53, 1.12, 11.5)))
+        self.assertTrue(build.beats(a, b, TOL) and build.beats(b, c, TOL) and build.beats(c, a, TOL))
+        self.assertEqual(self.marks(sm("A", None, a), sm("B", None, b), sm("C", None, c)),
+                         {"a": "c", "b": None, "c": "b"})
+
+    def test_superseded_models_never_beat(self):
+        old = dict(sm("A", None, mv("good", "high", 50, 1.0)), superseded_by={"models": ["X"]})
+        self.assertIsNone(self.marks(old, sm("B", None, mv("bad", "high", 40, 2.0)))["bad"])
+
+    def test_distinct_effort_is_safe_from_its_own_model_only(self):
+        neon = dict(sm("Neon", None, mv("n-high", "high", 57, 4.39), mv("n-xhigh", "xhigh", 59, 7.52)),
+                    keep_distinct_efforts=["xhigh"])
+        self.assertIsNone(self.marks(neon)["n-xhigh"])
+        self.assertEqual(self.marks(neon, sm("Other", None, mv("o", "max", 60, 3.0)))["n-xhigh"], "o")
 
 
 class BuildLatest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.slate = aa.read_json(FX / "slate.json")
-        cls.snaps = build.load_snapshots(FX / "snapshots")
-        cls.latest = build.build_latest(cls.snaps, {}, cls.slate, AXES, SETTINGS)
+        cls.data = aa.read_json(FX / "latest.json")
+        cls.latest = build.build_latest(cls.data, cls.slate, AXES, SETTINGS)
         cls.models = {m["display_name"]: m for m in cls.latest["models"]}
         build.validate(cls.latest)
 
@@ -189,9 +162,9 @@ class BuildLatest(unittest.TestCase):
         self.assertEqual(x["status"], "unconfirmed")
         self.assertEqual(self.latest["health"]["unconfirmed"][0]["slug"], "gpt-6-1-terra-xhigh")
 
-    def test_missing_variant_keeps_last_known(self):
-        x = self.variant("GPT-6 Astra", "medium")
-        self.assertEqual((x["status"], x["as_of"]), ("stale", "2026-11-10"))
+    def test_missing_variant_is_left_off_and_reported(self):
+        self.assertEqual([x["effort"] for x in self.models["GPT-6 Astra"]["variants"]], ["high", "xhigh"])
+        self.assertEqual([x["slug"] for x in self.latest["health"]["missing"]], ["gpt-6-astra-medium"])
 
     def test_dominance_within_subscription(self):
         self.assertEqual(self.variant("Gemini 4 Argon", "low")["dominated_by"]["label"], "Gemini 3.8 Flash (medium)")
@@ -209,30 +182,30 @@ class BuildLatest(unittest.TestCase):
     def test_ignored_models_are_not_candidates(self):
         slate = copy.deepcopy(self.slate)
         slate["ignored"] = ["Gemini 4.1 Neon"]
-        latest = build.build_latest(self.snaps, {}, slate, AXES, SETTINGS)
+        latest = build.build_latest(self.data, slate, AXES, SETTINGS)
         self.assertEqual(latest["health"]["candidates"], [])
 
     def test_not_tracked_model_is_omitted(self):
         slate = copy.deepcopy(self.slate)
         slate["models"].append({"key": "ghost", "display_name": "Ghost 1", "subscription": "Claude Pro",
-                                "tier_role": "Small", "aa_name": "Ghost 1", "slugs": []})
-        latest = build.build_latest(self.snaps, {}, slate, AXES, SETTINGS)
+                                "tier_role": "Small", "aa_name": "Ghost 1", "slugs": {}})
+        latest = build.build_latest(self.data, slate, AXES, SETTINGS)
         self.assertEqual(latest["health"]["not_tracked"], ["Ghost 1"])
         self.assertNotIn("Ghost 1", [m["display_name"] for m in latest["models"]])
 
     def test_out_of_range_is_clamped_and_warned(self):
         axes = copy.deepcopy(AXES)
         axes["5"]["cost"]["max"] = 5
-        latest = build.build_latest(self.snaps, {}, self.slate, axes, SETTINGS)
+        latest = build.build_latest(self.data, self.slate, axes, SETTINGS)
         astra = next(m for m in latest["models"] if m["display_name"] == "GPT-6 Astra")
         self.assertIn("cost", next(x for x in astra["variants"] if x["effort"] == "xhigh")["clamped"])
-        self.assertTrue(any("off scale" in w for w in latest["health"]["warnings"]))
+        self.assertTrue(any("off scale" in w for w in latest["health"]["off_scale"]))
 
     def test_renamed_slug_is_found_by_id(self):
-        snaps = copy.deepcopy(self.snaps)
-        r = next(x for x in snaps[-1][1]["records"] if x["slug"] == "claude-opus-5-5-high")
+        data = copy.deepcopy(self.data)
+        r = next(x for x in data["records"] if x["slug"] == "claude-opus-5-5-high")
         r["slug"] = "claude-opus-5-5-thinking-high"
-        latest = build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+        latest = build.build_latest(data, self.slate, AXES, SETTINGS)
         opus = next(m for m in latest["models"] if m["display_name"] == "Claude Opus 5.5")
         high = next(x for x in opus["variants"] if x["effort"] == "high")
         self.assertEqual((high["status"], high["slug"]), ("ok", "claude-opus-5-5-thinking-high"))
@@ -242,82 +215,77 @@ class BuildLatest(unittest.TestCase):
         self.assertNotIn("claude-opus-5-5-thinking-high", [u["slug"] for u in latest["health"]["unconfirmed"]])
 
     def test_without_ids_a_renamed_slug_is_missing(self):
-        snaps = copy.deepcopy(self.snaps)
-        for _, s in snaps:
-            for x in s["records"]:
-                x.pop("id", None)
-        r = next(x for x in snaps[-1][1]["records"] if x["slug"] == "claude-opus-5-5-high")
+        data = copy.deepcopy(self.data)
+        for x in data["records"]:
+            x.pop("id", None)
+        r = next(x for x in data["records"] if x["slug"] == "claude-opus-5-5-high")
         r["slug"] = "claude-opus-5-5-thinking-high"
-        latest = build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+        latest = build.build_latest(data, self.slate, AXES, SETTINGS)
         self.assertIn("claude-opus-5-5-high", [x["slug"] for x in latest["health"]["missing"]])
 
     def test_minor_index_bump_keeps_axes_and_floor(self):
-        snaps = copy.deepcopy(self.snaps)
-        snaps[-1][1]["intelligence_index_version"] = 5.1  # the API sends a number
-        latest = build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+        data = copy.deepcopy(self.data)
+        data["intelligence_index_version"] = 5.1  # the API sends a number
+        latest = build.build_latest(data, self.slate, AXES, SETTINGS)
         self.assertEqual((latest["index_version"], latest["budget_score_floor"]),
                          (5.1, SETTINGS["budget_score_by_index_major"]["5"]))
-        stale = next(x for m in latest["models"] for x in m["variants"] if x["status"] == "stale")
-        self.assertEqual(stale["as_of"], "2026-11-10")  # 5.0 history still counts within major 5
 
     def test_unknown_index_major_fails(self):
-        snaps = copy.deepcopy(self.snaps)
-        snaps[-1][1]["intelligence_index_version"] = "6.0.0"
+        data = copy.deepcopy(self.data)
+        data["intelligence_index_version"] = "6.0.0"
         with self.assertRaises(build.BuildError):
-            build.build_latest(snaps, {}, self.slate, AXES, SETTINGS)
+            build.build_latest(data, self.slate, AXES, SETTINGS)
+
+    def test_missing_values_are_grouped_by_model(self):
+        data = copy.deepcopy(self.data)
+        for r in data["records"]:
+            if r["name"].startswith("GPT-6.1 Sol"):
+                r["performance_v3"] = None
+        latest = build.build_latest(data, self.slate, AXES, SETTINGS)
+        self.assertEqual(latest["health"]["unmeasured"],
+                         [{"model": "GPT-6.1 Sol", "of": 4, "gaps": {"time": ["low", "medium", "high", "xhigh"]}}])
+
+    def test_validate_stops_when_a_field_has_moved(self):
+        data = copy.deepcopy(self.data)
+        for r in data["records"]:
+            r["performance_v4"] = r.pop("performance_v3")
+        with self.assertRaisesRegex(build.BuildError, "wait"):
+            build.validate(build.build_latest(data, self.slate, AXES, SETTINGS))
+        with self.assertRaises(build.BuildError):
+            build.validate(build.build_latest(dict(self.data, records=[]), self.slate, AXES, SETTINGS))
 
 
-class Changes(unittest.TestCase):
-    def setUp(self):
-        self.slate = aa.read_json(FX / "slate.json")
-        self.snaps = build.load_snapshots(FX / "snapshots")
+class PublishedFormat(unittest.TestCase):
+    """First Intelligence reads site/data/latest.json; these are the fields it relies on."""
+    def test_fields_and_plan_picks(self):
+        data = aa.read_json(FX / "latest.json")
+        latest = build.build_latest(data, aa.read_json(FX / "slate.json"), AXES, SETTINGS)
+        build.add_picks(latest)
+        self.assertEqual((latest["schema"], latest["demo"], latest["data_date"]), (1, False, "2026-11-11"))
+        self.assertEqual(latest["settings"]["tolerance"]["intelligence_abs"], 2)
+        slugs = {x["slug"]: m["subscription"] for m in latest["models"] for x in m["variants"]}
+        self.assertEqual({p["plan"] for p in latest["plan_picks"]}, set(slugs.values()))
+        for plan in latest["plan_picks"]:
+            self.assertEqual({p["id"] for e in plan["picks"] for p in e["picks"]}, {"smartest", "value", "budget"})
+            self.assertTrue(all(slugs[e["slug"]] == plan["plan"] for e in plan["picks"]))
 
-    def test_events(self):
-        ev = build.build_changes(self.snaps, self.slate, SETTINGS)
-        kinds = sorted((e["type"], e.get("slug") or e.get("model")) for e in ev)
-        self.assertEqual(kinds, [
-            ("measure_changed", "claude-sonnet-5-5-high"),
-            ("new_model", "Gemini 4.1 Neon"),
-            ("variant_added", "gpt-6-1-terra-xhigh"),
-            ("variant_removed", "gpt-6-astra-medium"),
-        ])  # Luna's +6% wait is within tolerance: no event
 
-    def test_version_change_suppresses_index_defined_diffs(self):
-        snaps = copy.deepcopy(self.snaps)
-        snaps[-1][1]["intelligence_index_version"] = 5.1
-        for r in snaps[-1][1]["records"]:
-            r["evaluations"]["artificial_analysis_intelligence_index"] += 5
-            r["artificial_analysis_intelligence_index_cost"]["cost_per_task"]["total_cost"] *= 1.5
-            r["performance_v3"]["mean_time_to_first_answer_token_seconds"] *= 2
-        ev = build.build_changes(snaps, self.slate, SETTINGS)
-        self.assertIn("index_version", [e["type"] for e in ev])
-        measures = {e.get("measure") for e in ev if e["type"] == "measure_changed"}
-        self.assertEqual(measures, {"time"})  # score and cost per task depend on the index; wait doesn't
+class LiveConfig(unittest.TestCase):
+    """The real config/ files, which a hand edit can break."""
+    def test_slate_is_well_formed(self):
+        models = aa.load_config()[0]["models"]
+        keys = [m["key"] for m in models]
+        slugs = [s for m in models for s in m["slugs"]]
+        ids = [i for m in models for i in m["slugs"].values() if i]
+        for xs in (keys, slugs, ids):
+            self.assertEqual(len(xs), len(set(xs)))
+        for m in models:
+            self.assertTrue(m["slugs"], m["key"])
+            self.assertTrue(set(m.get("keep_distinct_efforts", [])) <= set(SETTINGS["effort_order"]))
 
-    def test_renamed_slug_is_not_an_add_and_remove(self):
-        snaps = copy.deepcopy(self.snaps)
-        r = next(x for x in snaps[-1][1]["records"] if x["slug"] == "claude-opus-5-5-high")
-        r["slug"] = "claude-opus-5-5-thinking-high"
-        kinds = [(e["type"], e.get("slug")) for e in build.build_changes(snaps, self.slate, SETTINGS)]
-        self.assertNotIn(("variant_removed", "claude-opus-5-5-high"), kinds)
-        self.assertNotIn(("variant_added", "claude-opus-5-5-thinking-high"), kinds)
-
-    def test_first_snapshot_with_ids_is_not_an_add_and_remove(self):
-        snaps = copy.deepcopy(self.snaps)
-        for x in snaps[0][1]["records"]:
-            del x["id"]  # saved before ids were kept
-        aa.backfill_ids(snaps)
-        self.assertEqual(build.build_changes(snaps, self.slate, SETTINGS),
-                         build.build_changes(self.snaps, self.slate, SETTINGS))
-
-    def test_window_keeps_only_the_last_week(self):
-        last = self.snaps[-1][0]  # the fixtures' only change day
-        day = lambda n: (build.dt.date.fromisoformat(last) + build.dt.timedelta(days=n)).isoformat()
-        all_events = build.build_changes(self.snaps, self.slate, SETTINGS)
-        self.assertEqual(SETTINGS["changes_window_days"], 7)
-        self.assertEqual(build.build_changes(self.snaps, self.slate, SETTINGS, today=last), all_events)
-        self.assertEqual(build.build_changes(self.snaps, self.slate, SETTINGS, today=day(6)), all_events)
-        self.assertEqual(build.build_changes(self.snaps, self.slate, SETTINGS, today=day(7)), [])
+    def test_settings_cover_every_index_version(self):
+        self.assertEqual(set(AXES) - {"_comment"}, set(SETTINGS["budget_score_by_index_major"]))
+        self.assertIn(SETTINGS["default_effort"], SETTINGS["effort_order"])
 
 
 if __name__ == "__main__":

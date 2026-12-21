@@ -1,12 +1,12 @@
 """Generate SYNTHETIC fixtures (invented numbers) for tests and the --demo preview.
 
 The fixture slate is defined here, not read from config/slate.json, so editing the live slate
-never breaks this script or shifts the unit tests' numbers. Real field shapes are checked
-separately against tests/fixtures/real_sample.json (tests/test_real.py).
+never breaks this script or shifts the unit tests' numbers. Real field paths are checked on every
+build instead (build.validate).
 Run: python tests/fixtures/make_fixtures.py
 """
-import json
 import sys
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,9 +20,6 @@ TIER = {
     "Claude Opus 5.5": "Flagship", "Claude Sonnet 5.5": "Mid", "Claude Haiku 5.5": "Small",
     "Gemini 4 Argon": "Flagship", "Gemini 3.8 Flash": "Mid", "Gemini 3.5 Flash-Lite": "Small",
 }
-SLATE_COMMENT = ("The models on the dashboard. 'slugs' are pinned by hand (run scripts/discover.py). "
-                 "A row matches when its name equals aa_name or starts with aa_name + ' (', "
-                 "so 'GPT-6 Sol' cannot match 'GPT-6.1 Sol (High)'.")
 RELEASE = {
     "GPT-6 Astra": "2026-09-30", "GPT-6.1 Sol": "2026-10-21", "GPT-6.1 Terra": "2026-10-28",
     "GPT-6 Luna": "2026-08-12", "Claude Opus 5.5": "2026-10-07", "Claude Sonnet 5.5": "2026-10-07",
@@ -30,7 +27,7 @@ RELEASE = {
     "Gemini 3.5 Flash-Lite": "2026-07-22",
 }
 # model -> [(effort label, intelligence, cost per task $, wait s)]
-DAY1 = {
+ROWS = {
     "GPT-6 Astra": [("Medium", 52, 2.8, 30), ("High", 57, 5.5, 70), ("XHigh", 60, 9.0, 140)],
     "GPT-6.1 Sol": [("Low", 44, 0.6, 8), ("Medium", 51, 1.3, 20), ("High", 55, 2.6, 45), ("XHigh", 58, 4.4, 95)],
     "GPT-6.1 Terra": [("Low", 38, 0.15, 5), ("Medium", 44, 0.35, 12), ("High", 48, 0.7, 26)],
@@ -42,11 +39,14 @@ DAY1 = {
     "Gemini 3.8 Flash": [("Low", 36, 0.08, 3), ("Medium", 42, 0.2, 7), ("High", 45, 0.3, 14)],
     "Gemini 3.5 Flash-Lite": [(None, 22, 0.012, 0.8)],  # real AA lists it with no effort bracket
 }
-EXTRA_DAY1 = [  # (name, creator, release, I, $, t)
+EXTRA = [  # (name, creator, release, I, $, t)
     ("Claude Opus 5.5 (Max, Default Fallback)", "Anthropic", "2026-10-07", 57, 3.8, 68),
     ("Gemini 3.1 Pro (High)", "Google", "2026-09-01", 40, 1.1, 25),   # older than slate: not a candidate
     ("GLM-5.3 (High)", "Zhipu AI", "2026-10-30", 49, 0.4, 20),        # untracked creator: trimmed out
+    ("GPT-6.1 Terra (XHigh)", "OpenAI", "2026-10-28", 50, 1.3, 50),   # not pinned: unconfirmed
+    ("Gemini 4.1 Neon (High)", "Google", "2026-11-10", 53, 1.6, 30),  # new model: candidate
 ]
+MISSING = "GPT-6 Astra (Medium)"  # pinned but absent from the data
 
 
 def slugify(name):
@@ -77,54 +77,36 @@ def record(name, creator, release, i, cost, t):
     }
 
 
-def day_records(day):
-    out = []
-    for model, rows in DAY1.items():
-        creator = CREATOR[model.split()[0].split("-")[0]]
-        for effort, i, c, t in rows:
-            name = f"{model} ({effort})" if effort else model
-            if day == 2:
-                if name == "GPT-6 Astra (Medium)":
-                    continue                       # disappears: stale
-                if name == "Claude Sonnet 5.5 (High)":
-                    c = 0.75                       # -17%: change event
-                if name == "GPT-6 Luna (Medium)":
-                    t = 5.3                        # +6%: within tolerance, no event
-            out.append(record(name, creator, RELEASE[model], i, c, t))
-    for name, creator, rel, i, c, t in EXTRA_DAY1:
-        out.append(record(name, creator, rel, i, c, t))
-    if day == 2:
-        out.append(record("GPT-6.1 Terra (XHigh)", "OpenAI", "2026-10-28", 50, 1.3, 50))  # unconfirmed
-        out.append(record("Gemini 4.1 Neon (High)", "Google", "2026-11-10", 53, 1.6, 30))  # candidate
-    return out
+def full_name(model, effort):
+    return f"{model} ({effort})" if effort else model
+
+
+def records():
+    out = [record(full_name(model, effort), CREATOR[model.split()[0].split("-")[0]], RELEASE[model], i, c, t)
+           for model, rows in ROWS.items() for effort, i, c, t in rows]
+    out += [record(*row) for row in EXTRA]
+    return [r for r in out if r["name"] != MISSING]
 
 
 def fixture_slate():
-    return {"_comment": SLATE_COMMENT, "models": [
+    return {"models": [
         {"key": slugify(model), "display_name": model, "subscription": PLAN[model.split()[0].split("-")[0]],
          "tier_role": TIER[model], "aa_name": model,
-         "slugs": [slugify(f"{model} ({e})" if e else model) for e, *_ in rows], "my_notes": ""}
-        for model, rows in DAY1.items()
+         "slugs": {slugify(full_name(model, e)): "x-" + slugify(full_name(model, e)) for e, *_ in rows}}
+        for model, rows in ROWS.items()
     ]}
 
 
 def fixtures(settings) -> dict:
     """Every fixture file, as {path relative to this folder: JSON value}."""
-    from datetime import date
-    slate = fixture_slate()
-    meta = {"tier": "free", "intelligence_index_version": "5.0.1"}
-    out = {
+    slate, version = fixture_slate(), "5.0.1"
+    return {
         "slate.json": slate,
-        "sample_response.json": {**meta, "pagination": {"page": 1, "total_pages": 1}, "data": day_records(2)},
-        "last_checked.json": {"date": "2026-11-11", "checked_at": "2026-11-11T21:43:10Z"},
+        "sample_response.json": {"tier": "free", "intelligence_index_version": version,
+                                 "pagination": {"page": 1, "total_pages": 1}, "data": records()},
+        "latest.json": {"fetched_at": "2026-11-11T21:43:10Z", "intelligence_index_version": version,
+                        "records": aa.trim(records(), slate, settings, date(2026, 11, 11))},
     }
-    for day, d in ((1, "2026-11-10"), (2, "2026-11-11")):
-        kept = aa.trim(day_records(day), slate, settings, date.fromisoformat(d))
-        out[f"snapshots/{d}.json"] = {
-            "schema": 1, "fetched_at": f"{d}T21:43:10Z", **meta,
-            "fingerprint": aa.fingerprint(kept, meta["intelligence_index_version"]), "records": kept,
-        }
-    return out
 
 
 def main():

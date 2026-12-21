@@ -40,12 +40,6 @@ class ParseName(unittest.TestCase):
 
 
 class Numbers(unittest.TestCase):
-    def test_sig(self):
-        self.assertEqual(aa.sig(0.01234), 0.012)
-        self.assertEqual(aa.sig(41.27), 41.0)
-        self.assertEqual(aa.sig(1234), 1200.0)
-        self.assertIsNone(aa.sig(None))
-
     def test_number_rejects_non_numbers(self):
         self.assertIsNone(aa.number(True))
         self.assertIsNone(aa.number("3"))

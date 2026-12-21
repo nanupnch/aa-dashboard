@@ -1,11 +1,11 @@
-"""Step-0 spike and slate helper.
+"""Slate helper: find AA rows and pin them.
 
 Shows, for each slate model, the AA rows whose name is its aa_name or aa_name + ' (…)', checks
 that every field the dashboard needs is present, and suggests axis ranges.
 
   AA_API_KEY=... python scripts/discover.py --save spike/response.json   # 1-3 API calls
   python scripts/discover.py --from-file spike/response.json             # offline re-runs
-  python scripts/discover.py --from-file spike/response.json --write     # pin all matched slugs
+  python scripts/discover.py --from-file spike/response.json --write     # pin all matched slugs and ids
   python scripts/discover.py --from-file spike/response.json --search "opus"
 
 spike/ is git-ignored: the full response must not be published.
@@ -89,7 +89,7 @@ def main(argv=None) -> int:
             print(f"  {r['name']:<50} slug={r.get('slug'):<35} effort={effort} note={note} "
                   f"I={ms['intelligence']} $={ms['cost']} t={ms['time']}{flag}")
         if args.write:
-            m["slugs"] = [r["slug"] for r in rows]
+            m["slugs"] = {r["slug"]: r.get("id") for r in rows}
 
     print("\nField coverage across matched rows (count missing):")
     for f, n in missing_fields.items():

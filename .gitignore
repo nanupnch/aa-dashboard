@@ -1,6 +1,7 @@
-# Generated in CI from data/snapshots; never committed
+# Artificial Analysis data: fetched and built in CI, never committed
+data/
 site/data/
-# Full raw API responses from discover.py — must not be published
+# Full raw API responses from discover.py
 spike/
 __pycache__/
 *.pyc
